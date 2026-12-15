@@ -25,11 +25,11 @@ jobs:
       deploy: ${{ steps.commit.outputs.changed == 'true' || github.event_name != 'schedule' }}
     steps:
       # Always start from the latest main, even when triggered by an older push
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: main
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -39,7 +39,7 @@ jobs:
       - name: Run collectors
         run: python scripts/collect.py
 
-      - name: Build topic pages (combustivel, represa, dengue) and sitemap
+      - name: Build topic pages (previsao, eventos, combustivel, represa, dengue) and sitemap
         run: python scripts/build_pages.py
 
       - name: Commit data (keeps the history)
@@ -47,7 +47,7 @@ jobs:
         run: |
           git config user.name  "bragancapaulistaagora-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ combustivel.html represa.html dengue.html sitemap.xml
+          git add data/ previsao.html eventos.html combustivel.html represa.html dengue.html sitemap.xml
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -76,13 +76,13 @@ jobs:
         if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir -p _site
-          cp -r index.html sobre.html privacidade.html combustivel.html represa.html dengue.html manifest.webmanifest sw.js icon.svg icon-*.png og-image.png robots.txt sitemap.xml data _site/
+          cp -r index.html sobre.html privacidade.html previsao.html eventos.html combustivel.html represa.html dengue.html manifest.webmanifest sw.js icon.svg icon-*.png og-image.png robots.txt sitemap.xml data _site/
           [ -f ads.txt ] && cp ads.txt _site/ || true
           [ -f CNAME ] && cp CNAME _site/ || true
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           path: _site
@@ -96,4 +96,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

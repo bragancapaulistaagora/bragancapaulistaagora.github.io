@@ -15,6 +15,8 @@ Sources:
   - InfoDengue .... weekly dengue alert level and cases (Fiocruz/FGV)
   - Sympla ........ shows and paid events listed in the city
   - Prefeitura .... free events announced on the city hall website
+  - Open-Meteo .... 7-day forecast, for the static previsao.html page
+                    (the main page fetches the weather itself, in the browser)
 
 Usage:
   python scripts/collect.py            # run every collector
@@ -655,6 +657,29 @@ def collect_events():
     return result
 
 
+# ---------------------------------------------------------------- Open-Meteo (forecast page)
+def collect_forecast():
+    fields = ("weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,"
+              "precipitation_probability_max,wind_speed_10m_max,uv_index_max,sunrise,sunset")
+    url = (f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
+           f"&daily={fields}&timezone=America%2FSao_Paulo&forecast_days=7")
+    d = json.loads(fetch(url))["daily"]
+    days = []
+    for i, day in enumerate(d["time"]):
+        def val(key, digits=0):
+            v = d[key][i]
+            return None if v is None else (round(v) if digits == 0 else round(v, digits))
+        days.append({
+            "date": day,
+            "code": d["weather_code"][i],
+            "max": val("temperature_2m_max"), "min": val("temperature_2m_min"),
+            "rain_mm": val("precipitation_sum", 1), "rain_chance": val("precipitation_probability_max"),
+            "wind_kmh": val("wind_speed_10m_max"), "uv": val("uv_index_max"),
+            "sunrise": (d["sunrise"][i] or "")[11:16], "sunset": (d["sunset"][i] or "")[11:16],
+        })
+    return {"days": days}
+
+
 # ---------------------------------------------------------------- main
 COLLECTORS = {
     "reservoir": ("reservoir.json", collect_reservoir),
@@ -664,9 +689,10 @@ COLLECTORS = {
     "news": ("news.json", collect_news),
     "dengue": ("dengue.json", collect_dengue),
     "events": ("events.json", collect_events),
+    "forecast": ("forecast.json", collect_forecast),
 }
 # Slow-changing sources are downloaded only every few hours (keep these >= HEARTBEAT_HOURS)
-MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3}
+MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3}
 
 
 def updated_recently(filename, hours):
