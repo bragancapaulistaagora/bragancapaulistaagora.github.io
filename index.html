@@ -467,14 +467,15 @@ async function loadAirQuality(){
 }
 
 /* ---------------- rain radar (RainViewer + Leaflet) ---------------- */
-const BASEMAP = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+const BASEMAP = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const BASEMAP_CREDIT = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const radar = {map: null, layers: [], frames: [], index: 0, timer: null};
 
 async function loadRadar(){
   if(!window.L){ $("#radar").innerHTML = `<p class="skeleton" style="padding:12px">Mapa indisponível.</p>`; return; }
   if(!radar.map){
     radar.map = L.map("radar", {scrollWheelZoom:false}).setView([LAT, LON], 8);
-    L.tileLayer(BASEMAP, {maxZoom:12, attribution:"© OpenStreetMap © CARTO"}).addTo(radar.map);
+    L.tileLayer(BASEMAP, {maxZoom:12, attribution:BASEMAP_CREDIT}).addTo(radar.map);
     L.circleMarker([LAT, LON], {radius:6, color:"#0c5b57", fillColor:"#12807a", fillOpacity:1}).addTo(radar.map).bindTooltip("Bragança Paulista");
   }
   try{
@@ -615,8 +616,8 @@ async function loadFires(){
       <div class="map short" id="fire-map" style="margin-top:8px"></div>
       <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>🔥 ${escapeHtml(f.city || "—")} · ${fmt(f.km)} km · ${escapeHtml((f.detected_utc || "").slice(0, 16))} UTC</li>`).join("")}</ul>`;
     if(window.L){
-      fireMap = L.map("fire-map", {scrollWheelZoom:false, attributionControl:false}).setView([LAT, LON], 9);
-      L.tileLayer(BASEMAP, {maxZoom:13}).addTo(fireMap);
+      fireMap = L.map("fire-map", {scrollWheelZoom:false}).setView([LAT, LON], 9);
+      L.tileLayer(BASEMAP, {maxZoom:13, attribution:BASEMAP_CREDIT}).addTo(fireMap);
       L.circle([LAT, LON], {radius:q.radius_km * 1000, color:"#12807a", weight:1, fill:false}).addTo(fireMap);
       q.fires.forEach(f => L.circleMarker([f.lat, f.lon], {radius:5, color:"#c43c2e", fillColor:"#e74c3c", fillOpacity:.9}).addTo(fireMap));
     }
