@@ -15,7 +15,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 | Weather alerts | [INMET](https://alertas2.inmet.gov.br/) | every 30 min |
 | Wildfire hotspots (40 km radius) | [INPE](https://terrabrasilis.dpi.inpe.br/queimadas/) | every 30 min |
 | Dengue alert level and weekly cases | [InfoDengue](https://info.dengue.mat.br/) (Fiocruz/FGV) | weekly (checked every 6 h) |
-| Events and shows | [Sympla](https://www.sympla.com.br/eventos?city=braganca-paulista-sp) (paid events) and the [city hall events page](https://www.braganca.sp.gov.br/eventos) (free events; dates read from the text) | every 3 h |
+| Events and shows | [Sympla](https://www.sympla.com.br/eventos?city=braganca-paulista-sp) (paid events) and the [city hall events page](https://www.braganca.sp.gov.br/eventos) (free events; dates read from the text). When the city hall site refuses GitHub's servers (Cloudflare 403), new posts come from Google News instead, with only the title to read dates from | every 3 h |
 | Local news (politics filtered out) | Google News | every 30 min |
 | Live traffic | Waze | real time |
 | Holidays | [BrasilAPI](https://brasilapi.com.br/) | in the browser |

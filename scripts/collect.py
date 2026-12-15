@@ -584,6 +584,10 @@ TITLE_STOPWORDS = {"braganca", "paulista", "cidade", "para", "pela", "pelo", "co
                    "esta", "evento", "eventos", "programacao", "especial", "prefeitura", "municipal"}
 
 
+def title_words(name):
+    return set(w for w in re.findall(r"[a-z0-9]{4,}|\d{2,}", normalize(name)) if w not in TITLE_STOPWORDS)
+
+
 def collect_prefeitura(today):
     page = fetch(PREFEITURA + "/eventos").decode("utf-8", "ignore")
     items = re.findall(r'<li class="list-item[^"]*">(.*?)</li>', page, re.S)
@@ -618,7 +622,7 @@ def collect_prefeitura(today):
         # The city hall often posts about the same event more than once: keep the newest post
         # (same end date and at least 3 words of the title in common, numbers like "263" included)
         end = max(dates + ends).isoformat() if dates or ends else None
-        words = set(w for w in re.findall(r"[a-z0-9]{4,}|\d{2,}", normalize(name)) if w not in TITLE_STOPWORDS)
+        words = title_words(name)
         if end and any(ev["end"] == end and len(ev["words"] & words) >= 3 for ev in events):
             continue
         events.append({
@@ -638,6 +642,62 @@ def collect_prefeitura(today):
     return events
 
 
+# The city hall site sits behind Cloudflare, which often refuses GitHub's servers (HTTP 403).
+# Google News indexes its event posts, so new posts still arrive, with only the title to read
+# dates from. Titles with these words are announcements, not events.
+PREFEITURA_NEWS_URL = ("https://news.google.com/rss/search?q=site:braganca.sp.gov.br/eventos+when:30d"
+                       "&hl=pt-BR&gl=BR&ceid=BR:pt-419")
+NOT_EVENT_WORDS = re.compile(r"\b(reuniao|inscricoes|licitacao|chamamento|capacita\w*|habilitad\w*|"
+                             r"avaliacao|edital|resultado|balanco|vacinacao|matriculas?)\b")
+
+
+def collect_prefeitura_news(today):
+    root = ET.fromstring(fetch(PREFEITURA_NEWS_URL))
+    events = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        title = re.sub(r"\s+-\s+Prefeitura de Bragan[cç]a Paulista\s*$", "", title)
+        if len(title) < 25 or NOT_EVENT_WORDS.search(normalize(title)):
+            continue   # "Cultural" (a category page) and announcements
+        try:
+            posted = (datetime.strptime(it.findtext("pubDate") or "", "%a, %d %b %Y %H:%M:%S %Z")
+                      .replace(tzinfo=timezone.utc).astimezone(TZ).date())
+        except ValueError:
+            continue
+        words = title_words(title)
+        if any(len(ev["words"] & words) >= 3 for ev in events):
+            continue
+        dates, ends = dates_in_text(title, posted)
+        events.append({
+            "words": words,
+            "source": "prefeitura",
+            "via": "google-news",
+            "name": title,
+            "link": it.findtext("link") or PREFEITURA + "/eventos",
+            "start": (min(dates) if dates else posted).isoformat() if dates or ends else None,
+            "end": max(dates + ends).isoformat() if dates or ends else None,
+            "posted": posted.isoformat(),
+            "free": True,
+        })
+    events.sort(key=lambda ev: ev["posted"], reverse=True)
+    return events
+
+
+def prefeitura_fallback(today, previous):
+    """City hall events when its site refuses us: the last ones read from the site itself
+    (they have full dates) plus newer posts found on Google News."""
+    kept = [ev for ev in previous if ev.get("source") == "prefeitura" and not ev.get("via")]
+    try:
+        news = collect_prefeitura_news(today)
+    except Exception:
+        return [ev for ev in previous if ev.get("source") == "prefeitura"]
+    known = [title_words(ev["name"]) for ev in kept]
+    added = [ev for ev in news if not any(len(ev["words"] & words) >= 3 for words in known)]
+    for ev in added:
+        del ev["words"]
+    return kept + added
+
+
 def collect_events():
     today = now().date()
     previous = (read_json("events.json", {}) or {}).get("events", [])
@@ -647,7 +707,8 @@ def collect_events():
             events += collector(today)
         except Exception as e:  # keep this source's last good events
             errors.append(f"{source}: {e}")
-            events += [ev for ev in previous if ev.get("source") == source]
+            events += (prefeitura_fallback(today, previous) if source == "prefeitura"
+                       else [ev for ev in previous if ev.get("source") == source])
     if len(errors) == 2:
         raise RuntimeError("; ".join(errors))
 
