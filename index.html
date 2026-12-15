@@ -45,6 +45,7 @@
   :root{--bg:#0e1514;--card:#16201e;--ink:#e6efec;--muted:#93a7a1;--line:#24312e;--brand:#3fb6ad;--brand2:#3fb6ad;--shadow:none}
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--brand2)}
@@ -331,9 +332,12 @@ footer a{color:var(--muted)}
 
   <div class="ad-slot" data-ad="2" style="margin-top:12px"></div>
 
-  <div class="install-box">
-    <div><b>Use como app no celular</b><br><span class="muted small">No navegador do celular, toque em "Adicionar à tela inicial".</span></div>
-    <button class="btn" id="share" type="button">Compartilhar com amigos</button>
+  <div class="install-box" id="install-box">
+    <div><b>Use como app no celular</b><br><span class="muted small" id="install-help">No navegador do celular, abra o menu e toque em "Adicionar à tela inicial".</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="install" type="button" hidden>📲 Instalar app</button>
+      <button class="btn ghost" id="share" type="button">Compartilhar com amigos</button>
+    </div>
   </div>
 </main>
 
@@ -910,6 +914,40 @@ $("#share").addEventListener("click", async () => {
   if(navigator.share){ try{ await navigator.share({title:"Bragança Paulista Agora", text, url}); }catch(e){} }
   else window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, "_blank");
 });
+
+/* ---------------- install as an app (PWA) ---------------- */
+// Android/desktop Chrome and Edge offer a real install prompt; iPhone/iPad only
+// install through the Share menu, so we explain the steps there.
+(function setupInstall(){
+  const ua = navigator.userAgent;
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if(standalone){ $("#install-box").hidden = true; return; }   // already opened as the app
+  const android = /Android/.test(ua);
+  // iPadOS reports itself as a Mac; touch support tells them apart
+  const ios = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+  const help = $("#install-help");
+  if(ios){
+    help.innerHTML = /CriOS|FxiOS|EdgiOS/.test(ua)
+      ? `No iPhone: toque em <b>Compartilhar</b> <span aria-hidden="true">⬆️</span> (na barra de endereço), depois em <b>Adicionar à Tela de Início</b>.`
+      : `No iPhone: toque em <b>Compartilhar</b> <span aria-hidden="true">⬆️</span> na barra do Safari, role e toque em <b>Adicionar à Tela de Início</b>.`;
+  }else if(android){
+    help.innerHTML = `No Android: toque no menu <b>⋮</b> do navegador e em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.`;
+  }
+  let prompt = null;
+  window.addEventListener("beforeinstallprompt", (ev) => {
+    ev.preventDefault(); prompt = ev;
+    $("#install").hidden = false;
+    help.textContent = "Abre direto da tela inicial, em tela cheia, sem procurar o site.";
+  });
+  $("#install").addEventListener("click", async () => {
+    if(!prompt) return;
+    prompt.prompt();
+    const choice = await prompt.userChoice.catch(() => null);
+    countEvent(choice && choice.outcome === "accepted" ? "instalou-app" : "instalar-app-cancelado");
+    prompt = null; $("#install").hidden = true;
+  });
+  window.addEventListener("appinstalled", () => { $("#install-box").hidden = true; });
+})();
 
 /* ---------------- tabs (URL hash → tab) ---------------- */
 const ROUTES = {resumo:"summary", tempo:"weather", agua:"water", transito:"traffic", cidade:"city"};
