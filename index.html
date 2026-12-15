@@ -123,6 +123,10 @@ main.wrap{margin-top:14px;padding-bottom:40px}
 .gauge>i{display:block;height:100%;border-radius:8px;transition:width .8s}
 .scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
 .spark{width:100%;height:70px;display:block;margin-top:8px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:10px}
+.bars span{flex:1;position:relative;border-radius:3px 3px 0 0;opacity:.35;min-height:2px}
+.bars span i{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;background:inherit;filter:brightness(.8)}
+.bars span:has(i){opacity:1}
 
 /* ---------- fuel & traffic ---------- */
 table.fuel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -204,7 +208,7 @@ footer a{color:var(--muted)}
       <a class="tile cat-traffic" href="#transito"><span class="tile-label">⛽ Gasolina mais barata</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a>
       <a class="tile cat-water" href="#agua"><span class="tile-label">🔥 Queimadas · 48 h</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a>
       <a class="tile cat-city" href="#cidade"><span class="tile-label">📅 Próximo feriado</span><div id="tile-holiday"><b>--</b></div></a>
-      <a class="tile cat-weather" href="#tempo"><span class="tile-label">☀️ Índice UV</span><div id="tile-uv"><b>--</b></div></a>
+      <a class="tile cat-city" href="#cidade"><span class="tile-label">🦟 Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a>
     </div>
     <div class="ad-slot" data-ad="1" style="margin-top:12px"></div>
     <div class="card cat-city" style="margin-top:12px">
@@ -273,11 +277,15 @@ footer a{color:var(--muted)}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" hidden>
-    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Notícias, plantão, agenda e feriados</p></div>
+    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Notícias, dengue, plantão, agenda e feriados</p></div>
     <div class="grid">
       <section class="card" id="pharmacy-card" hidden>
         <h2>Farmácia de plantão</h2>
         <div id="pharmacy"></div>
+      </section>
+      <section class="card">
+        <h2>Dengue na cidade <span class="updated" id="updated-dengue"></span></h2>
+        <div id="dengue"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
       <section class="card">
         <h2>Notícias <span class="updated" id="updated-news"></span></h2>
@@ -437,7 +445,6 @@ async function loadWeather(){
     setTile("tile-rain", `${rainChance}%`, rainyHours.length
       ? `chuva provável a partir das ${rainyHours[0].t.slice(11, 13)}h`
       : (rainChance >= 30 ? "possibilidade de pancadas" : "sem chuva prevista"));
-    setTile("tile-uv", `${fmt(uvMax, 0)} · ${uvLabel(uvMax)}`, (uvMax ?? 0) >= 6 ? "use protetor entre 10h e 16h" : "pico de hoje");
   }catch(e){
     $("#hero-desc").textContent = "Não foi possível carregar o tempo agora.";
   }
@@ -631,6 +638,45 @@ async function loadFires(){
   }catch(e){}
 }
 
+/* ---------------- dengue (InfoDengue, collected by GitHub Actions) ---------------- */
+// InfoDengue alert levels: 1 green, 2 yellow, 3 orange, 4 red
+const DENGUE_LEVELS = {
+  1:["Verde", "#2e8b57", "Sem alerta: clima pouco favorável ao mosquito e sem transmissão contínua."],
+  2:["Amarelo", "#c99a06", "Atenção: o clima está favorável ao mosquito."],
+  3:["Laranja", "#d86b12", "Transmissão contínua de dengue na cidade."],
+  4:["Vermelho", "#b3261e", "Casos acima do esperado para a época (epidemia)."]
+};
+const shortDate = (iso) => noonOf(iso).toLocaleDateString(LOCALE, {day:"2-digit", month:"2-digit"});
+
+async function loadDengue(){
+  try{
+    const d = await loadData("dengue.json");
+    if(!d.weeks?.length) throw 0;
+    const last = d.weeks[d.weeks.length - 1], prev = d.weeks[d.weeks.length - 2];
+    const [levelName, levelColor, levelText] = DENGUE_LEVELS[last.level] || DENGUE_LEVELS[1];
+    const trend = prev ? (last.estimated > prev.estimated * 1.15 ? "▲ subindo" : last.estimated < prev.estimated * 0.85 ? "▼ caindo" : "= estável") : "";
+    // Light bar = estimate (accounts for late notifications), solid bar = cases already notified
+    const top = Math.max(1, ...d.weeks.map(w => Math.max(w.estimated, w.cases)));
+    const bars = d.weeks.map(w => {
+      const color = (DENGUE_LEVELS[w.level] || DENGUE_LEVELS[1])[1];
+      return `<span title="Semana de ${shortDate(w.start)}: ${w.cases} notificados, ~${w.estimated} estimados" style="height:${Math.max(w.estimated, w.cases) / top * 100}%;background:${color}">${w.cases ? `<i style="height:${w.cases / Math.max(w.estimated, w.cases) * 100}%"></i>` : ""}</span>`;
+    }).join("");
+
+    $("#dengue").innerHTML = `
+      <div class="kpi">~${last.estimated}<small> casos estimados na semana</small></div>
+      <div class="small"><span class="tag" style="background:${levelColor}">${levelName}</span> ${trend ? `<span class="muted">${trend} em relação à semana anterior</span>` : ""}</div>
+      <p class="small" style="margin:8px 0 0">${levelText}</p>
+      <div class="bars" role="img" aria-label="Casos de dengue por semana">${bars}</div>
+      <div class="scale"><span>${shortDate(d.weeks[0].start)}</span><span>semana de ${shortDate(last.start)}</span></div>
+      <div class="two" style="margin-top:10px">
+        <div class="mini"><span class="small muted">Notificados em ${d.year}</span><b>${d.year_total.toLocaleString(LOCALE)}</b></div>
+        <div class="mini"><span class="small muted">Por 100 mil hab. (semana)</span><b>${fmt(last.per_100k)}</b></div></div>
+      <p class="small muted" style="margin:8px 0 0">Dados do InfoDengue (Fiocruz e FGV), semana de ${noonOf(last.start).toLocaleDateString(LOCALE)}. As semanas mais recentes ainda recebem notificações, por isso mostramos a estimativa. Elimine água parada: em caso de febre alta e dor no corpo, procure a unidade de saúde.</p>`;
+    $("#updated-dengue").textContent = `semana de ${shortDate(last.start)}`;
+    setTile("tile-dengue", `Alerta ${levelName.toLowerCase()}`, `~${last.estimated} casos na semana de ${shortDate(last.start)}${trend ? " · " + trend : ""}`);
+  }catch(e){}
+}
+
 /* ---------------- news (Google News, politics filtered out) ---------------- */
 async function loadNews(){
   try{
@@ -743,7 +789,7 @@ showTab();
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
   loadWeather().then(loadAirQuality);
-  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews();
+  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue();
 }
 refreshAll(); loadManual(); loadAds();
 setInterval(refreshAll, 10 * MINUTE);
