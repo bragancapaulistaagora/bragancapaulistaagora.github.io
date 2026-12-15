@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  Source of og-image.png, the preview shown when the site is shared (WhatsApp, Facebook, X).
+  To regenerate after editing (1200x630 is the size every network expects):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+      --window-size=1200,630 --screenshot=og-image.png scripts/og-image.html
+-->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#fff;
+  background:linear-gradient(135deg,#0c5b57,#12807a 60%,#1a9a8f);position:relative}
+.wave{position:absolute;right:-90px;bottom:-170px;width:620px;opacity:.12}
+.wrap{position:absolute;inset:0;padding:70px 80px;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:22px}
+.brand svg{width:96px;height:96px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.brand span{font-size:30px;font-weight:600;opacity:.9;letter-spacing:.5px}
+h1{font-size:92px;line-height:1;margin:46px 0 18px;font-weight:800;letter-spacing:-2.5px}
+p{font-size:34px;margin:0;opacity:.92;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto}
+.chips b{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:12px 24px;font-size:27px;font-weight:600}
+</style></head><body>
+<svg class="wave" viewBox="0 0 512 512"><circle cx="330" cy="180" r="64" fill="#fff"/><path d="M96 330c48-48 80-48 128 0s80 48 128 0 64-40 64-40" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/></svg>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c5b57"/><stop offset="1" stop-color="#1a9a8f"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)" stroke="rgba(255,255,255,.35)" stroke-width="10"/><circle cx="330" cy="180" r="64" fill="#f5c24d"/><path d="M96 330c48-48 80-48 128 0s80 48 128 0 64-40 64-40" stroke="#fff" stroke-width="40" fill="none" stroke-linecap="round"/></svg>
+    <span>bragancapaulistaagora.github.io</span>
+  </div>
+  <h1>Bragança Paulista Agora</h1>
+  <p>Tudo da cidade numa tela, atualizado o dia todo</p>
+  <div class="chips"><b>🌦️ Tempo e radar</b><b>💧 Represa</b><b>⛽ Combustível</b><b>🚗 Trânsito</b><b>🦟 Dengue</b><b>📰 Notícias</b></div>
+</div>
+</body></html>

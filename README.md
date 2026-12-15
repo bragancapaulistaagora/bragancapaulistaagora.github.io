@@ -30,6 +30,8 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 ├── index.html             # the site
 ├── sobre.html             # about page
 ├── privacidade.html       # privacy policy
+├── og-image.png           # preview image for shared links (source: scripts/og-image.html)
+├── robots.txt, sitemap.xml
 ├── manifest.webmanifest   # installable as an app (PWA)
 ├── sw.js                  # offline fallback
 ├── data/
