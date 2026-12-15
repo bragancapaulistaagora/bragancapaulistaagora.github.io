@@ -6,7 +6,15 @@ on:
     - cron: "7,37 * * * *"
   push:
     branches: [main]          # also deploy whenever something is edited
-  workflow_dispatch: {}       # "Run workflow" button to run it by hand
+  # "Run workflow" button to run it by hand. cron-job.org also calls this every 30 minutes
+  # (POST .../actions/workflows/collect.yml/dispatches with source=cron), because GitHub's
+  # own schedule is unreliable; those runs behave like scheduled ones (no deploy if nothing changed).
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "manual, or cron for the external timer"
+        required: false
+        default: manual
 
 permissions:
   contents: write
@@ -22,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      # Scheduled runs with no new data skip the deploy; pushes and manual runs always deploy
-      deploy: ${{ steps.commit.outputs.changed == 'true' || github.event_name != 'schedule' }}
+      # Timed runs (schedule or cron-job.org) with no new data skip the deploy; pushes and manual runs always deploy
+      deploy: ${{ steps.commit.outputs.changed == 'true' || !(github.event_name == 'schedule' || inputs.source == 'cron') }}
     steps:
       # Always start from the latest main, even when triggered by an older push
       - uses: actions/checkout@v7
@@ -67,14 +75,14 @@ jobs:
           echo "Could not push the new data; it will be collected again on the next run."
 
       - name: Check data files are valid JSON
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.commit.outputs.changed == 'true' || !(github.event_name == 'schedule' || inputs.source == 'cron')
         run: |
           for f in data/*.json; do
             python -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
           done
 
       - name: Build site folder
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.commit.outputs.changed == 'true' || !(github.event_name == 'schedule' || inputs.source == 'cron')
         run: |
           mkdir -p _site
           cp -r index.html sobre.html privacidade.html previsao.html eventos.html combustivel.html represa.html dengue.html manifest.webmanifest sw.js icon.svg icon-*.png og-image.png robots.txt sitemap.xml data _site/
@@ -82,9 +90,9 @@ jobs:
           [ -f CNAME ] && cp CNAME _site/ || true
 
       - uses: actions/configure-pages@v6
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.commit.outputs.changed == 'true' || !(github.event_name == 'schedule' || inputs.source == 'cron')
       - uses: actions/upload-pages-artifact@v5
-        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.commit.outputs.changed == 'true' || !(github.event_name == 'schedule' || inputs.source == 'cron')
         with:
           path: _site
 
