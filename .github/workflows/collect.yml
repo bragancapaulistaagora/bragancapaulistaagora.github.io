@@ -24,7 +24,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # Always start from the latest main, even when triggered by an older push
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -43,11 +46,24 @@ jobs:
           git add data/
           if git diff --cached --quiet; then
             echo "Nothing new."
-          else
-            git commit -m "data: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
-            git pull --rebase --autostash || true
-            git push || echo "push failed, will retry on the next run"
+            exit 0
           fi
+          git commit -m "data: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
+          # If main moved meanwhile, replay our commit on top, preferring the fresh data
+          for attempt in 1 2 3; do
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Could not push the new data; it will be collected again on the next run."
+
+      - name: Check data files are valid JSON
+        run: |
+          for f in data/*.json; do
+            python -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
+          done
 
       - name: Build site folder
         run: |
