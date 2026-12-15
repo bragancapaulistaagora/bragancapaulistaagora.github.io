@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bragança Paulista Agora · tempo, represa, combustível e trânsito em tempo real</title>
+<meta name="description" content="Tudo de Bragança Paulista numa tela: tempo agora, radar de chuva, nível da represa Jaguari/Cantareira, preço dos combustíveis por posto, trânsito, alertas, queimadas e notícias.">
+<meta name="theme-color" content="#0c5b57">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:title" content="Bragança Paulista Agora">
+<meta property="og:description" content="Tempo, represa, combustível, trânsito e alertas de Bragança Paulista em tempo real.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<!-- ===================== GOOGLE ADSENSE =====================
+  1) Paste the "adsbygoogle.js?client=ca-pub-..." script tag that AdSense
+     gives you on the line right below this comment (it must stay in <head>).
+  2) Create 2 "Display" ad units in AdSense and put their data-ad-slot
+     numbers in ADS_SLOTS. While a slot is empty, its space stays hidden.
+============================================================== -->
+
+<script>window.ADS_SLOTS = ["", ""];</script>
+<style>
+:root{
+  --bg:#f3f6f5; --card:#ffffff; --ink:#15221f; --muted:#5d6f6a; --line:#e1e8e6;
+  --brand:#0c5b57; --brand2:#12807a;
+  --ok:#2e8b57; --warn:#d98e04; --bad:#c43c2e; --info:#2f6fb5;
+  --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1514;--card:#16201e;--ink:#e6efec;--muted:#93a7a1;--line:#24312e;--brand:#3fb6ad;--brand2:#3fb6ad;--shadow:none}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--brand2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 14px}
+
+/* ---------- header ---------- */
+header.top{background:linear-gradient(135deg,#0c5b57,#12807a 60%,#1a9a8f);color:#fff;padding:18px 16px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.3px;color:#fff;text-decoration:none}
+.logo small{display:block;font-weight:500;font-size:12px;opacity:.85;letter-spacing:0}
+.clock{text-align:right;font-variant-numeric:tabular-nums}
+.clock b{font-size:22px;display:block;line-height:1.1}
+.clock span{font-size:12px;opacity:.9}
+.hero{max-width:1120px;margin:14px auto 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hero .big{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px}
+.hero .icon{font-size:52px;line-height:1}
+.hero .desc{font-size:16px}
+.hero .desc small{display:block;opacity:.85;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:12.5px;white-space:nowrap}
+
+/* ---------- navigation ---------- */
+.tabs{position:sticky;top:0;z-index:1000;display:flex;gap:4px;justify-content:center;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto}
+.tabs a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:14px;white-space:nowrap}
+.tabs a b{font-weight:600}.tabs a i{display:none;font-style:normal}
+.tabs a:hover{background:var(--bg)}
+.tabs a.on{background:var(--brand);color:#fff}
+
+/* ---------- layout ---------- */
+main.wrap{margin-top:14px;padding-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;grid-auto-flow:dense}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 .updated{font-size:11px;text-transform:none;letter-spacing:0;font-weight:400}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.skeleton{color:var(--muted);font-size:13px}
+.kpi{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+.kpi small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--bg);border-radius:12px;padding:10px}
+.mini b{display:block;font-size:20px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:8px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list a{color:inherit;text-decoration:none;font-weight:600}
+.list a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--brand2);border:1px solid var(--line)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+
+/* ---------- categories ---------- */
+.cat-weather{--cat:#2f6fb5}.cat-water{--cat:#12807a}.cat-traffic{--cat:#c27c0e}.cat-city{--cat:#7a4fb5}
+@media (prefers-color-scheme:dark){.cat-weather{--cat:#6aa7ec}.cat-water{--cat:#3fb6ad}.cat-traffic{--cat:#e8a33d}.cat-city{--cat:#a98be0}}
+.cat-head{border-left:5px solid var(--cat);padding:2px 0 2px 12px;margin:4px 0 14px}
+.cat-head h1{margin:0;font-size:22px;letter-spacing:-.3px}
+.cat-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.tab .card, .card.cat-city{border-top:3px solid var(--cat)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cat);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .tile-label{display:block;font-size:12px;font-weight:700;color:var(--cat);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.tile b{display:block;font-size:24px;letter-spacing:-.5px;line-height:1.15}
+.tile small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.more{font-size:12px;text-transform:none;letter-spacing:0;color:var(--brand2);text-decoration:none;font-weight:600}
+
+/* ---------- alerts ---------- */
+#alerts:empty{display:none}
+.alert{border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;color:#fff;box-shadow:var(--shadow)}
+.alert.potential{background:#c99a06}.alert.danger{background:#d86b12}.alert.severe{background:#b3261e}
+.alert b{display:block}
+.alert small{opacity:.95}
+
+/* ---------- weather ---------- */
+.hours{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.hour{flex:0 0 58px;text-align:center;border-radius:12px;padding:8px 2px;background:var(--bg)}
+.hour .h{font-size:12px;color:var(--muted)} .hour .e{font-size:20px} .hour .t{font-weight:700} .hour .p{font-size:11px;color:var(--info)}
+.days{display:grid;gap:2px}
+.day{display:grid;grid-template-columns:62px 28px 1fr 74px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#5aa9e6,#f5b041,#e74c3c);opacity:.85}
+.day .rain{font-size:12px;color:var(--info);text-align:right}
+.map{height:300px;border-radius:12px;overflow:hidden;background:var(--bg)}
+.map.short{height:220px}
+.radar-controls{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px}
+
+/* ---------- reservoir ---------- */
+.gauge{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.gauge>i{display:block;height:100%;border-radius:8px;transition:width .8s}
+.scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)}
+.spark{width:100%;height:70px;display:block;margin-top:8px}
+
+/* ---------- fuel & traffic ---------- */
+table.fuel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table.fuel td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.fuel tr:last-child td{border-bottom:0}
+table.fuel td.r{text-align:right;white-space:nowrap}
+.cheapest{font-size:12px;color:var(--ok)}
+details summary{cursor:pointer;color:var(--brand2);font-size:13px;margin-top:8px}
+.waze-box{height:340px;border-radius:12px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.waze-box iframe{width:100%;height:100%;border:0}
+
+/* ---------- ads & footer ---------- */
+.ad-slot{text-align:center}
+.ad-slot:empty{display:none}
+.ad-slot .label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.ad-slot ins{min-height:100px}
+.tab-summary .ad-slot[data-ad="2"]{display:none}
+.install-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+footer{max-width:1120px;margin:0 auto;padding:10px 16px 40px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--muted)}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  header.top{padding:14px 14px 16px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tile b{font-size:20px}
+  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;border-top:1px solid var(--line);border-bottom:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));gap:0;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+  .tabs a{flex-direction:column;gap:0;padding:5px 4px;border-radius:12px;font-size:11px;flex:1;max-width:84px}
+  .tabs a span{font-size:20px;line-height:1.2}
+  .tabs a b{display:none}.tabs a i{display:block}
+  .tabs a.short b{display:block;font-weight:500}
+  .tabs a.on{background:transparent;color:var(--brand2)}
+  .tabs a.on span{transform:scale(1.12)}
+  body{padding-bottom:70px}
+  body:not(.tab-summary) #hero-feels, body:not(.tab-summary) .hero .chips{display:none}
+  body:not(.tab-summary) .hero{margin-top:8px}
+  body:not(.tab-summary) .hero .big{font-size:40px}
+  body:not(.tab-summary) .hero .icon{font-size:38px}
+}
+@media (max-width:420px){.hero .big{font-size:48px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="row">
+    <a class="logo" href="#resumo">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff" fill-opacity=".18"/><path d="M12 40c6-6 10-6 16 0s10 6 16 0 8-5 8-5" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="22" r="8" fill="#f5c24d"/></svg>
+      <div>Bragança Paulista Agora<small>Tempo, represa, combustível e trânsito em tempo real</small></div>
+    </a>
+    <div class="clock"><b id="clock-time">--:--</b><span id="clock-date"></span></div>
+  </div>
+  <div class="hero">
+    <div class="icon" id="hero-icon">⛅</div>
+    <div class="big" id="hero-temp">--°</div>
+    <div class="desc"><span id="hero-desc">Carregando o tempo…</span><small id="hero-feels"></small>
+      <div class="chips" id="hero-chips"></div>
+    </div>
+  </div>
+</header>
+
+<!-- The URL hashes stay in Portuguese because visitors see and share them. -->
+<nav class="tabs" id="tabs" aria-label="Categorias">
+  <a href="#resumo"   data-tab="summary" class="short"><span>🏠</span><b>Resumo</b></a>
+  <a href="#tempo"    data-tab="weather" class="short"><span>🌦️</span><b>Tempo</b></a>
+  <a href="#agua"     data-tab="water"><span>💧</span><b>Água e ambiente</b><i>Água</i></a>
+  <a href="#transito" data-tab="traffic"><span>🚗</span><b>Trânsito e combustível</b><i>Trânsito</i></a>
+  <a href="#cidade"   data-tab="city" class="short"><span>🏙️</span><b>Cidade</b></a>
+</nav>
+
+<main class="wrap">
+  <div id="alerts"></div>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <section class="tab-panel" id="tab-summary">
+    <div class="tiles">
+      <a class="tile cat-weather" href="#tempo"><span class="tile-label">🌦️ Chuva hoje</span><div id="tile-rain"><b>--</b></div></a>
+      <a class="tile cat-water" href="#agua"><span class="tile-label">💧 Represa</span><div id="tile-reservoir"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-traffic" href="#transito"><span class="tile-label">⛽ Gasolina mais barata</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-water" href="#agua"><span class="tile-label">🔥 Queimadas · 48 h</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-city" href="#cidade"><span class="tile-label">📅 Próximo feriado</span><div id="tile-holiday"><b>--</b></div></a>
+      <a class="tile cat-weather" href="#tempo"><span class="tile-label">☀️ Índice UV</span><div id="tile-uv"><b>--</b></div></a>
+    </div>
+    <div class="ad-slot" data-ad="1" style="margin-top:12px"></div>
+    <div class="card cat-city" style="margin-top:12px">
+      <h2>📰 Últimas da cidade <a class="more" href="#cidade">ver tudo →</a></h2>
+      <ul class="list" id="tile-news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
+    </div>
+  </section>
+
+  <!-- ===================== WEATHER ===================== -->
+  <section class="tab-panel tab cat-weather" id="tab-weather" hidden>
+    <div class="cat-head"><h1>🌦️ Tempo</h1><p>Previsão, radar de chuva, sol e qualidade do ar</p></div>
+    <div class="grid">
+      <section class="card">
+        <h2>Próximas horas <span class="updated" id="updated-weather"></span></h2>
+        <div class="hours" id="hourly"><span class="skeleton">Carregando…</span></div>
+        <div class="two" style="margin-top:12px">
+          <div class="mini"><span class="small muted">Nascer do sol</span><b id="sunrise">--</b></div>
+          <div class="mini"><span class="small muted">Pôr do sol</span><b id="sunset">--</b></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Próximos 7 dias</h2>
+        <div class="days" id="daily"><span class="skeleton">Carregando…</span></div>
+      </section>
+      <section class="card wide">
+        <h2>Radar de chuva <span class="updated" id="updated-radar"></span></h2>
+        <div class="map" id="radar"></div>
+        <div class="radar-controls"><button class="btn ghost" id="radar-play" type="button">▶ Animar</button><span class="muted" id="radar-time"></span></div>
+      </section>
+      <section class="card">
+        <h2>Ar e sol <span class="updated small">estimativa</span></h2>
+        <div id="air"><span class="skeleton">Carregando…</span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== WATER & ENVIRONMENT ===================== -->
+  <section class="tab-panel tab cat-water" id="tab-water" hidden>
+    <div class="cat-head"><h1>💧 Água e ambiente</h1><p>Nível da represa e focos de queimada na região</p></div>
+    <div class="grid">
+      <section class="card">
+        <h2>Represa Jaguari · Cantareira <span class="updated" id="updated-reservoir"></span></h2>
+        <div id="reservoir"><span class="skeleton">Aguardando a primeira coleta…</span></div>
+      </section>
+      <section class="card">
+        <h2>Queimadas na região <span class="updated" id="updated-fires"></span></h2>
+        <div id="fires"><span class="skeleton">Aguardando a primeira coleta…</span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== TRAFFIC & FUEL ===================== -->
+  <section class="tab-panel tab cat-traffic" id="tab-traffic" hidden>
+    <div class="cat-head"><h1>🚗 Trânsito e combustível</h1><p>Trânsito ao vivo e preço em cada posto da cidade</p></div>
+    <div class="grid">
+      <section class="card wide">
+        <h2>Combustível <span class="updated" id="updated-fuel"></span></h2>
+        <div id="fuel"><span class="skeleton">Aguardando a primeira coleta…</span></div>
+      </section>
+      <section class="card wide">
+        <h2>Trânsito agora · Fernão Dias e centro <span class="updated">Waze</span></h2>
+        <div class="waze-box" id="waze"><button class="btn" type="button" id="waze-button">Ver mapa de trânsito ao vivo</button></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===================== CITY ===================== -->
+  <section class="tab-panel tab cat-city" id="tab-city" hidden>
+    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Notícias, plantão, agenda e feriados</p></div>
+    <div class="grid">
+      <section class="card" id="pharmacy-card" hidden>
+        <h2>Farmácia de plantão</h2>
+        <div id="pharmacy"></div>
+      </section>
+      <section class="card">
+        <h2>Notícias <span class="updated" id="updated-news"></span></h2>
+        <ul class="list" id="news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
+      </section>
+      <section class="card" id="events-card" hidden>
+        <h2>Agenda</h2>
+        <ul class="list" id="events"></ul>
+      </section>
+      <section class="card">
+        <h2>Calendário</h2>
+        <div id="calendar"><span class="skeleton">Carregando…</span></div>
+      </section>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="2" style="margin-top:12px"></div>
+
+  <div class="install-box">
+    <div><b>Use como app no celular</b><br><span class="muted small">No navegador do celular, toque em "Adicionar à tela inicial".</span></div>
+    <button class="btn" id="share" type="button">Compartilhar com amigos</button>
+  </div>
+</main>
+
+<footer>
+  Dados automáticos de fontes públicas: previsão e qualidade do ar <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
+  radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> ·
+  represa <a href="https://mananciais.sabesp.com.br/" target="_blank" rel="noopener">Sabesp</a> ·
+  combustível <a href="https://www.gov.br/anp/" target="_blank" rel="noopener">ANP</a> ·
+  queimadas <a href="https://terrabrasilis.dpi.inpe.br/queimadas/" target="_blank" rel="noopener">INPE</a> ·
+  alertas <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a> ·
+  trânsito Waze · notícias Google Notícias · feriados BrasilAPI.
+  Site independente, sem vínculo com a prefeitura ou órgãos públicos. Em emergência ligue 193 (Bombeiros) ou 199 (Defesa Civil).<br><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(() => {
+"use strict";
+
+/* ---------------- config & helpers ---------------- */
+const LAT = -22.9527, LON = -46.5419, TZ = "America/Sao_Paulo", LOCALE = "pt-BR";
+const MINUTE = 60 * 1000;
+const $ = (sel) => document.querySelector(sel);
+const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (v, digits = 1) => v == null || isNaN(v) ? "--" : Number(v).toLocaleString(LOCALE, {minimumFractionDigits: digits, maximumFractionDigits: digits});
+const brl = (v) => v == null ? "--" : "R$ " + fmt(v, 2);
+const timeOf = (iso) => iso ? new Date(iso).toLocaleTimeString(LOCALE, {hour:"2-digit", minute:"2-digit", timeZone:TZ}) : "--";
+const localTime = (s) => s ? s.slice(11, 16) : "--";   // Open-Meteo already returns local time
+const todayIso = () => new Date().toLocaleDateString("sv-SE", {timeZone:TZ});   // YYYY-MM-DD
+const noonOf = (isoDate) => new Date(isoDate + "T12:00");
+
+function timeAgo(iso){
+  if(!iso) return "";
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / MINUTE);
+  if(min < 1) return "agora";
+  if(min < 60) return `há ${min} min`;
+  const h = Math.round(min / 60);
+  if(h < 24) return `há ${h} h`;
+  return `há ${Math.round(h / 24)} d`;
+}
+function daysUntil(isoDate){
+  const n = Math.round((noonOf(isoDate) - noonOf(todayIso())) / 86400000);
+  return n === 0 ? "hoje" : n === 1 ? "amanhã" : `em ${n} dias`;
+}
+async function getJSON(url, bustCache = false){
+  const r = await fetch(url + (bustCache ? (url.includes("?") ? "&" : "?") + "t=" + Date.now() : ""), {cache:"no-store"});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+const loadData = (name) => getJSON("data/" + name, true);
+const setTile = (id, main, sub = "") => {
+  const el = document.getElementById(id);
+  if(el) el.innerHTML = `<b>${main}</b>${sub ? `<small>${sub}</small>` : ""}`;
+};
+const newsItem = (n) => `<li><a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a><div class="small muted">${escapeHtml(n.source)} · ${timeAgo(n.date)}</div></li>`;
+
+/* ---------------- clock ---------------- */
+function tick(){
+  const now = new Date();
+  const compact = matchMedia("(max-width:760px)").matches;
+  $("#clock-time").textContent = now.toLocaleTimeString(LOCALE, {hour:"2-digit", minute:"2-digit", timeZone:TZ});
+  $("#clock-date").textContent = now.toLocaleDateString(LOCALE, compact
+    ? {weekday:"short", day:"numeric", month:"short", timeZone:TZ}
+    : {weekday:"long", day:"numeric", month:"long", timeZone:TZ});
+}
+tick(); setInterval(tick, 15000);
+
+/* ---------------- weather (Open-Meteo, fetched by the browser) ---------------- */
+const WMO_CODES = {0:["Céu limpo","☀️"],1:["Poucas nuvens","🌤️"],2:["Parcialmente nublado","⛅"],3:["Nublado","☁️"],
+ 45:["Neblina","🌫️"],48:["Neblina","🌫️"],51:["Garoa fraca","🌦️"],53:["Garoa","🌦️"],55:["Garoa forte","🌧️"],
+ 56:["Garoa gelada","🌧️"],57:["Garoa gelada","🌧️"],61:["Chuva fraca","🌦️"],63:["Chuva","🌧️"],65:["Chuva forte","🌧️"],
+ 66:["Chuva gelada","🌧️"],67:["Chuva gelada","🌧️"],71:["Neve","🌨️"],73:["Neve","🌨️"],75:["Neve","🌨️"],77:["Neve","🌨️"],
+ 80:["Pancadas de chuva","🌦️"],81:["Pancadas de chuva","🌧️"],82:["Temporal","⛈️"],85:["Neve","🌨️"],86:["Neve","🌨️"],
+ 95:["Trovoadas","⛈️"],96:["Trovoadas com granizo","⛈️"],99:["Trovoadas com granizo","⛈️"]};
+const describeWeather = (code, isDay = 1) => {
+  const w = WMO_CODES[code] || ["—", "🌡️"];
+  return (!isDay && (code === 0 || code === 1)) ? [w[0], "🌙"] : w;
+};
+const uvLabel = (u) => u == null ? "--" : u < 3 ? "baixo" : u < 6 ? "moderado" : u < 8 ? "alto" : u < 11 ? "muito alto" : "extremo";
+const uvNow = {current: null, max: null};
+
+async function loadWeather(){
+  try{
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
+      `&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day,uv_index` +
+      `&hourly=temperature_2m,precipitation_probability,weather_code,is_day` +
+      `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max` +
+      `&timezone=${encodeURIComponent(TZ)}&forecast_days=7`;
+    const d = await getJSON(url);
+    const cur = d.current, daily = d.daily, hourly = d.hourly;
+    const [text, icon] = describeWeather(cur.weather_code, cur.is_day);
+    const rainChance = daily.precipitation_probability_max[0] ?? 0;
+    const uvMax = daily.uv_index_max[0];
+
+    // hero
+    $("#hero-icon").textContent = icon;
+    $("#hero-temp").textContent = Math.round(cur.temperature_2m) + "°";
+    $("#hero-desc").textContent = text;
+    $("#hero-feels").textContent = `Sensação ${Math.round(cur.apparent_temperature)}° · máx ${Math.round(daily.temperature_2m_max[0])}° mín ${Math.round(daily.temperature_2m_min[0])}°`;
+    $("#hero-chips").innerHTML = [
+      `💧 ${cur.relative_humidity_2m}%`,
+      `💨 ${Math.round(cur.wind_speed_10m)} km/h` + (cur.wind_gusts_10m > 30 ? ` (rajadas ${Math.round(cur.wind_gusts_10m)})` : ""),
+      `☔ ${rainChance}% hoje`,
+      `🔆 UV máx ${uvLabel(uvMax)}`
+    ].map(x => `<span class="chip">${x}</span>`).join("");
+
+    // next 24 hours
+    const start = Math.max(0, hourly.time.findIndex(t => t >= cur.time.slice(0, 13)));
+    $("#hourly").innerHTML = hourly.time.slice(start, start + 24).map((t, i) => {
+      const k = start + i, [, e] = describeWeather(hourly.weather_code[k], hourly.is_day[k]), p = hourly.precipitation_probability[k];
+      return `<div class="hour"><div class="h">${i === 0 ? "agora" : t.slice(11, 13) + "h"}</div><div class="e">${e}</div><div class="t">${Math.round(hourly.temperature_2m[k])}°</div><div class="p">${p >= 10 ? p + "%" : "&nbsp;"}</div></div>`;
+    }).join("");
+    $("#sunrise").textContent = localTime(daily.sunrise[0]);
+    $("#sunset").textContent = localTime(daily.sunset[0]);
+
+    // next 7 days
+    const tMin = Math.min(...daily.temperature_2m_min), tMax = Math.max(...daily.temperature_2m_max), range = Math.max(1, tMax - tMin);
+    $("#daily").innerHTML = daily.time.map((t, i) => {
+      const name = i === 0 ? "Hoje" : noonOf(t).toLocaleDateString(LOCALE, {weekday:"short"}).replace(".", "");
+      const lo = daily.temperature_2m_min[i], hi = daily.temperature_2m_max[i];
+      const left = (lo - tMin) / range * 100, width = (hi - lo) / range * 100;
+      const mm = daily.precipitation_sum[i], pp = daily.precipitation_probability_max[i];
+      return `<div class="day"><b>${name}</b><span>${describeWeather(daily.weather_code[i])[1]}</span>
+        <div style="display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums"><span class="muted small">${Math.round(lo)}°</span>
+        <div style="flex:1;position:relative;height:6px;background:var(--line);border-radius:6px"><div class="bar" style="position:absolute;left:${left}%;width:${Math.max(width, 4)}%"></div></div>
+        <b class="small">${Math.round(hi)}°</b></div>
+        <span class="rain">${pp >= 20 ? `☔ ${pp}%` : ""}${mm >= 1 ? `<br>${fmt(mm, 0)} mm` : ""}</span></div>`;
+    }).join("");
+    $("#updated-weather").textContent = "atualizado " + timeOf(new Date().toISOString());
+
+    // summary tiles
+    uvNow.current = cur.uv_index; uvNow.max = uvMax;
+    const today = cur.time.slice(0, 10);
+    const rainyHours = hourly.time.map((t, k) => ({t, k}))
+      .filter(o => o.t.slice(0, 10) === today && o.k >= start && hourly.precipitation_probability[o.k] >= 50);
+    setTile("tile-rain", `${rainChance}%`, rainyHours.length
+      ? `chuva provável a partir das ${rainyHours[0].t.slice(11, 13)}h`
+      : (rainChance >= 30 ? "possibilidade de pancadas" : "sem chuva prevista"));
+    setTile("tile-uv", `${fmt(uvMax, 0)} · ${uvLabel(uvMax)}`, (uvMax ?? 0) >= 6 ? "use protetor entre 10h e 16h" : "pico de hoje");
+  }catch(e){
+    $("#hero-desc").textContent = "Não foi possível carregar o tempo agora.";
+  }
+}
+
+/* ---------------- air quality ---------------- */
+async function loadAirQuality(){
+  try{
+    const d = await getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=us_aqi,pm2_5,pm10,ozone,uv_index&timezone=${encodeURIComponent(TZ)}`);
+    const aqi = d.current.us_aqi;
+    const [label, color] = aqi == null ? ["--", "var(--muted)"]
+      : aqi <= 50 ? ["Boa", "var(--ok)"]
+      : aqi <= 100 ? ["Moderada", "var(--warn)"]
+      : aqi <= 150 ? ["Ruim p/ sensíveis", "#e67e22"]
+      : aqi <= 200 ? ["Ruim", "var(--bad)"]
+      : ["Muito ruim", "#7d3c98"];
+    const uv = d.current.uv_index ?? uvNow.current;
+    $("#air").innerHTML = `<div class="two">
+      <div class="mini"><span class="small muted">Qualidade do ar</span><b style="color:${color}">${label}</b><span class="small muted">índice ${aqi ?? "--"} · PM2,5 ${fmt(d.current.pm2_5, 0)}</span></div>
+      <div class="mini"><span class="small muted">Índice UV agora</span><b>${fmt(uv, 0)}</b><span class="small muted">${uvLabel(uv)}${uvNow.max != null ? ` · pico ${fmt(uvNow.max, 0)} hoje` : ""}</span></div>
+    </div><p class="small muted" style="margin:10px 0 0">${(uv ?? 0) >= 6
+      ? "☀️ UV alto: protetor solar e evite sol entre 10h e 16h."
+      : "Bragança não tem estação oficial de qualidade do ar; valor estimado por modelo."}</p>`;
+  }catch(e){
+    $("#air").innerHTML = `<span class="skeleton">Indisponível no momento.</span>`;
+  }
+}
+
+/* ---------------- rain radar (RainViewer + Leaflet) ---------------- */
+const BASEMAP = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+const radar = {map: null, layers: [], frames: [], index: 0, timer: null};
+
+async function loadRadar(){
+  if(!window.L){ $("#radar").innerHTML = `<p class="skeleton" style="padding:12px">Mapa indisponível.</p>`; return; }
+  if(!radar.map){
+    radar.map = L.map("radar", {scrollWheelZoom:false}).setView([LAT, LON], 8);
+    L.tileLayer(BASEMAP, {maxZoom:12, attribution:"© OpenStreetMap © CARTO"}).addTo(radar.map);
+    L.circleMarker([LAT, LON], {radius:6, color:"#0c5b57", fillColor:"#12807a", fillOpacity:1}).addTo(radar.map).bindTooltip("Bragança Paulista");
+  }
+  try{
+    const m = await getJSON("https://api.rainviewer.com/public/weather-maps.json");
+    radar.layers.forEach(l => radar.map.removeLayer(l));
+    radar.layers = [];
+    const past = m.radar?.past || [];
+    radar.frames = past.concat(m.radar?.nowcast || []);
+    radar.frames.forEach(f => {
+      const layer = L.tileLayer(`${m.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, {opacity:0, maxNativeZoom:7, maxZoom:12, attribution:"Radar © RainViewer"});
+      layer.addTo(radar.map);
+      radar.layers.push(layer);
+    });
+    radar.index = Math.max(0, past.length - 1);
+    showRadarFrame(radar.index);
+    $("#updated-radar").textContent = "ao vivo";
+  }catch(e){
+    $("#radar-time").textContent = "Radar indisponível no momento.";
+  }
+}
+function showRadarFrame(i){
+  radar.layers.forEach((l, k) => l.setOpacity(k === i ? 0.75 : 0));
+  const f = radar.frames[i];
+  if(f) $("#radar-time").textContent = "Imagem das " + timeOf(new Date(f.time * 1000).toISOString());
+}
+$("#radar-play").addEventListener("click", () => {
+  if(radar.timer){
+    clearInterval(radar.timer); radar.timer = null;
+    $("#radar-play").textContent = "▶ Animar";
+    showRadarFrame(radar.frames.length - 1);
+    return;
+  }
+  $("#radar-play").textContent = "⏸ Parar";
+  radar.timer = setInterval(() => { radar.index = (radar.index + 1) % radar.frames.length; showRadarFrame(radar.index); }, 700);
+});
+
+/* ---------------- reservoir (Sabesp, collected by GitHub Actions) ---------------- */
+// ANA operating bands for the Cantareira system: [minimum %, label, color]
+const RESERVOIR_BANDS = [[60,"Normal","var(--ok)"],[40,"Atenção","#8bbf3f"],[30,"Alerta","var(--warn)"],[20,"Restrição","#e67e22"],[0,"Especial (crítico)","var(--bad)"]];
+
+async function loadReservoir(){
+  try{
+    const r = await loadData("reservoir.json");
+    if(r.volume_pct == null) throw 0;
+    const v = r.volume_pct, band = RESERVOIR_BANDS.find(b => v >= b[0]);
+    let history = {series: []};
+    try{ history = await loadData("reservoir_history.json"); }catch(e){}
+    const series = history.series || [];
+
+    let yearAgo = "";
+    if(series.length){
+      const target = new Date(r.reference_date); target.setFullYear(target.getFullYear() - 1);
+      const point = series.find(p => p.d === target.toISOString().slice(0, 10));
+      if(point) yearAgo = `<span class="small muted"> · há 1 ano: ${fmt(point.v)}%</span>`;
+    }
+    const arrow = r.change > 0 ? "▲" : r.change < 0 ? "▼" : "=";
+    const change = r.change != null
+      ? `<span style="color:${r.change > 0 ? "var(--ok)" : r.change < 0 ? "var(--bad)" : "var(--muted)"}">${arrow} ${fmt(Math.abs(r.change))} p.p.</span>` : "";
+
+    $("#reservoir").innerHTML = `
+      <div class="kpi">${fmt(v)}<small>% do volume</small></div>
+      <div class="small">${change} <span class="tag" style="background:${band[2]}">${band[1]}</span>${yearAgo}</div>
+      <div class="gauge"><i style="width:${Math.min(100, Math.max(0, v))}%;background:${band[2]}"></i></div>
+      <div class="scale"><span>0</span><span>20</span><span>30</span><span>40</span><span>60</span><span>100%</span></div>
+      ${r.rain_month_mm != null ? `<div class="two" style="margin-top:10px">
+        <div class="mini"><span class="small muted">Chuva no mês</span><b>${fmt(r.rain_month_mm, 0)} mm</b></div>
+        <div class="mini"><span class="small muted">Média do mês</span><b>${r.rain_month_avg_mm != null ? fmt(r.rain_month_avg_mm, 0) + " mm" : "--"}</b></div></div>` : ""}
+      ${series.length > 2 ? sparkline(series) : ""}
+      <p class="small muted" style="margin:6px 0 0">Sistema Cantareira (Jaguari/Jacareí e demais represas). Dado de ${noonOf(r.reference_date).toLocaleDateString(LOCALE)}. Faixas da ANA.</p>`;
+    $("#updated-reservoir").textContent = timeAgo(r.updated_at);
+    setTile("tile-reservoir", `${fmt(v)}%`, `faixa ${band[1].toLowerCase()}${r.change != null ? ` · ${arrow} ${fmt(Math.abs(r.change))} p.p.` : ""}`);
+  }catch(e){}
+}
+function sparkline(series){
+  const W = 320, H = 70, P = 4, values = series.map(p => p.v);
+  const lo = Math.min(...values) - 2, hi = Math.max(...values) + 2;
+  const x = i => P + i * (W - 2 * P) / (series.length - 1), y = v => H - P - (v - lo) / (hi - lo) * (H - 2 * P);
+  const path = series.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${path} L${x(series.length - 1)},${H} L${P},${H}Z" fill="var(--brand2)" opacity=".12"/><path d="${path}" fill="none" stroke="var(--brand2)" stroke-width="2"/></svg>
+    <div class="scale"><span>${noonOf(series[0].d).toLocaleDateString(LOCALE, {month:"short", year:"2-digit"})}</span><span>hoje</span></div>`;
+}
+
+/* ---------------- fuel prices (ANP, collected by GitHub Actions) ---------------- */
+const FUEL_NAMES = {"GASOLINA":"Gasolina comum","GASOLINA ADITIVADA":"Gasolina aditivada","ETANOL":"Etanol","DIESEL S10":"Diesel S10","DIESEL":"Diesel S500","GNV":"GNV"};
+const fuelName = (p) => escapeHtml(FUEL_NAMES[p] || p);
+
+async function loadFuel(){
+  try{
+    const f = await loadData("fuel.json");
+    if(!f.products?.length) throw 0;
+    const gas = f.products.find(p => p.product === "GASOLINA"), ethanol = f.products.find(p => p.product === "ETANOL");
+    const ratio = gas && ethanol ? ethanol.avg / gas.avg : null;
+    const ethanolPays = ratio != null && ratio <= 0.7;   // the classic 70% rule
+    const comparison = ratio == null ? "" :
+      `<p class="small" style="margin:0 0 8px">Etanol está a <b>${fmt(ratio * 100, 0)}%</b> da gasolina: ${ethanolPays
+        ? "<b style='color:var(--ok)'>compensa abastecer com etanol</b>" : "<b>gasolina compensa mais</b>"} (regra dos 70%).</p>`;
+
+    $("#fuel").innerHTML = comparison + `<table class="fuel">${f.products.map(p => `
+      <tr><td><b>${fuelName(p.product)}</b><div class="cheapest">mais barato: ${escapeHtml(p.stations[0].name)} · ${brl(p.min)}</div></td>
+      <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média · ${p.count} postos</div></td></tr>`).join("")}</table>
+      ${f.products.map(p => `<details><summary>Todos os postos · ${fuelName(p.product)}</summary><ul class="list">${p.stations.map(s =>
+        `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.brand)} · ${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span></li>`).join("")}</ul></details>`).join("")}
+      <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado.</p>`;
+    $("#updated-fuel").textContent = timeAgo(f.updated_at);
+    if(gas) setTile("tile-fuel", brl(gas.min), `${escapeHtml(gas.stations[0].name)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}`);
+  }catch(e){}
+}
+
+/* ---------------- weather alerts (INMET) ---------------- */
+async function loadAlerts(){
+  try{
+    const a = await loadData("alerts.json");
+    $("#alerts").innerHTML = (a.alerts || []).map(x => {
+      const until = x.end ? ` · até ${escapeHtml(x.end.slice(8, 10) + "/" + x.end.slice(5, 7) + " " + x.end.slice(11, 16))}` : "";
+      return `<div class="alert ${x.level}"><b>⚠️ ${escapeHtml(x.title)}</b><small>${escapeHtml(x.description)}${until}</small></div>`;
+    }).join("");
+  }catch(e){}
+}
+
+/* ---------------- wildfires (INPE) ---------------- */
+let fireMap;
+async function loadFires(){
+  try{
+    const q = await loadData("fires.json");
+    if(q.total == null) throw 0;
+    const plural = q.total > 1 ? "s" : "";
+    $("#updated-fires").textContent = timeAgo(q.updated_at);
+    setTile("tile-fires", q.total ? `${q.total} foco${plural}` : "Nenhum foco",
+      q.total ? `o mais perto a ${fmt(q.fires[0].km)} km (${escapeHtml(q.fires[0].city)})` : `num raio de ${q.radius_km} km`);
+    if(!q.total){
+      $("#fires").innerHTML = `<div class="kpi" style="color:var(--ok)">0<small> focos</small></div><p class="small muted">Nenhum foco detectado por satélite num raio de ${q.radius_km} km nas últimas 48 h.</p>`;
+      return;
+    }
+    $("#fires").innerHTML = `<div class="kpi" style="color:var(--bad)">${q.total}<small> foco${plural} em ${q.radius_km} km · 48 h</small></div>
+      <div class="map short" id="fire-map" style="margin-top:8px"></div>
+      <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>🔥 ${escapeHtml(f.city || "—")} · ${fmt(f.km)} km · ${escapeHtml((f.detected_utc || "").slice(0, 16))} UTC</li>`).join("")}</ul>`;
+    if(window.L){
+      fireMap = L.map("fire-map", {scrollWheelZoom:false, attributionControl:false}).setView([LAT, LON], 9);
+      L.tileLayer(BASEMAP, {maxZoom:13}).addTo(fireMap);
+      L.circle([LAT, LON], {radius:q.radius_km * 1000, color:"#12807a", weight:1, fill:false}).addTo(fireMap);
+      q.fires.forEach(f => L.circleMarker([f.lat, f.lon], {radius:5, color:"#c43c2e", fillColor:"#e74c3c", fillOpacity:.9}).addTo(fireMap));
+    }
+  }catch(e){}
+}
+
+/* ---------------- news (Google News, politics filtered out) ---------------- */
+async function loadNews(){
+  try{
+    const n = await loadData("news.json");
+    if(!n.news?.length) throw 0;
+    $("#news").innerHTML = n.news.slice(0, 8).map(newsItem).join("");
+    $("#tile-news").innerHTML = n.news.slice(0, 4).map(newsItem).join("");
+    $("#updated-news").textContent = timeAgo(n.updated_at);
+  }catch(e){}
+}
+
+/* ---------------- hand-edited data: pharmacy on duty, events, local dates ---------------- */
+let manual = {};
+async function loadManual(){
+  try{ manual = await loadData("manual.json"); }catch(e){ return; }
+  const today = todayIso();
+
+  const onDuty = (manual.pharmacy_on_duty || []).filter(p => p.date === today);
+  if(onDuty.length){
+    $("#pharmacy-card").hidden = false;
+    $("#pharmacy").innerHTML = onDuty.map(p => `<div class="kpi" style="font-size:22px">💊 ${escapeHtml(p.name)}</div>
+      <p class="small" style="margin:4px 0">${escapeHtml(p.address)}</p>
+      ${p.phone ? `<a class="btn ghost" href="tel:${escapeHtml(p.phone.replace(/\D/g, ""))}">📞 ${escapeHtml(p.phone)}</a>` : ""}`).join("<hr>");
+  }
+
+  const events = (manual.events || []).filter(e => e.date >= today)
+    .sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1) || a.date.localeCompare(b.date))
+    .slice(0, 8);
+  if(events.length){
+    $("#events-card").hidden = false;
+    $("#events").innerHTML = events.map(e => `<li>${e.featured ? "⭐ " : ""}${e.link
+      ? `<a href="${escapeHtml(e.link)}" target="_blank" rel="noopener">${escapeHtml(e.name)}</a>` : `<b>${escapeHtml(e.name)}</b>`}
+      <div class="small muted">${noonOf(e.date).toLocaleDateString(LOCALE, {weekday:"short", day:"numeric", month:"short"})}${e.time ? " · " + escapeHtml(e.time) : ""}${e.place ? " · " + escapeHtml(e.place) : ""}</div></li>`).join("");
+  }
+  loadCalendar();
+}
+
+/* ---------------- Google AdSense (only runs once it is configured) ---------------- */
+function loadAds(){
+  const tag = document.querySelector('script[src*="adsbygoogle.js?client="]');
+  if(!tag) return;
+  const client = new URL(tag.src).searchParams.get("client");
+  const slots = (window.ADS_SLOTS || []).filter(Boolean);
+  document.querySelectorAll(".ad-slot").forEach((el, i) => {
+    if(!slots[i]) return;
+    el.innerHTML = `<span class="label">Publicidade</span><ins class="adsbygoogle" style="display:block" data-ad-client="${escapeHtml(client)}" data-ad-slot="${escapeHtml(slots[i])}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+  });
+}
+
+/* ---------------- calendar: holidays + moon phase ---------------- */
+function moonPhase(){
+  const synodicMonth = 29.530588853, knownNewMoon = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+  const age = ((Date.now() / 86400000 - knownNewMoon) % synodicMonth + synodicMonth) % synodicMonth;
+  const phases = [[1.85,"Lua nova","🌑"],[5.54,"Crescente","🌒"],[9.23,"Quarto crescente","🌓"],[12.92,"Crescente gibosa","🌔"],
+                  [16.61,"Lua cheia","🌕"],[20.30,"Minguante gibosa","🌖"],[23.99,"Quarto minguante","🌗"],[27.68,"Minguante","🌘"],[30,"Lua nova","🌑"]];
+  return phases.find(p => age < p[0]);
+}
+async function loadCalendar(){
+  const year = new Date().getFullYear(), today = todayIso();
+  let holidays = [];
+  for(const y of [year, year + 1]){
+    try{ holidays = holidays.concat((await getJSON(`https://brasilapi.com.br/api/feriados/v1/${y}`)).map(h => ({date:h.date, name:h.name}))); }catch(e){}
+    (manual.local_dates || []).forEach(d => holidays.push({date:`${y}-${d.mmdd}`, name:d.name}));
+  }
+  const seen = new Set();
+  const upcoming = holidays
+    .filter(h => { const k = h.date + h.name; if(seen.has(k)) return false; seen.add(k); return h.date >= today; })
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(0, 4);
+  const [, moonName, moonIcon] = moonPhase();
+  const next = upcoming[0];
+
+  if(next) setTile("tile-holiday", escapeHtml(next.name), `${noonOf(next.date).toLocaleDateString(LOCALE, {weekday:"long", day:"numeric", month:"short"})} · ${daysUntil(next.date)}`);
+  $("#calendar").innerHTML = `<div class="two"><div class="mini"><span class="small muted">Lua</span><b>${moonIcon} ${moonName}</b></div>
+    <div class="mini"><span class="small muted">Próximo feriado</span><b style="font-size:16px">${next ? escapeHtml(next.name) : "--"}</b><span class="small muted">${next ? daysUntil(next.date) : ""}</span></div></div>
+    <ul class="list small" style="margin-top:8px">${upcoming.slice(1).map(h => `<li>${noonOf(h.date).toLocaleDateString(LOCALE, {day:"numeric", month:"short"})} · ${escapeHtml(h.name)} <span class="muted">${daysUntil(h.date)}</span></li>`).join("")}</ul>`;
+}
+
+/* ---------------- traffic (Waze embed, loaded on demand) ---------------- */
+$("#waze-button").addEventListener("click", () => {
+  $("#waze").innerHTML = `<iframe title="Trânsito ao vivo - Waze" loading="lazy" src="https://embed.waze.com/iframe?zoom=13&lat=${LAT}&lon=${LON}&ct=livemap&pin=0"></iframe>`;
+});
+
+/* ---------------- share ---------------- */
+$("#share").addEventListener("click", async () => {
+  const url = location.href.split("#")[0];
+  const text = "Bragança Paulista Agora: tempo, represa, combustível e trânsito da cidade em tempo real";
+  if(navigator.share){ try{ await navigator.share({title:"Bragança Paulista Agora", text, url}); }catch(e){} }
+  else window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, "_blank");
+});
+
+/* ---------------- tabs (URL hash → tab) ---------------- */
+const ROUTES = {resumo:"summary", tempo:"weather", agua:"water", transito:"traffic", cidade:"city"};
+const TAB_TITLES = {summary:"", weather:"Tempo · ", water:"Água e ambiente · ", traffic:"Trânsito e combustível · ", city:"Cidade · "};
+
+function showTab(){
+  const tab = ROUTES[location.hash.slice(1)] || "summary";
+  Object.values(ROUTES).forEach(t => { $("#tab-" + t).hidden = (t !== tab); });
+  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+  document.body.className = "tab-" + tab;
+  // Leaflet maps need a size refresh once their tab becomes visible
+  if(tab === "weather"){ if(!radar.map) loadRadar(); else setTimeout(() => radar.map.invalidateSize(), 50); }
+  if(tab === "water" && fireMap) setTimeout(() => fireMap.invalidateSize(), 50);
+  document.title = TAB_TITLES[tab] + "Bragança Paulista Agora · tempo, represa, combustível e trânsito";
+}
+window.addEventListener("hashchange", () => { showTab(); window.scrollTo({top:0}); });
+showTab();
+
+/* ---------------- start & auto-refresh ---------------- */
+function refreshAll(){
+  loadWeather().then(loadAirQuality);
+  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews();
+}
+refreshAll(); loadManual(); loadAds();
+setInterval(refreshAll, 10 * MINUTE);
+setInterval(() => { if(radar.map) loadRadar(); }, 10 * MINUTE);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) refreshAll(); });
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>

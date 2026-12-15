@@ -1,0 +1,14 @@
+{
+  "name": "Bragança Paulista Agora",
+  "short_name": "Bragança Agora",
+  "description": "Bragança Paulista em tempo real: tempo, represa, combustível, trânsito e alertas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f5",
+  "theme_color": "#0c5b57",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
