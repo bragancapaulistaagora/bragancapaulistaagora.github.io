@@ -863,8 +863,40 @@ function showTab(){
   if(tab === "water" && fireMap) setTimeout(() => fireMap.invalidateSize(), 50);
   document.title = TAB_TITLES[tab] + "Bragança Paulista Agora · tempo, represa, combustível e trânsito";
 }
-window.addEventListener("hashchange", () => { showTab(); window.scrollTo({top:0}); });
+window.addEventListener("hashchange", () => { showTab(); window.scrollTo({top:0}); countTab(); });
 showTab();
+
+/* ---------------- visit stats (GoatCounter events; no cookies, no personal data) ---------------- */
+// Counts which tabs people open and which buttons/links they use, so we know what matters most.
+function countEvent(name){
+  const gc = window.goatcounter;
+  if(gc && gc.count) gc.count({path: name, event: true});
+  else setTimeout(() => { if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: name, event: true}); }, 3000);
+}
+function countTab(){
+  const hash = location.hash.slice(1);
+  if(ROUTES[hash] && hash !== "resumo") countEvent("aba-" + hash);
+}
+countTab();  // page opened straight on a tab, e.g. a shared link to #agua
+const CLICKS = [
+  ["#waze-button", "clique-waze"],
+  ["#radar-play", "clique-radar-animar"],
+  ["#share", "clique-compartilhar"],
+  ["#events a, #summary-events a", "clique-evento"],
+  ["#news a, #tile-news a", "clique-noticia"],
+  ["#pharmacy a[href^='tel:']", "clique-farmacia-telefone"],
+  ["footer a[target]", "clique-fonte-dados"],
+  [".tile", null],  // summary tiles: named after their label below
+];
+document.addEventListener("click", (ev) => {
+  for(const [selector, name] of CLICKS){
+    const el = ev.target.closest(selector);
+    if(!el) continue;
+    if(name) countEvent(name);
+    else { const label = el.querySelector(".tile-label"); countEvent("atalho-" + (label ? label.textContent.replace(/[^\p{L}\d ]/gu, "").trim().toLowerCase().replace(/\s+/g, "-") : "resumo")); }
+    return;
+  }
+});
 
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
