@@ -39,12 +39,15 @@ jobs:
       - name: Run collectors
         run: python scripts/collect.py
 
+      - name: Build topic pages (combustivel, represa, dengue) and sitemap
+        run: python scripts/build_pages.py
+
       - name: Commit data (keeps the history)
         id: commit
         run: |
           git config user.name  "bragancapaulistaagora-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/
+          git add data/ combustivel.html represa.html dengue.html sitemap.xml
           if git diff --cached --quiet; then
             echo "Nothing new."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -73,7 +76,7 @@ jobs:
         if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir -p _site
-          cp -r index.html sobre.html privacidade.html manifest.webmanifest sw.js icon.svg og-image.png robots.txt sitemap.xml data _site/
+          cp -r index.html sobre.html privacidade.html combustivel.html represa.html dengue.html manifest.webmanifest sw.js icon.svg icon-*.png og-image.png robots.txt sitemap.xml data _site/
           [ -f ads.txt ] && cp ads.txt _site/ || true
           [ -f CNAME ] && cp CNAME _site/ || true
 

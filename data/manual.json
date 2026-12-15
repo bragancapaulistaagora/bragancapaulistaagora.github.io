@@ -1,20 +1,22 @@
 {
  "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese.",
-
- "pharmacy_on_duty": [],
-
  "events": [],
-
  "local_dates": [
-  { "mmdd": "12-15", "name": "Aniversário de Bragança Paulista" }
+  {
+   "mmdd": "12-15",
+   "name": "Aniversário de Bragança Paulista"
+  }
  ],
-
  "_examples": {
-  "pharmacy_on_duty": [
-   { "date": "2026-12-15", "name": "Farmácia Exemplo", "address": "Rua Exemplo, 100 - Centro", "phone": "(11) 4033-0000" }
-  ],
   "events": [
-   { "date": "2026-12-20", "time": "19:00", "name": "Nome do evento", "place": "Lago do Taboão", "link": "", "featured": false }
+   {
+    "date": "2026-12-20",
+    "time": "19:00",
+    "name": "Nome do evento",
+    "place": "Lago do Taboão",
+    "link": "",
+    "featured": false
+   }
   ]
  }
 }

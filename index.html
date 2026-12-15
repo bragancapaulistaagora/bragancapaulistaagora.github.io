@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c5b57">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:title" content="Bragança Paulista Agora">
 <meta property="og:description" content="Tempo, represa, combustível, trânsito, dengue e alertas de Bragança Paulista em tempo real.">
 <meta property="og:type" content="website">
@@ -26,7 +26,6 @@
  "description":"Tempo, radar de chuva, nível da represa, preço dos combustíveis, trânsito, alertas, dengue e notícias de Bragança Paulista (SP).",
  "about":{"@type":"City","name":"Bragança Paulista","containedInPlace":{"@type":"State","name":"São Paulo"},"geo":{"@type":"GeoCoordinates","latitude":-22.9527,"longitude":-46.5419}}}
 </script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <!-- ===================== GOOGLE ADSENSE =====================
   1) Paste the "adsbygoogle.js?client=ca-pub-..." script tag that AdSense
      gives you on the line right below this comment (it must stay in <head>).
@@ -79,8 +78,13 @@ main.wrap{margin-top:14px;padding-bottom:40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;grid-auto-flow:dense}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
 .card.wide{grid-column:1/-1}
+.card{scroll-margin-top:64px}
+.card.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,30%{box-shadow:0 0 0 3px var(--cat,var(--brand2))}100%{box-shadow:var(--shadow)}}
 .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .card h2 .updated{font-size:11px;text-transform:none;letter-spacing:0;font-weight:400}
+.stale{color:var(--warn);font-weight:700}
+.alert.stale-note{background:var(--card);color:var(--ink);border:1px solid var(--warn)}
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .skeleton{color:var(--muted);font-size:13px}
 .kpi{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.05}
@@ -175,6 +179,7 @@ footer a{color:var(--muted)}
   .tabs a.on{background:transparent;color:var(--brand2)}
   .tabs a.on span{transform:scale(1.12)}
   body{padding-bottom:70px}
+  .card{scroll-margin-top:12px}
   body:not(.tab-summary) #hero-feels, body:not(.tab-summary) .hero .chips{display:none}
   body:not(.tab-summary) .hero{margin-top:8px}
   body:not(.tab-summary) .hero .big{font-size:40px}
@@ -194,7 +199,7 @@ footer a{color:var(--muted)}
     <div class="clock"><b id="clock-time">--:--</b><span id="clock-date"></span></div>
   </div>
   <div class="hero">
-    <div class="icon" id="hero-icon">⛅</div>
+    <div class="icon" id="hero-icon" aria-hidden="true">⛅</div>
     <div class="big" id="hero-temp">--°</div>
     <div class="desc"><span id="hero-desc">Carregando o tempo…</span><small id="hero-feels"></small>
       <div class="chips" id="hero-chips"></div>
@@ -204,42 +209,42 @@ footer a{color:var(--muted)}
 
 <!-- The URL hashes stay in Portuguese because visitors see and share them. -->
 <nav class="tabs" id="tabs" aria-label="Categorias">
-  <a href="#resumo"   data-tab="summary" class="short"><span>🏠</span><b>Resumo</b></a>
-  <a href="#tempo"    data-tab="weather" class="short"><span>🌦️</span><b>Tempo</b></a>
-  <a href="#agua"     data-tab="water"><span>💧</span><b>Água e ambiente</b><i>Água</i></a>
-  <a href="#transito" data-tab="traffic"><span>🚗</span><b>Trânsito e combustível</b><i>Trânsito</i></a>
-  <a href="#cidade"   data-tab="city" class="short"><span>🏙️</span><b>Cidade</b></a>
+  <a href="#resumo"   data-tab="summary" class="short"><span aria-hidden="true">🏠</span><b>Resumo</b></a>
+  <a href="#tempo"    data-tab="weather" class="short"><span aria-hidden="true">🌦️</span><b>Tempo</b></a>
+  <a href="#agua"     data-tab="water"><span aria-hidden="true">💧</span><b>Água e ambiente</b><i aria-hidden="true">Água</i></a>
+  <a href="#transito" data-tab="traffic"><span aria-hidden="true">🚗</span><b>Trânsito e combustível</b><i aria-hidden="true">Trânsito</i></a>
+  <a href="#cidade"   data-tab="city" class="short"><span aria-hidden="true">🏙️</span><b>Cidade</b></a>
 </nav>
 
 <main class="wrap">
   <div id="alerts"></div>
 
   <!-- ===================== SUMMARY ===================== -->
-  <section class="tab-panel" id="tab-summary">
+  <section class="tab-panel" id="tab-summary" aria-label="Resumo">
     <div class="tiles">
-      <a class="tile cat-weather" href="#tempo"><span class="tile-label">🌦️ Chuva hoje</span><div id="tile-rain"><b>--</b></div></a>
-      <a class="tile cat-water" href="#agua"><span class="tile-label">💧 Represa</span><div id="tile-reservoir"><b>--</b><small>aguardando coleta</small></div></a>
-      <a class="tile cat-traffic" href="#transito"><span class="tile-label">⛽ Gasolina mais barata</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a>
-      <a class="tile cat-water" href="#agua"><span class="tile-label">🔥 Queimadas · 48 h</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a>
-      <a class="tile cat-city" href="#cidade"><span class="tile-label">📅 Próximo feriado</span><div id="tile-holiday"><b>--</b></div></a>
-      <a class="tile cat-city" href="#cidade"><span class="tile-label">🦟 Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-weather" href="#tempo" data-card="card-hours"><span class="tile-label">🌦️ Chuva hoje</span><div id="tile-rain"><b>--</b></div></a>
+      <a class="tile cat-water" href="#agua" data-card="card-reservoir"><span class="tile-label">💧 Represa</span><div id="tile-reservoir"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-traffic" href="#transito" data-card="card-fuel"><span class="tile-label">⛽ Gasolina mais barata</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-water" href="#agua" data-card="card-fires"><span class="tile-label">🔥 Queimadas · 48 h</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a>
+      <a class="tile cat-city" href="#cidade" data-card="card-calendar"><span class="tile-label">📅 Próximo feriado</span><div id="tile-holiday"><b>--</b></div></a>
+      <a class="tile cat-city" href="#cidade" data-card="card-dengue"><span class="tile-label">🦟 Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a>
     </div>
     <div class="ad-slot" data-ad="1" style="margin-top:12px"></div>
     <div class="card cat-city" style="margin-top:12px" id="summary-events-card" hidden>
-      <h2>🎟️ Próximos eventos <a class="more" href="#cidade">ver agenda →</a></h2>
+      <h2>🎟️ Próximos eventos <a class="more" href="#cidade" data-card="events-card">ver agenda →</a></h2>
       <ul class="list" id="summary-events"></ul>
     </div>
     <div class="card cat-city" style="margin-top:12px">
-      <h2>📰 Últimas da cidade <a class="more" href="#cidade">ver tudo →</a></h2>
+      <h2>📰 Últimas da cidade <a class="more" href="#cidade" data-card="card-news">ver tudo →</a></h2>
       <ul class="list" id="tile-news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
     </div>
   </section>
 
   <!-- ===================== WEATHER ===================== -->
-  <section class="tab-panel tab cat-weather" id="tab-weather" hidden>
+  <section class="tab-panel tab cat-weather" id="tab-weather" aria-label="Tempo" hidden>
     <div class="cat-head"><h1>🌦️ Tempo</h1><p>Previsão, radar de chuva, sol e qualidade do ar</p></div>
     <div class="grid">
-      <section class="card">
+      <section class="card" id="card-hours">
         <h2>Próximas horas <span class="updated" id="updated-weather"></span></h2>
         <div class="hours" id="hourly"><span class="skeleton">Carregando…</span></div>
         <div class="two" style="margin-top:12px">
@@ -253,7 +258,7 @@ footer a{color:var(--muted)}
       </section>
       <section class="card wide">
         <h2>Radar de chuva <span class="updated" id="updated-radar"></span></h2>
-        <div class="map" id="radar"></div>
+        <div class="map" id="radar" role="region" aria-label="Mapa do radar de chuva"></div>
         <div class="radar-controls"><button class="btn ghost" id="radar-play" type="button">▶ Animar</button><span class="muted" id="radar-time"></span></div>
       </section>
       <section class="card">
@@ -264,14 +269,14 @@ footer a{color:var(--muted)}
   </section>
 
   <!-- ===================== WATER & ENVIRONMENT ===================== -->
-  <section class="tab-panel tab cat-water" id="tab-water" hidden>
+  <section class="tab-panel tab cat-water" id="tab-water" aria-label="Água e ambiente" hidden>
     <div class="cat-head"><h1>💧 Água e ambiente</h1><p>Nível da represa e focos de queimada na região</p></div>
     <div class="grid">
-      <section class="card">
+      <section class="card" id="card-reservoir">
         <h2>Represa Jaguari · Cantareira <span class="updated" id="updated-reservoir"></span></h2>
         <div id="reservoir"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
-      <section class="card">
+      <section class="card" id="card-fires">
         <h2>Queimadas na região <span class="updated" id="updated-fires"></span></h2>
         <div id="fires"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
@@ -279,10 +284,10 @@ footer a{color:var(--muted)}
   </section>
 
   <!-- ===================== TRAFFIC & FUEL ===================== -->
-  <section class="tab-panel tab cat-traffic" id="tab-traffic" hidden>
+  <section class="tab-panel tab cat-traffic" id="tab-traffic" aria-label="Trânsito e combustível" hidden>
     <div class="cat-head"><h1>🚗 Trânsito e combustível</h1><p>Trânsito ao vivo e preço em cada posto da cidade</p></div>
     <div class="grid">
-      <section class="card wide">
+      <section class="card wide" id="card-fuel">
         <h2>Combustível <span class="updated" id="updated-fuel"></span></h2>
         <div id="fuel"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
@@ -294,30 +299,26 @@ footer a{color:var(--muted)}
   </section>
 
   <!-- ===================== CITY ===================== -->
-  <section class="tab-panel tab cat-city" id="tab-city" hidden>
-    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Agenda de eventos, notícias, dengue, plantão, gás de cozinha e feriados</p></div>
+  <section class="tab-panel tab cat-city" id="tab-city" aria-label="Cidade" hidden>
+    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Agenda de eventos, notícias, dengue, gás de cozinha e feriados</p></div>
     <div class="grid">
       <section class="card" id="events-card" hidden>
         <h2>Agenda · eventos e shows <span class="updated" id="updated-events"></span></h2>
         <ul class="list" id="events"></ul>
       </section>
-      <section class="card" id="pharmacy-card" hidden>
-        <h2>Farmácia de plantão</h2>
-        <div id="pharmacy"></div>
-      </section>
       <section class="card" id="gas-card" hidden>
         <h2>Gás de cozinha · botijão 13 kg <span class="updated" id="updated-gas"></span></h2>
         <div id="gas"></div>
       </section>
-      <section class="card">
+      <section class="card" id="card-dengue">
         <h2>Dengue na cidade <span class="updated" id="updated-dengue"></span></h2>
         <div id="dengue"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
-      <section class="card">
+      <section class="card" id="card-news">
         <h2>Notícias <span class="updated" id="updated-news"></span></h2>
         <ul class="list" id="news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
       </section>
-      <section class="card">
+      <section class="card" id="card-calendar">
         <h2>Calendário</h2>
         <div id="calendar"><span class="skeleton">Carregando…</span></div>
       </section>
@@ -340,10 +341,9 @@ footer a{color:var(--muted)}
   queimadas <a href="https://terrabrasilis.dpi.inpe.br/queimadas/" target="_blank" rel="noopener">INPE</a> ·
   alertas <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a> ·
   trânsito Waze · notícias Google Notícias · feriados BrasilAPI.
-  Site independente, sem vínculo com a prefeitura ou órgãos públicos. Em emergência ligue 193 (Bombeiros) ou 199 (Defesa Civil).<br><a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a>
+  Site independente, sem vínculo com a prefeitura ou órgãos públicos. Em emergência ligue 193 (Bombeiros) ou 199 (Defesa Civil).<br><a href="combustivel.html">Preço dos combustíveis</a> · <a href="represa.html">Nível da represa</a> · <a href="dengue.html">Dengue na cidade</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (() => {
 "use strict";
@@ -383,6 +383,17 @@ const setTile = (id, main, sub = "") => {
   const el = document.getElementById(id);
   if(el) el.innerHTML = `<b>${main}</b>${sub ? `<small>${sub}</small>` : ""}`;
 };
+// Marks a section's "updated" label when its source has not refreshed for too long
+// (the collector keeps the last good data when a source is down).
+const HOUR = 60 * MINUTE;
+const isStale = (iso, maxHours) => !iso || (Date.now() - new Date(iso).getTime()) > maxHours * HOUR;
+function setUpdated(id, text, iso, maxHours){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(isStale(iso, maxHours)){
+    el.innerHTML = `<span class="stale" title="A fonte não atualiza desde ${escapeHtml(iso ? new Date(iso).toLocaleString(LOCALE, {timeZone:TZ}) : "--")}. Mostrando o último dado disponível.">⚠ desatualizado</span>`;
+  }else el.textContent = text;
+}
 const newsItem = (n) => `<li><a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a><div class="small muted">${escapeHtml(n.source)} · ${timeAgo(n.date)}</div></li>`;
 
 /* ---------------- clock ---------------- */
@@ -499,9 +510,26 @@ async function loadAirQuality(){
 const BASEMAP = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const BASEMAP_CREDIT = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const radar = {map: null, layers: [], frames: [], index: 0, timer: null};
+// Leaflet (maps) is only downloaded when a map is about to be shown
+let leafletPromise = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(true);
+  if(!leafletPromise) leafletPromise = new Promise((resolve) => {
+    const base = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = base + "leaflet.min.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = base + "leaflet.min.js";
+    js.onload = () => resolve(true);
+    js.onerror = () => { leafletPromise = null; resolve(false); };
+    document.head.appendChild(js);
+  });
+  return leafletPromise;
+}
 
 async function loadRadar(){
-  if(!window.L){ $("#radar").innerHTML = `<p class="skeleton" style="padding:12px">Mapa indisponível.</p>`; return; }
+  if(!(await loadLeaflet())){ $("#radar").innerHTML = `<p class="skeleton" style="padding:12px">Mapa indisponível.</p>`; return; }
   if(!radar.map){
     radar.map = L.map("radar", {scrollWheelZoom:false}).setView([LAT, LON], 8);
     L.tileLayer(BASEMAP, {maxZoom:12, attribution:BASEMAP_CREDIT}).addTo(radar.map);
@@ -556,9 +584,13 @@ async function loadReservoir(){
 
     let yearAgo = "";
     if(series.length){
-      const target = new Date(r.reference_date); target.setFullYear(target.getFullYear() - 1);
-      const point = series.find(p => p.d === target.toISOString().slice(0, 10));
-      if(point) yearAgo = `<span class="small muted"> · há 1 ano: ${fmt(point.v)}%</span>`;
+      const target = noonOf(r.reference_date); target.setFullYear(target.getFullYear() - 1);
+      const point = nearestPoint(series, target, 7);
+      if(point){
+        const diff = v - point.v;
+        yearAgo = `<div class="mini" style="margin-top:10px"><span class="small muted">Mesma época do ano passado (${noonOf(point.d).toLocaleDateString(LOCALE)})</span>
+          <b>${fmt(point.v)}%</b><span class="small" style="color:${diff >= 0 ? "var(--ok)" : "var(--bad)"}">${diff >= 0 ? "▲" : "▼"} ${fmt(Math.abs(diff))} p.p. ${diff >= 0 ? "a mais" : "a menos"} hoje</span></div>`;
+      }
     }
     const arrow = r.change > 0 ? "▲" : r.change < 0 ? "▼" : "=";
     const change = r.change != null
@@ -566,17 +598,28 @@ async function loadReservoir(){
 
     $("#reservoir").innerHTML = `
       <div class="kpi">${fmt(v)}<small>% do volume</small></div>
-      <div class="small">${change} <span class="tag" style="background:${band[2]}">${band[1]}</span>${yearAgo}</div>
+      <div class="small">${change} <span class="tag" style="background:${band[2]}">${band[1]}</span></div>
       <div class="gauge"><i style="width:${Math.min(100, Math.max(0, v))}%;background:${band[2]}"></i></div>
       <div class="scale"><span>0</span><span>20</span><span>30</span><span>40</span><span>60</span><span>100%</span></div>
       ${r.rain_month_mm != null ? `<div class="two" style="margin-top:10px">
         <div class="mini"><span class="small muted">Chuva no mês</span><b>${fmt(r.rain_month_mm, 0)} mm</b></div>
         <div class="mini"><span class="small muted">Média do mês</span><b>${r.rain_month_avg_mm != null ? fmt(r.rain_month_avg_mm, 0) + " mm" : "--"}</b></div></div>` : ""}
+      ${yearAgo}
       ${series.length > 2 ? sparkline(series) : ""}
       <p class="small muted" style="margin:6px 0 0">Sistema Cantareira (Jaguari/Jacareí e demais represas). Dado de ${noonOf(r.reference_date).toLocaleDateString(LOCALE)}. Faixas da ANA.</p>`;
-    $("#updated-reservoir").textContent = timeAgo(r.updated_at);
-    setTile("tile-reservoir", `${fmt(v)}%`, `faixa ${band[1].toLowerCase()}${r.change != null ? ` · ${arrow} ${fmt(Math.abs(r.change))} p.p.` : ""}`);
+    // Sabesp publishes once a day: stale when the collector stopped or the reference date is old
+    setUpdated("updated-reservoir", timeAgo(r.updated_at), isStale(r.reference_date + "T12:00-03:00", 72) ? null : r.updated_at, 12);
+    const lastYear = series.length ? nearestPoint(series, (() => { const t = noonOf(r.reference_date); t.setFullYear(t.getFullYear() - 1); return t; })(), 7) : null;
+    setTile("tile-reservoir", `${fmt(v)}%`, `faixa ${band[1].toLowerCase()}${r.change != null ? ` · ${arrow} ${fmt(Math.abs(r.change))} p.p.` : ""}${lastYear ? `<br>há 1 ano: ${fmt(lastYear.v)}%` : ""}`);
   }catch(e){}
+}
+function nearestPoint(series, date, maxDays){
+  let best = null, bestGap = maxDays * 86400000 + 1;
+  for(const p of series){
+    const gap = Math.abs(noonOf(p.d) - date);
+    if(gap < bestGap){ best = p; bestGap = gap; }
+  }
+  return best;
 }
 function sparkline(series){
   const W = 320, H = 70, P = 4, values = series.map(p => p.v);
@@ -593,6 +636,16 @@ const COOKING_GAS = "GLP";   // ANP surveys cooking gas in the same sheet; it ha
 // Older collections may still use the raw ANP names
 const FUEL_ALIASES = {"GASOLINA COMUM":"GASOLINA", "DIESEL":"DIESEL S500"};
 const fuelName = (p) => escapeHtml(FUEL_NAMES[p] || p);
+// "06/12 a 12/12/2026" -> last day of the survey as an ISO time
+const weekEnd = (week) => { const m = /(\d{2})\/(\d{2})\/(\d{4})\s*$/.exec(week || ""); return m ? `${m[3]}-${m[2]}-${m[1]}T12:00-03:00` : null; };
+// Change of the city average since the previous ANP survey (the collector stores prev_avg)
+function fuelChange(p, withText = false){
+  if(p.prev_avg == null) return "";
+  const diff = p.avg - p.prev_avg;
+  if(Math.abs(diff) < 0.005) return `<span class="small muted">= ${withText ? "igual à semana anterior" : "estável"}</span>`;
+  const up = diff > 0;
+  return `<span class="small" style="color:${up ? "var(--bad)" : "var(--ok)"}">${up ? "▲" : "▼"} ${brl(Math.abs(diff))}${withText ? " na semana" : ""}</span>`;
+}
 
 async function loadFuel(){
   try{
@@ -611,18 +664,25 @@ async function loadFuel(){
       `<p class="small" style="margin:0 0 8px">Etanol está a <b>${fmt(ratio * 100, 0)}%</b> da gasolina: ${ethanolPays
         ? "<b style='color:var(--ok)'>compensa abastecer com etanol</b>" : "<b>gasolina compensa mais</b>"} (regra dos 70%).</p>`;
 
-    $("#fuel").innerHTML = comparison + `<table class="fuel">${f.products.map(p => `
+    const best = [gas, ethanol].filter(Boolean).map(p => {
+      const s = p.stations[0];
+      return `<div class="mini"><span class="small muted">${fuelName(p.product)} · mais barato</span><b>${brl(p.min)}</b>
+        <span class="small">${escapeHtml(s.name)}</span><span class="small muted" style="display:block">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""}</span></div>`;
+    }).join("");
+    $("#fuel").innerHTML = (best ? `<div class="two" style="margin-bottom:10px">${best}</div>` : "") + comparison + `<table class="fuel">${f.products.map(p => `
       <tr><td><b>${fuelName(p.product)}</b><div class="cheapest">mais barato: ${escapeHtml(p.stations[0].name)} · ${brl(p.min)}</div></td>
-      <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média · ${p.count} postos</div></td></tr>`).join("")}</table>
+      <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média · ${p.count} postos</div>${fuelChange(p)}</td></tr>`).join("")}</table>
+      ${f.products.some(p => p.prev_avg != null) && f.prev_week ? `<p class="small muted" style="margin:6px 0 0">Setas: variação da média em relação à pesquisa de ${escapeHtml(f.prev_week)}.</p>` : ""}
       ${f.products.map(p => `<details><summary>Todos os postos · ${fuelName(p.product)}</summary><ul class="list">${p.stations.map(s =>
         `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.brand)} · ${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span></li>`).join("")}</ul></details>`).join("")}
-      <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado.</p>`;
+      <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado. <a href="combustivel.html">Página com todos os postos</a></p>`;
     // Show when ANP surveyed the price, not when we downloaded it
-    $("#updated-fuel").textContent = f.week ? `pesquisa ANP ${f.week}` : timeAgo(f.updated_at);
+    // ANP surveys weekly; a survey that ended more than 2 weeks ago means the collector is stuck
+    setUpdated("updated-fuel", f.week ? `pesquisa ANP ${f.week}` : timeAgo(f.updated_at), weekEnd(f.week) && isStale(weekEnd(f.week), 24 * 16) ? null : f.updated_at, 48);
     if(gas){
       const cheapest = gas.stations[0];
       setTile("tile-fuel", brl(gas.min),
-        `${escapeHtml(cheapest.name)}<br>pesquisa ANP de ${escapeHtml(cheapest.date)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}`);
+        `${escapeHtml(cheapest.name)}<br>pesquisa ANP de ${escapeHtml(cheapest.date)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}${gas.prev_avg != null ? "<br>média " + fuelChange(gas, true) : ""}`);
     }
   }catch(e){}
 }
@@ -644,7 +704,9 @@ function renderCookingGas(gas, survey){
 async function loadAlerts(){
   try{
     const a = await loadData("alerts.json");
-    $("#alerts").innerHTML = (a.alerts || []).map(x => {
+    const staleNote = isStale(a.updated_at, 6)
+      ? `<div class="alert stale-note small">⚠ Não conseguimos consultar os alertas do INMET ${timeAgo(a.updated_at) || "recentemente"}. Confira em <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">alertas2.inmet.gov.br</a>.</div>` : "";
+    $("#alerts").innerHTML = staleNote + (a.alerts || []).map(x => {
       const until = x.end ? ` · até ${escapeHtml(x.end.slice(8, 10) + "/" + x.end.slice(5, 7) + " " + x.end.slice(11, 16))}` : "";
       return `<div class="alert ${x.level}"><b>⚠️ ${escapeHtml(x.title)}</b><small>${escapeHtml(x.description)}${until}</small></div>`;
     }).join("");
@@ -658,7 +720,7 @@ async function loadFires(){
     const q = await loadData("fires.json");
     if(q.total == null) throw 0;
     const plural = q.total > 1 ? "s" : "";
-    $("#updated-fires").textContent = timeAgo(q.updated_at);
+    setUpdated("updated-fires", timeAgo(q.updated_at), q.updated_at, 8);
     setTile("tile-fires", q.total ? `${q.total} foco${plural}` : "Nenhum foco",
       q.total ? `o mais perto a ${fmt(q.fires[0].km)} km (${escapeHtml(q.fires[0].city)})` : `num raio de ${q.radius_km} km`);
     if(!q.total){
@@ -668,7 +730,7 @@ async function loadFires(){
     $("#fires").innerHTML = `<div class="kpi" style="color:var(--bad)">${q.total}<small> foco${plural} em ${q.radius_km} km · 48 h</small></div>
       <div class="map short" id="fire-map" style="margin-top:8px"></div>
       <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>🔥 ${escapeHtml(f.city || "—")} · ${fmt(f.km)} km · ${escapeHtml((f.detected_utc || "").slice(0, 16))} UTC</li>`).join("")}</ul>`;
-    if(window.L){
+    if(await loadLeaflet()){
       fireMap = L.map("fire-map", {scrollWheelZoom:false}).setView([LAT, LON], 9);
       L.tileLayer(BASEMAP, {maxZoom:13, attribution:BASEMAP_CREDIT}).addTo(fireMap);
       L.circle([LAT, LON], {radius:q.radius_km * 1000, color:"#12807a", weight:1, fill:false}).addTo(fireMap);
@@ -711,7 +773,7 @@ async function loadDengue(){
         <div class="mini"><span class="small muted">Notificados em ${d.year}</span><b>${d.year_total.toLocaleString(LOCALE)}</b></div>
         <div class="mini"><span class="small muted">Por 100 mil hab. (semana)</span><b>${fmt(last.per_100k)}</b></div></div>
       <p class="small muted" style="margin:8px 0 0">Dados do InfoDengue (Fiocruz e FGV), semana de ${noonOf(last.start).toLocaleDateString(LOCALE)}. As semanas mais recentes ainda recebem notificações, por isso mostramos a estimativa. Elimine água parada: em caso de febre alta e dor no corpo, procure a unidade de saúde.</p>`;
-    $("#updated-dengue").textContent = `semana de ${shortDate(last.start)}`;
+    setUpdated("updated-dengue", `semana de ${shortDate(last.start)}`, isStale(last.start + "T12:00-03:00", 24 * 21) ? null : d.updated_at, 48);
     setTile("tile-dengue", `Alerta ${levelName.toLowerCase()}`, `~${last.estimated} casos na semana de ${shortDate(last.start)}${trend ? " · " + trend : ""}`);
   }catch(e){}
 }
@@ -757,7 +819,7 @@ async function loadEvents(){
   $("#events").innerHTML = dated.map(e => eventItem(e, today)).join("")
     + (running.length ? `<li class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:14px">Em cartaz e outros anúncios</li>`
       + running.map(e => eventItem(e, today)).join("") : "");
-  if(updated) $("#updated-events").textContent = timeAgo(updated);
+  if(updated) setUpdated("updated-events", timeAgo(updated), updated, 24);
   // Summary: what's coming up next (skip long-running ones that already started)
   const next = all.filter(e => rank(e) <= 1).slice(0, 4);
   if(next.length){
@@ -773,24 +835,14 @@ async function loadNews(){
     if(!n.news?.length) throw 0;
     $("#news").innerHTML = n.news.slice(0, 8).map(newsItem).join("");
     $("#tile-news").innerHTML = n.news.slice(0, 4).map(newsItem).join("");
-    $("#updated-news").textContent = timeAgo(n.updated_at);
+    setUpdated("updated-news", timeAgo(n.updated_at), n.updated_at, 12);
   }catch(e){}
 }
 
-/* ---------------- hand-edited data: pharmacy on duty, events, local dates ---------------- */
+/* ---------------- hand-edited data: events, local dates ---------------- */
 let manual = {}, manualLoaded = Promise.resolve();
 async function loadManual(){
   try{ manual = await loadData("manual.json"); }catch(e){ return; }
-  const today = todayIso();
-
-  const onDuty = (manual.pharmacy_on_duty || []).filter(p => p.date === today);
-  if(onDuty.length){
-    $("#pharmacy-card").hidden = false;
-    $("#pharmacy").innerHTML = onDuty.map(p => `<div class="kpi" style="font-size:22px">💊 ${escapeHtml(p.name)}</div>
-      <p class="small" style="margin:4px 0">${escapeHtml(p.address)}</p>
-      ${p.phone ? `<a class="btn ghost" href="tel:${escapeHtml(p.phone.replace(/\D/g, ""))}">📞 ${escapeHtml(p.phone)}</a>` : ""}`).join("<hr>");
-  }
-
   loadCalendar();
 }
 
@@ -856,14 +908,35 @@ const TAB_TITLES = {summary:"", weather:"Tempo · ", water:"Água e ambiente · 
 function showTab(){
   const tab = ROUTES[location.hash.slice(1)] || "summary";
   Object.values(ROUTES).forEach(t => { $("#tab-" + t).hidden = (t !== tab); });
-  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+  document.querySelectorAll("#tabs a").forEach(a => {
+    const on = a.dataset.tab === tab;
+    a.classList.toggle("on", on);
+    if(on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
   document.body.className = "tab-" + tab;
   // Leaflet maps need a size refresh once their tab becomes visible
   if(tab === "weather"){ if(!radar.map) loadRadar(); else setTimeout(() => radar.map.invalidateSize(), 50); }
   if(tab === "water" && fireMap) setTimeout(() => fireMap.invalidateSize(), 50);
   document.title = TAB_TITLES[tab] + "Bragança Paulista Agora · tempo, represa, combustível e trânsito";
 }
-window.addEventListener("hashchange", () => { showTab(); window.scrollTo({top:0}); countTab(); });
+// A summary tile or "see more" link opens its tab and scrolls to the matching card
+let pendingCard = null;
+document.addEventListener("click", (ev) => {
+  const link = ev.target.closest("a[data-card]");
+  if(!link) return;
+  pendingCard = link.dataset.card;
+  if(link.getAttribute("href") === location.hash){ ev.preventDefault(); scrollToPendingCard(); }
+});
+function scrollToPendingCard(){
+  const card = pendingCard && document.getElementById(pendingCard);
+  pendingCard = null;
+  if(!card || card.hidden){ window.scrollTo({top:0}); return; }
+  requestAnimationFrame(() => {
+    card.scrollIntoView({behavior:"smooth", block:"start"});
+    card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+  });
+}
+window.addEventListener("hashchange", () => { showTab(); scrollToPendingCard(); countTab(); });
 showTab();
 
 /* ---------------- visit stats (GoatCounter events; no cookies, no personal data) ---------------- */
@@ -884,7 +957,6 @@ const CLICKS = [
   ["#share", "clique-compartilhar"],
   ["#events a, #summary-events a", "clique-evento"],
   ["#news a, #tile-news a", "clique-noticia"],
-  ["#pharmacy a[href^='tel:']", "clique-farmacia-telefone"],
   ["footer a[target]", "clique-fonte-dados"],
   [".tile", null],  // summary tiles: named after their label below
 ];

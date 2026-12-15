@@ -180,6 +180,15 @@ def collect_reservoir():
                     series[day] = round(to_number(past["volumeUtilArmazenadoPorcentagem"]), 1)
             except Exception:
                 continue
+    # Exact point one year back, for the "same time last year" comparison
+    year_ago = datetime.strptime(latest_day, "%Y-%m-%d") - timedelta(days=365)
+    if not any(abs((datetime.strptime(d, "%Y-%m-%d") - year_ago).days) <= 1 for d in series):
+        try:
+            past = cantareira_on(year_ago.strftime("%Y-%m-%d"), system_id)
+            if past and past.get("volumeUtilArmazenadoPorcentagem") is not None:
+                series[year_ago.strftime("%Y-%m-%d")] = round(to_number(past["volumeUtilArmazenadoPorcentagem"]), 1)
+        except Exception:
+            pass
     series[latest_day] = round(volume, 1)
     points = [{"d": d, "v": v} for d, v in sorted(series.items())][-730:]
     write_json("reservoir_history.json", {"series": points})
@@ -202,16 +211,52 @@ PRODUCT_ORDER = ["GASOLINA", "GASOLINA ADITIVADA", "ETANOL", "DIESEL S10", "DIES
 PRODUCT_ALIASES = {"GASOLINA COMUM": "GASOLINA", "DIESEL": "DIESEL S500"}
 
 
-def collect_fuel():
-    import openpyxl  # installed by the workflow
+def anp_week(url):
+    m = re.search(r"(\d{4})_(\d{2})_(\d{2})-(\d{4})_(\d{2})_(\d{2})", url)
+    return f"{m.group(3)}/{m.group(2)} a {m.group(6)}/{m.group(5)}/{m.group(4)}" if m else ""
 
-    html = fetch(ANP_PAGE).decode("utf-8", "ignore")
-    links = re.findall(r'href="([^"]*revendas_lpc[^"]*\.xlsx)', html, flags=re.I)
+
+def collect_fuel():
+    page = fetch(ANP_PAGE).decode("utf-8", "ignore")
+    links = []
+    for link in re.findall(r'href="([^"]*revendas_lpc[^"]*\.xlsx)', page, flags=re.I):
+        link = "https://www.gov.br" + link if link.startswith("/") else link
+        if link not in links:
+            links.append(link)
     if not links:
         raise RuntimeError("per-station spreadsheet link not found on the ANP page")
     url = links[0]
-    if url.startswith("/"):
-        url = "https://www.gov.br" + url
+    week = anp_week(url)
+    products = fuel_products(url)
+
+    # Previous survey, to show how the city average moved since last week
+    previous = read_json("fuel.json", {}) or {}
+    prev_week, prev_products = None, None
+    if previous.get("week") and previous.get("week") != week and previous.get("products"):
+        prev_week, prev_products = previous["week"], previous["products"]
+    elif previous.get("week") == week and previous.get("prev_week"):
+        prev_week = previous["prev_week"]
+        prev_products = [{"product": p["product"], "avg": p["prev_avg"], "min": p.get("prev_min")}
+                         for p in previous.get("products", []) if p.get("prev_avg") is not None]
+    elif len(links) > 1:
+        try:
+            prev_week, prev_products = anp_week(links[1]), fuel_products(links[1])
+        except Exception:
+            pass
+    result = {"week": week, "source": url, "products": products}
+    if prev_products:
+        before = {PRODUCT_ALIASES.get(p["product"], p["product"]): p for p in prev_products}
+        for p in products:
+            if p["product"] in before:
+                p["prev_avg"] = before[p["product"]]["avg"]
+                p["prev_min"] = before[p["product"]].get("min")
+        result["prev_week"] = prev_week
+    return result
+
+
+def fuel_products(url):
+    """Per-product prices for the city's stations in one ANP spreadsheet."""
+    import openpyxl  # installed by the workflow
 
     workbook = openpyxl.load_workbook(io.BytesIO(fetch(url, timeout=180)), read_only=True, data_only=True)
     sheet = workbook.worksheets[0]
@@ -268,10 +313,7 @@ def collect_fuel():
             "stations": items,
         })
     products.sort(key=lambda p: PRODUCT_ORDER.index(p["product"]) if p["product"] in PRODUCT_ORDER else 99)
-
-    m = re.search(r"(\d{4})_(\d{2})_(\d{2})-(\d{4})_(\d{2})_(\d{2})", url)
-    week = f"{m.group(3)}/{m.group(2)} a {m.group(6)}/{m.group(5)}/{m.group(4)}" if m else ""
-    return {"week": week, "source": url, "products": products}
+    return products
 
 
 # ---------------------------------------------------------------- INPE
