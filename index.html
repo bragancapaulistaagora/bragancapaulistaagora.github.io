@@ -273,11 +273,15 @@ footer a{color:var(--muted)}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" hidden>
-    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Notícias, plantão, agenda e feriados</p></div>
+    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Notícias, plantão, gás de cozinha, agenda e feriados</p></div>
     <div class="grid">
       <section class="card" id="pharmacy-card" hidden>
         <h2>Farmácia de plantão</h2>
         <div id="pharmacy"></div>
+      </section>
+      <section class="card" id="gas-card" hidden>
+        <h2>Gás de cozinha · botijão 13 kg <span class="updated" id="updated-gas"></span></h2>
+        <div id="gas"></div>
       </section>
       <section class="card">
         <h2>Notícias <span class="updated" id="updated-news"></span></h2>
@@ -559,7 +563,8 @@ function sparkline(series){
 }
 
 /* ---------------- fuel prices (ANP, collected by GitHub Actions) ---------------- */
-const FUEL_NAMES = {"GASOLINA":"Gasolina comum","GASOLINA ADITIVADA":"Gasolina aditivada","ETANOL":"Etanol","DIESEL S10":"Diesel S10","DIESEL S500":"Diesel S500","GNV":"GNV","GLP":"Gás de cozinha (13 kg)"};
+const FUEL_NAMES = {"GASOLINA":"Gasolina comum","GASOLINA ADITIVADA":"Gasolina aditivada","ETANOL":"Etanol","DIESEL S10":"Diesel S10","DIESEL S500":"Diesel S500","GNV":"GNV"};
+const COOKING_GAS = "GLP";   // ANP surveys cooking gas in the same sheet; it has its own card
 // Older collections may still use the raw ANP names
 const FUEL_ALIASES = {"GASOLINA COMUM":"GASOLINA", "DIESEL":"DIESEL S500"};
 const fuelName = (p) => escapeHtml(FUEL_NAMES[p] || p);
@@ -569,6 +574,9 @@ async function loadFuel(){
     const f = await loadData("fuel.json");
     if(!f.products?.length) throw 0;
     f.products.forEach(p => { p.product = FUEL_ALIASES[p.product] || p.product; });
+    renderCookingGas(f.products.find(p => p.product === COOKING_GAS), f);
+    f.products = f.products.filter(p => p.product !== COOKING_GAS);
+    if(!f.products.length) throw 0;
     const order = Object.keys(FUEL_NAMES);
     f.products.sort((a, b) => (order.indexOf(a.product) + 1 || 99) - (order.indexOf(b.product) + 1 || 99));
     const gas = f.products.find(p => p.product === "GASOLINA"), ethanol = f.products.find(p => p.product === "ETANOL");
@@ -592,6 +600,19 @@ async function loadFuel(){
         `${escapeHtml(cheapest.name)}<br>pesquisa ANP de ${escapeHtml(cheapest.date)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}`);
     }
   }catch(e){}
+}
+
+function renderCookingGas(gas, survey){
+  if(!gas) return;
+  $("#gas-card").hidden = false;
+  $("#updated-gas").textContent = survey.week ? `pesquisa ANP ${survey.week}` : "";
+  $("#gas").innerHTML = `<div class="two">
+      <div class="mini"><span class="small muted">Mais barato</span><b>${brl(gas.min)}</b><span class="small muted">${escapeHtml(gas.stations[0].name)}</span></div>
+      <div class="mini"><span class="small muted">Média</span><b>${brl(gas.avg)}</b><span class="small muted">${gas.count} revendas pesquisadas</span></div>
+    </div>
+    <details><summary>Todas as revendas</summary><ul class="list">${gas.stations.map(s =>
+      `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span></li>`).join("")}</ul></details>
+    <p class="small muted" style="margin:8px 0 0">Preço do botijão de 13 kg na pesquisa semanal da ANP. Pode ter mudado desde a coleta.</p>`;
 }
 
 /* ---------------- weather alerts (INMET) ---------------- */
