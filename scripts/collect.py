@@ -84,18 +84,35 @@ def write_json(name, obj):
         json.dump(obj, f, ensure_ascii=False, indent=1)
 
 
+# Unchanged data is rewritten (with a new updated_at) at most this often, so the
+# workflow only commits and deploys when something actually changed.
+HEARTBEAT_HOURS = 3
+
+
+def content(data):
+    """The data without its bookkeeping fields, to tell whether it really changed."""
+    return {k: v for k, v in (data or {}).items() if k not in ("updated_at", "last_error")}
+
+
 def run(filename, collector):
     """Run one collector; on failure keep the last good data."""
+    previous = read_json(filename, {}) or {}
     try:
         data = collector()
+        if (content(data) == content(previous) and "last_error" not in previous
+                and updated_recently(filename, HEARTBEAT_HOURS)):
+            print(f"[same]  {filename}")
+            return
         data["updated_at"] = now().isoformat(timespec="minutes")
         write_json(filename, data)
         print(f"[ok]    {filename}")
     except Exception as e:  # noqa: BLE001
-        previous = read_json(filename, {}) or {}
-        previous["last_error"] = f"{now().isoformat(timespec='minutes')}: {e}"
-        write_json(filename, previous)
-        print(f"[error] {filename}: {e}", file=sys.stderr)
+        error = str(e)
+        # Keep the time of the first failure, so a source that stays down doesn't change the file
+        if not previous.get("last_error", "").endswith(": " + error):
+            previous["last_error"] = f"{now().isoformat(timespec='minutes')}: {error}"
+            write_json(filename, previous)
+        print(f"[error] {filename}: {error}", file=sys.stderr)
 
 
 # ---------------------------------------------------------------- Sabesp

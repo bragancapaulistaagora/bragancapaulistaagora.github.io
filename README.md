@@ -23,7 +23,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 
 - `index.html` is a static page (no build step). It fetches the weather APIs directly and reads the other data from `data/*.json`.
 - `scripts/collect.py` downloads and normalizes the sources that can't be called from the browser.
-- `.github/workflows/collect.yml` runs the collector every 30 minutes, commits the updated JSON, and deploys the site to GitHub Pages.
+- `.github/workflows/collect.yml` runs the collector every 30 minutes, commits the updated JSON, and deploys the site to GitHub Pages. Unchanged data is only rewritten every 3 hours, so scheduled runs with nothing new make no commit and no deploy.
 - Each collector is independent: if a source fails, the last good data is kept and a `last_error` field is added to its file.
 
 ```

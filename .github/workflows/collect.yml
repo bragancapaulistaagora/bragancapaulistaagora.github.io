@@ -20,6 +20,9 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      # Scheduled runs with no new data skip the deploy; pushes and manual runs always deploy
+      deploy: ${{ steps.commit.outputs.changed == 'true' || github.event_name != 'schedule' }}
     steps:
       # Always start from the latest main, even when triggered by an older push
       - uses: actions/checkout@v5
@@ -37,14 +40,17 @@ jobs:
         run: python scripts/collect.py
 
       - name: Commit data (keeps the history)
+        id: commit
         run: |
           git config user.name  "bragancapaulistaagora-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/
           if git diff --cached --quiet; then
             echo "Nothing new."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git commit -m "data: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
           # If main moved meanwhile, replay our commit on top, preferring the fresh data
           for attempt in 1 2 3; do
@@ -57,12 +63,14 @@ jobs:
           echo "Could not push the new data; it will be collected again on the next run."
 
       - name: Check data files are valid JSON
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           for f in data/*.json; do
             python -m json.tool "$f" > /dev/null || { echo "Invalid JSON: $f"; exit 1; }
           done
 
       - name: Build site folder
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         run: |
           mkdir -p _site
           cp -r index.html sobre.html privacidade.html manifest.webmanifest sw.js icon.svg og-image.png robots.txt sitemap.xml data _site/
@@ -70,12 +78,15 @@ jobs:
           [ -f CNAME ] && cp CNAME _site/ || true
 
       - uses: actions/configure-pages@v5
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@v4
+        if: steps.commit.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           path: _site
 
   deploy:
     needs: collect
+    if: needs.collect.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
