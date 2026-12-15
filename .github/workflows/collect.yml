@@ -2,7 +2,8 @@ name: Collect data and deploy site
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 minutes (free on public repositories)
+    # Every 30 minutes, off the busy :00/:30 marks (GitHub delays or drops scheduled runs there)
+    - cron: "7,37 * * * *"
   push:
     branches: [main]          # also deploy whenever something is edited
   workflow_dispatch: {}       # "Run workflow" button to run it by hand
