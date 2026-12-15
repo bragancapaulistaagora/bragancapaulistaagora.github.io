@@ -13,12 +13,15 @@ Sources:
   - INMET ......... weather alerts covering the region
   - Google News ... local headlines (with a politics filter)
   - InfoDengue .... weekly dengue alert level and cases (Fiocruz/FGV)
+  - Sympla ........ shows and paid events listed in the city
+  - Prefeitura .... free events announced on the city hall website
 
 Usage:
   python scripts/collect.py            # run every collector
   python scripts/collect.py fuel news  # run only the named ones
 """
 import csv
+import html
 import io
 import json
 import math
@@ -443,6 +446,173 @@ def collect_dengue():
     }
 
 
+# ---------------------------------------------------------------- events (Sympla + Prefeitura)
+SYMPLA_URL = "https://www.sympla.com.br/eventos?city=braganca-paulista-sp"
+PREFEITURA = "https://www.braganca.sp.gov.br"
+PREFEITURA_TAGS = {"cultural", "esportivo"}  # skip education and health posts (mostly services)
+MONTHS = {"jan": 1, "fev": 2, "mar": 3, "abr": 4, "mai": 5, "jun": 6,
+          "jul": 7, "ago": 8, "set": 9, "out": 10, "nov": 11, "dez": 12}
+MONTH_WORDS = "janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro"
+
+
+def text_of(fragment):
+    return html.unescape(re.sub(r"<[^>]+>|<!-- -->", "", fragment)).replace("\xa0", " ").strip()
+
+
+def make_date(day, month, year, ref):
+    """A date from day/month; without a year, the next occurrence after ref (allowing 60 days back)."""
+    if year:
+        return datetime(int(year), month, int(day)).date()
+    d = datetime(ref.year, month, int(day)).date()
+    return d if d >= ref - timedelta(days=60) else datetime(ref.year + 1, month, int(day)).date()
+
+
+def parse_sympla_when(text, today):
+    """'Sáb, 19 dez · 21h', '16 a 17 jan 2027', '31 dez 2026 a 3 jan 2027' -> (start, end, time)."""
+    when, _, hour = normalize(text).partition("·")
+    when = re.sub(r"^[a-z]+,\s*", "", when.strip())
+    m = re.match(r"(\d{1,2})(?:\s+([a-z]{3})\w*)?(?:\s+(\d{4}))?"
+                 r"(?:\s+a\s+(\d{1,2})\s+([a-z]{3})\w*(?:\s+(\d{4}))?)?$", when)
+    if not m:
+        return None, None, None
+    d1, m1, y1, d2, m2, y2 = m.groups()
+    m1 = m1 or m2
+    if m1 not in MONTHS:
+        return None, None, None
+    start = make_date(d1, MONTHS[m1], y1 or (y2 if not d2 or (m2 and MONTHS[m2] >= MONTHS[m1]) else None), today)
+    end = start
+    if d2:
+        end = make_date(d2, MONTHS[m2], y2, start)
+        if end < start:
+            end = make_date(d2, MONTHS[m2], start.year + 1, start)
+    t = re.search(r"(\d{1,2})h(\d{2})?", hour)
+    time = f"{int(t.group(1)):02d}:{t.group(2) or '00'}" if t else None
+    return start, end, time
+
+
+def collect_sympla(today):
+    page = fetch(SYMPLA_URL).decode("utf-8", "ignore")
+    cards = re.findall(r'<article[^>]*data-testid="event-card".*?</article>', page, re.S)
+    if not cards:
+        raise RuntimeError("no event cards on the Sympla page")
+    events = []
+    for card in cards:
+        title = re.search(r'<h3[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+        lines = [text_of(p) for p in re.findall(r"<p[^>]*>(.*?)</p>", card, re.S)]
+        if not title or not lines:
+            continue
+        start, end, time = parse_sympla_when(lines[0], today)
+        if not start:
+            continue
+        rest = " ".join(lines[1:])
+        price = re.search(r"R\$\s*([\d.]+,\d{2})", rest)
+        events.append({
+            "source": "sympla",
+            "name": text_of(title.group(2)),
+            "link": title.group(1).split("?")[0],
+            "start": start.isoformat(), "end": end.isoformat(), "time": time,
+            "price": to_number(price.group(1).replace(".", "")) if price else None,
+            "free": "gratis" in normalize(rest),
+        })
+    return events
+
+
+def dates_in_text(text, ref):
+    """Dates in a text: 'dia 18 de dezembro', 'de 12 a 18 de dezembro', 'dias 5 e 12 de dezembro'.
+    Returns (dates, end_dates): end_dates come from 'até 28 de fevereiro' or 'até o fim de dezembro'."""
+    text = normalize(text)
+    dates, ends = [], []
+    pattern = r"(\bate\s+(?:o\s+)?(?:dia\s+)?)?((?:\d{1,2}\s*(?:,|a|e|ao)\s*)*\d{1,2})\s+de\s+(" + MONTH_WORDS + ")"
+    for until, days, month in re.findall(pattern, text):
+        for day in re.findall(r"\d{1,2}", days):
+            try:
+                (ends if until else dates).append(make_date(day, MONTHS[month[:3]], None, ref))
+            except ValueError:
+                pass
+    for month in re.findall(r"(?:fim|final) de (" + MONTH_WORDS + ")", text):
+        first = make_date(1, MONTHS[month[:3]], None, ref)
+        ends.append((first.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1))
+    return dates, ends
+
+
+def collect_prefeitura(today):
+    page = fetch(PREFEITURA + "/eventos").decode("utf-8", "ignore")
+    items = re.findall(r'<li class="list-item[^"]*">(.*?)</li>', page, re.S)
+    if not items:
+        raise RuntimeError("no items on the city hall events page")
+    events, seen = [], set()
+    for item in items:
+        tag = re.search(r'class="list-tag">(.*?)<', item, re.S)
+        posted = re.search(r'class="list-date">\s*(\d{2})/(\d{2})/(\d{4})', item)
+        title = re.search(r'class="list-title">\s*<a href="([^"]+)"[^>]*>(.*?)</a>', item, re.S)
+        if not (tag and posted and title) or normalize(text_of(tag.group(1))) not in PREFEITURA_TAGS:
+            continue
+        slug = title.group(1).rstrip("/").rsplit("/", 1)[-1]
+        if slug in seen:
+            continue
+        seen.add(slug)
+        posted = datetime(int(posted.group(3)), int(posted.group(2)), int(posted.group(1))).date()
+        name = text_of(title.group(2))
+        summary = text_of(" ".join(re.findall(r"<p[^>]*>(.*?)</p>", item, re.S)))
+        dates, ends = dates_in_text(name + " " + summary, posted)
+        if not dates and not ends:
+            # Look for the dates in the post itself (its schedule, if it has one)
+            try:
+                body = fetch(PREFEITURA + title.group(1)).decode("utf-8", "ignore")
+                body = body.split("Postagens Relacionadas")[0]
+                for paragraph in re.findall(r"<p[^>]*>(.*?)</p>", body, re.S):
+                    found, found_ends = dates_in_text(text_of(paragraph), posted)
+                    dates += found
+                    ends += found_ends
+            except Exception:
+                pass
+        # The city hall often posts about the same event more than once: keep the newest post
+        # (same end date and at least 3 words of the title in common)
+        end = max(dates + ends).isoformat() if dates or ends else None
+        words = set(w for w in re.findall(r"[a-z0-9]{5,}", normalize(name)) if w not in ("braganca", "paulista"))
+        if end and any(ev["end"] == end and len(ev["words"] & words) >= 3 for ev in events):
+            continue
+        events.append({
+            "words": words,
+            "source": "prefeitura",
+            "name": name,
+            "summary": summary[:220],
+            "link": PREFEITURA + title.group(1),
+            # "até 28 de fevereiro" alone: running from the post date until then
+            "start": (min(dates) if dates else posted).isoformat() if dates or ends else None,
+            "end": end,
+            "posted": posted.isoformat(),
+            "free": True,
+        })
+    for ev in events:
+        del ev["words"]
+    return events
+
+
+def collect_events():
+    today = now().date()
+    previous = (read_json("events.json", {}) or {}).get("events", [])
+    events, errors = [], []
+    for source, collector in (("sympla", collect_sympla), ("prefeitura", collect_prefeitura)):
+        try:
+            events += collector(today)
+        except Exception as e:  # keep this source's last good events
+            errors.append(f"{source}: {e}")
+            events += [ev for ev in previous if ev.get("source") == source]
+    if len(errors) == 2:
+        raise RuntimeError("; ".join(errors))
+
+    # Keep what hasn't ended; posts without a date only while they are recent
+    recent = (today - timedelta(days=10)).isoformat()
+    events = [ev for ev in events if (ev["end"] or "") >= today.isoformat()
+              or (not ev["end"] and ev.get("posted", "") >= recent)]
+    events.sort(key=lambda ev: (ev["start"] is None, ev["start"] or "", ev.get("time") or ""))
+    result = {"events": events[:40]}
+    if errors:
+        result["source_errors"] = errors
+    return result
+
+
 # ---------------------------------------------------------------- main
 COLLECTORS = {
     "reservoir": ("reservoir.json", collect_reservoir),
@@ -451,9 +621,10 @@ COLLECTORS = {
     "alerts": ("alerts.json", collect_alerts),
     "news": ("news.json", collect_news),
     "dengue": ("dengue.json", collect_dengue),
+    "events": ("events.json", collect_events),
 }
-# ANP and InfoDengue publish once a week, so download them only every few hours
-MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6}
+# Slow-changing sources are downloaded only every few hours (keep these >= HEARTBEAT_HOURS)
+MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3}
 
 
 def updated_recently(filename, hours):

@@ -225,6 +225,10 @@ footer a{color:var(--muted)}
       <a class="tile cat-city" href="#cidade"><span class="tile-label">🦟 Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a>
     </div>
     <div class="ad-slot" data-ad="1" style="margin-top:12px"></div>
+    <div class="card cat-city" style="margin-top:12px" id="summary-events-card" hidden>
+      <h2>🎟️ Próximos eventos <a class="more" href="#cidade">ver agenda →</a></h2>
+      <ul class="list" id="summary-events"></ul>
+    </div>
     <div class="card cat-city" style="margin-top:12px">
       <h2>📰 Últimas da cidade <a class="more" href="#cidade">ver tudo →</a></h2>
       <ul class="list" id="tile-news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
@@ -291,8 +295,12 @@ footer a{color:var(--muted)}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" hidden>
-    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Notícias, dengue, plantão, gás de cozinha, agenda e feriados</p></div>
+    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Agenda de eventos, notícias, dengue, plantão, gás de cozinha e feriados</p></div>
     <div class="grid">
+      <section class="card" id="events-card" hidden>
+        <h2>Agenda · eventos e shows <span class="updated" id="updated-events"></span></h2>
+        <ul class="list" id="events"></ul>
+      </section>
       <section class="card" id="pharmacy-card" hidden>
         <h2>Farmácia de plantão</h2>
         <div id="pharmacy"></div>
@@ -308,10 +316,6 @@ footer a{color:var(--muted)}
       <section class="card">
         <h2>Notícias <span class="updated" id="updated-news"></span></h2>
         <ul class="list" id="news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
-      </section>
-      <section class="card" id="events-card" hidden>
-        <h2>Agenda</h2>
-        <ul class="list" id="events"></ul>
       </section>
       <section class="card">
         <h2>Calendário</h2>
@@ -712,6 +716,56 @@ async function loadDengue(){
   }catch(e){}
 }
 
+/* ---------------- events (Sympla + city hall, collected by GitHub Actions; plus manual.json) ---------------- */
+const dayMonth = (iso) => noonOf(iso).toLocaleDateString(LOCALE, {day:"numeric", month:"short"}).replace(".", "");
+function eventWhen(e, today){
+  if(!e.start) return e.posted ? `anunciado em ${shortDate(e.posted)}` : "";
+  if(e.end && e.end !== e.start){
+    if(e.start <= today) return `até ${dayMonth(e.end)}`;   // already running
+    return e.start.slice(0, 7) === e.end.slice(0, 7)
+      ? `${+e.start.slice(8)} a ${dayMonth(e.end)}`     // same month: "19 a 20 de dez"
+      : `${dayMonth(e.start)} a ${dayMonth(e.end)}`;
+  }
+  const day = e.start === today ? "hoje" : noonOf(e.start).toLocaleDateString(LOCALE, {weekday:"short", day:"numeric", month:"short"}).replace(/\./g, "");
+  return day + (e.time ? " · " + e.time.replace(":00", "h").replace(":", "h") : "");
+}
+function eventItem(e, today){
+  const price = e.free ? `<span class="tag" style="background:var(--ok)">Grátis</span>`
+    : e.price != null ? `<span class="small">a partir de <b>${brl(e.price)}</b></span>` : "";
+  const source = {sympla:"Sympla", prefeitura:"Prefeitura"}[e.source] || "";
+  const name = e.link ? `<a href="${escapeHtml(e.link)}" target="_blank" rel="noopener">${escapeHtml(e.name)}</a>` : `<b>${escapeHtml(e.name)}</b>`;
+  return `<li>${e.featured ? "⭐ " : ""}${name}
+    <div class="small muted">📅 ${eventWhen(e, today)}${e.place ? " · " + escapeHtml(e.place) : ""}${source ? " · " + source : ""}</div>
+    ${price ? `<div style="margin-top:3px">${price}</div>` : ""}</li>`;
+}
+async function loadEvents(){
+  await manualLoaded;
+  const today = todayIso();
+  let collected = [], updated = "";
+  try{ const d = await loadData("events.json"); collected = d.events || []; updated = d.updated_at; }catch(e){}
+  // manual.json events: same shape, featured ones first
+  const handPicked = (manual.events || []).map(e => ({...e, start:e.date, end:e.date, free:e.free, source:"manual"}));
+  // Order: featured, then dated events by day, then long-running ones already open ("até 31 dez"), then undated posts
+  const rank = (e) => e.featured ? 0 : !e.start ? 3 : (e.start < today && e.end > e.start) ? 2 : 1;
+  const all = [...handPicked, ...collected]
+    .filter(e => !e.end || e.end >= today)
+    .sort((a, b) => rank(a) - rank(b)
+      || (a.start || "").localeCompare(b.start || "") || (a.time || "").localeCompare(b.time || ""));
+  if(!all.length) return;
+  $("#events-card").hidden = false;
+  const dated = all.filter(e => rank(e) <= 1).slice(0, 15), running = all.filter(e => rank(e) >= 2).slice(0, 8);
+  $("#events").innerHTML = dated.map(e => eventItem(e, today)).join("")
+    + (running.length ? `<li class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:14px">Em cartaz e outros anúncios</li>`
+      + running.map(e => eventItem(e, today)).join("") : "");
+  if(updated) $("#updated-events").textContent = timeAgo(updated);
+  // Summary: what's coming up next (skip long-running ones that already started)
+  const next = all.filter(e => rank(e) <= 1).slice(0, 4);
+  if(next.length){
+    $("#summary-events-card").hidden = false;
+    $("#summary-events").innerHTML = next.map(e => eventItem(e, today)).join("");
+  }
+}
+
 /* ---------------- news (Google News, politics filtered out) ---------------- */
 async function loadNews(){
   try{
@@ -724,7 +778,7 @@ async function loadNews(){
 }
 
 /* ---------------- hand-edited data: pharmacy on duty, events, local dates ---------------- */
-let manual = {};
+let manual = {}, manualLoaded = Promise.resolve();
 async function loadManual(){
   try{ manual = await loadData("manual.json"); }catch(e){ return; }
   const today = todayIso();
@@ -737,15 +791,6 @@ async function loadManual(){
       ${p.phone ? `<a class="btn ghost" href="tel:${escapeHtml(p.phone.replace(/\D/g, ""))}">📞 ${escapeHtml(p.phone)}</a>` : ""}`).join("<hr>");
   }
 
-  const events = (manual.events || []).filter(e => e.date >= today)
-    .sort((a, b) => (a.featured === b.featured ? 0 : a.featured ? -1 : 1) || a.date.localeCompare(b.date))
-    .slice(0, 8);
-  if(events.length){
-    $("#events-card").hidden = false;
-    $("#events").innerHTML = events.map(e => `<li>${e.featured ? "⭐ " : ""}${e.link
-      ? `<a href="${escapeHtml(e.link)}" target="_blank" rel="noopener">${escapeHtml(e.name)}</a>` : `<b>${escapeHtml(e.name)}</b>`}
-      <div class="small muted">${noonOf(e.date).toLocaleDateString(LOCALE, {weekday:"short", day:"numeric", month:"short"})}${e.time ? " · " + escapeHtml(e.time) : ""}${e.place ? " · " + escapeHtml(e.place) : ""}</div></li>`).join("");
-  }
   loadCalendar();
 }
 
@@ -824,9 +869,10 @@ showTab();
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
   loadWeather().then(loadAirQuality);
-  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue();
+  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents();
 }
-refreshAll(); loadManual(); loadAds();
+manualLoaded = loadManual();
+refreshAll(); loadAds();
 setInterval(refreshAll, 10 * MINUTE);
 setInterval(() => { if(radar.map) loadRadar(); }, 10 * MINUTE);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) refreshAll(); });

@@ -1,6 +1,6 @@
 # Bragança Paulista Agora
 
-Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, reservoir level, fuel prices, traffic, weather alerts, wildfires, dengue and local news, all on one page.
+Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, reservoir level, fuel prices, traffic, weather alerts, wildfires, dengue, events and local news, all on one page.
 
 **Live site:** https://bragancapaulistaagora.github.io
 
@@ -15,6 +15,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 | Weather alerts | [INMET](https://alertas2.inmet.gov.br/) | every 30 min |
 | Wildfire hotspots (40 km radius) | [INPE](https://terrabrasilis.dpi.inpe.br/queimadas/) | every 30 min |
 | Dengue alert level and weekly cases | [InfoDengue](https://info.dengue.mat.br/) (Fiocruz/FGV) | weekly (checked every 6 h) |
+| Events and shows | [Sympla](https://www.sympla.com.br/eventos?city=braganca-paulista-sp) (paid events) and the [city hall events page](https://www.braganca.sp.gov.br/eventos) (free events; dates read from the text) | every 3 h |
 | Local news (politics filtered out) | Google News | every 30 min |
 | Live traffic | Waze | real time |
 | Holidays | [BrasilAPI](https://brasilapi.com.br/) | in the browser |
@@ -51,4 +52,4 @@ python -m http.server                # then open http://localhost:8000
 
 ## Editing content
 
-`data/manual.json` holds the content that can't be collected automatically (pharmacy on duty, events, local dates). Empty lists hide their section. The site text is in Portuguese.
+`data/manual.json` holds the content that can't be collected automatically (pharmacy on duty, local dates) and events you want to add or feature by hand (they are shown with the collected ones; `"featured": true` puts them first). Empty lists hide their section. The site text is in Portuguese.

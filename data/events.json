@@ -1,0 +1,225 @@
+{
+ "events": [
+  {
+   "source": "prefeitura",
+   "name": "Natal de Luzes e Encantos 2026 leva decoração, cultura e atrações a diversos pontos de Bragança Paulista",
+   "summary": "Programação reúne atividades para toda a família, decoração especial em 15 pontos da cidade, apresentações culturais, feiras natalinas, projeções mapeadas e encontros com o Papai Noel.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/natal-de-luzes-e-encantos-2026-leva-decoracao-cultura-e-atracoes-a-diversos-pontos-de-braganca-paulista",
+   "start": "2026-11-14",
+   "end": "2026-12-31",
+   "posted": "2026-12-11",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "name": "Exposição apresenta a arte e o processo criativo de Domingos Vicchiatti no Centro Cultural Prefeito Jesus Adib Abi Chedid",
+   "summary": "Mostra reúne peças do acervo municipal Oswaldo Russomano e convida o público a conhecer diferentes etapas da criação artística.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/exposicao-apresenta-a-arte-e-o-processo-criativo-de-domingos-vicchiatti-no-centro-cultural-prefeito-jesus-adib-abi-chedid",
+   "start": "2026-12-11",
+   "end": "2027-02-28",
+   "posted": "2026-12-11",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "name": "Exposição da Graphis Escola de Desenho celebra a arte, a criatividade e o talento no Centro Cultural Prefeito Jesus Adib Abi Chedid",
+   "summary": "Mostra reúne trabalhos dos alunos e apresenta uma homenagem especial à artista japonesa Yayoi Kusama. A visitação é gratuita e aberta à população, de 12 a 18 de dezembro, no Centro Cultural.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/exposicao-da-graphis-escola-de-desenho-celebra-a-arte-a-criatividade-e-o-talento-no-centro-cultural-prefeito-jesus-adib-abi-chedid",
+   "start": "2026-12-12",
+   "end": "2026-12-18",
+   "posted": "2026-12-04",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "name": "Bragança Paulista celebra 263 anos de história com grande festa, música e valorização da cultura, do turismo e do comércio local",
+   "summary": "Grupo Pixote e Papel.Com são as atrações da comemoração no Lago do Taboão, no dia 15 de dezembro, em uma programação especial integrada ao Natal de Luzes e Encantos 2026.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/braganca-paulista-celebra-263-anos-de-historia-com-grande-festa-musica-e-valorizacao-da-cultura-do-turismo-e-do-comercio-local",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "posted": "2026-12-14",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "name": "Aniversário de 263 anos da cidade terá grande show do Grupo Pixote no Lago do Taboão",
+   "summary": "Aniversário de Bragança Paulista será celebrado com uma grande festa popular, reunindo música, cultura, lazer e o encanto do Natal de Luzes e Encantos 2026.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/aniversario-de-263-anos-da-cidade-tera-grande-show-do-grupo-pixote-no-lago-do-taboao",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "posted": "2026-12-04",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "name": "Mini Cidade do Trânsito terá programação especial de Natal no dia 18 de dezembro",
+   "summary": "Espaço estará aberto ao público das 15h às 21h; nos demais dias, funcionamento segue normalmente com as atividades educativas.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/mini-cidade-do-transito-tera-programacao-especial-de-natal-no-dia-18-de-dezembro",
+   "start": "2026-12-18",
+   "end": "2026-12-18",
+   "posted": "2026-12-11",
+   "free": true
+  },
+  {
+   "source": "sympla",
+   "name": "Baile do Busca especial de Natal",
+   "link": "https://www.sympla.com.br/evento/baile-do-busca-especial-de-natal/3631713",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "time": null,
+   "price": 88.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "3º Espetáculo de Encerramento  Escola Fagundes",
+   "link": "https://www.sympla.com.br/evento/3o-espetaculo-de-encerramento-escola-fagundes/3630072",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "10:00",
+   "price": 43.99,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "MJ The Show - Um Tributo a Michael Jackson em Bragança Paulista/SP",
+   "link": "https://bileto.sympla.com.br/event/129544",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "21:00",
+   "price": 70.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "HIGGY EXPERIENCE - EDIÇÃO HYROX - Higgy Girls Club X FPS Centro de Treinamento Híbrido",
+   "link": "https://www.sympla.com.br/evento/higgy-experience-edicao-hyrox-higgy-girls-club-x-fps-centro-de-treinamento-hibrido/3674773",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "08:30",
+   "price": 33.99,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Experiência Presencial: Yoga e Cavalos",
+   "link": "https://www.sympla.com.br/evento/experiencia-presencial-yoga-e-cavalos/3677676",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "time": "10:00",
+   "price": 330.4,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Formatura Ballet e Confraternização do Studio Aline Lencini",
+   "link": "https://www.sympla.com.br/evento/formatura-ballet-e-confraternizacao-do-studio-aline-lencini/3646305",
+   "start": "2026-12-22",
+   "end": "2026-12-23",
+   "time": null,
+   "price": 44.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Natal 2026 • Noite do Tim com banda Monallizza",
+   "link": "https://www.sympla.com.br/evento/natal-2026-noite-do-tim-com-banda-monallizza/3558805",
+   "start": "2026-12-24",
+   "end": "2026-12-25",
+   "time": null,
+   "price": 132.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "RETIRO ESTELAR REVEILLON SHAMBALLA 2027",
+   "link": "https://www.sympla.com.br/evento/retiro-estelar-reveillon-shamballa-2027/3525203",
+   "start": "2026-12-31",
+   "end": "2027-01-03",
+   "time": null,
+   "price": 1646.7,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "ANO NOVO - DONA IGNÁCIA",
+   "link": "https://www.sympla.com.br/evento/ano-novo-dona-ignacia/3565818",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "time": null,
+   "price": 550.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Bardo e Fada em BRAGANÇA PAULISTA - SP",
+   "link": "https://www.sympla.com.br/evento/bardo-e-fada-em-braganca-paulista-sp/3237947",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "18:00",
+   "price": 23.99,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Acampamento Horsemanship e Arquearia",
+   "link": "https://www.sympla.com.br/evento/acampamento-horsemanship-e-arquearia/3677829",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "time": null,
+   "price": 2385.6,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Mato Seco no Galpão Busca Vida",
+   "link": "https://www.sympla.com.br/evento/mato-seco-no-galpao-busca-vida/3681515",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "time": null,
+   "price": 44.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "RETIRO ESTELAR CARNAVAL 2027",
+   "link": "https://www.sympla.com.br/evento/retiro-estelar-carnaval-2027/3588627",
+   "start": "2027-02-05",
+   "end": "2027-02-09",
+   "time": null,
+   "price": 1646.7,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "CLUBE DOS CANALHAS EM BRAGANÇA PAULISTA - SP",
+   "link": "https://bileto.sympla.com.br/event/129190",
+   "start": "2027-02-19",
+   "end": "2027-02-19",
+   "time": "21:30",
+   "price": 95.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Fina Seleta 7ª Edição",
+   "link": "https://www.sympla.com.br/evento/fina-seleta-7a-edicao/3683402",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "time": null,
+   "price": 44.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
+   "name": "Congresso Nacional de Muay Thai - 2027",
+   "link": "https://www.sympla.com.br/evento/congresso-nacional-de-muay-thai-2027/3393579",
+   "start": "2027-09-20",
+   "end": "2027-09-26",
+   "time": null,
+   "price": 659.89,
+   "free": false
+  }
+ ],
+ "updated_at": "2026-12-15T11:18-03:00"
+}
