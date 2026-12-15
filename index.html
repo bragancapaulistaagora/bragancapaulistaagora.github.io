@@ -558,13 +558,16 @@ function sparkline(series){
 }
 
 /* ---------------- fuel prices (ANP, collected by GitHub Actions) ---------------- */
-const FUEL_NAMES = {"GASOLINA":"Gasolina comum","GASOLINA ADITIVADA":"Gasolina aditivada","ETANOL":"Etanol","DIESEL S10":"Diesel S10","DIESEL":"Diesel S500","GNV":"GNV"};
+const FUEL_NAMES = {"GASOLINA":"Gasolina comum","GASOLINA ADITIVADA":"Gasolina aditivada","ETANOL":"Etanol","DIESEL S10":"Diesel S10","DIESEL S500":"Diesel S500","GNV":"GNV","GLP":"Gás de cozinha (13 kg)"};
+// Older collections may still use the raw ANP names
+const FUEL_ALIASES = {"GASOLINA COMUM":"GASOLINA", "DIESEL":"DIESEL S500"};
 const fuelName = (p) => escapeHtml(FUEL_NAMES[p] || p);
 
 async function loadFuel(){
   try{
     const f = await loadData("fuel.json");
     if(!f.products?.length) throw 0;
+    f.products.forEach(p => { p.product = FUEL_ALIASES[p.product] || p.product; });
     const gas = f.products.find(p => p.product === "GASOLINA"), ethanol = f.products.find(p => p.product === "ETANOL");
     const ratio = gas && ethanol ? ethanol.avg / gas.avg : null;
     const ethanolPays = ratio != null && ratio <= 0.7;   // the classic 70% rule
