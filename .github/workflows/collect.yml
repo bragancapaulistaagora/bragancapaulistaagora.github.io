@@ -1,0 +1,64 @@
+name: Collect data and deploy site
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # every 30 minutes (free on public repositories)
+  push:
+    branches: [main]          # also deploy whenever something is edited
+  workflow_dispatch: {}       # "Run workflow" button to run it by hand
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openpyxl
+
+      - name: Run collectors
+        run: python scripts/collect.py
+
+      - name: Commit data (keeps the history)
+        run: |
+          git config user.name  "bragancapaulistaagora-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "data: $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')"
+            git pull --rebase --autostash || true
+            git push || echo "push failed, will retry on the next run"
+          fi
+
+      - name: Build site folder
+        run: |
+          mkdir -p _site
+          cp -r index.html sobre.html privacidade.html manifest.webmanifest sw.js icon.svg data _site/
+          [ -f ads.txt ] && cp ads.txt _site/ || true
+          [ -f CNAME ] && cp CNAME _site/ || true
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
