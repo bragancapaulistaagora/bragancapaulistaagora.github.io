@@ -1,0 +1,547 @@
+{
+ "week": "06/12 a 12/12/2026",
+ "source": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/revendas_lpc_2026_12_06-2026_12_12.xlsx",
+ "products": [
+  {
+   "product": "GASOLINA ADITIVADA",
+   "avg": 6.738,
+   "min": 6.29,
+   "max": 7.29,
+   "count": 10,
+   "stations": [
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.29,
+     "name": "Joao Valle Posto De Servicos Ltda",
+     "address": "Avenida Francisco Samuel Lucchesi Filho 500",
+     "district": "Penha",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.31,
+     "name": "Posto Cinco Skinas",
+     "address": "Alameda Marajo 22",
+     "district": "Resid. Das Ilhas",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.37,
+     "name": "Mc Posto De Servicos Ltda",
+     "address": "Avenida Doutor Plinio Salgado 5005",
+     "district": "Cruzeiro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.69,
+     "name": "Auto Posto Midas Ltda",
+     "address": "Rua Doutor Freitas 436",
+     "district": "Matadouro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.77,
+     "name": "Auto Posto Brasil Grill",
+     "address": "Rodovia Fernao Dias S/N",
+     "district": "Penha",
+     "brand": "Vibra",
+     "date": "07/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.89,
+     "name": "Posto Europa Iii",
+     "address": "Rua Cel. Leme 499",
+     "district": "Centro",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.89,
+     "name": "Auto Posto Imigrantes De Braganca Paulista Ltda",
+     "address": "Avenida Dos Imigrantes 3500",
+     "district": "Jardim Sao Lourenco",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.89,
+     "name": "Auto Posto Sabella Ltda",
+     "address": "Praca Cel Jacinto Osorio 5",
+     "district": "Matadouro",
+     "brand": "Raizen",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 6.99,
+     "name": "Posto Taboao",
+     "address": "Rua Antonio Pires Pimentel 2520",
+     "district": "Taboao",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA ADITIVADA",
+     "price": 7.29,
+     "name": "Centro Comercial Avenida Imigrantes Ltda",
+     "address": "Avenida Dos Imigrantes 1383",
+     "district": "Jardim America",
+     "brand": "Vibra",
+     "date": "08/12"
+    }
+   ]
+  },
+  {
+   "product": "ETANOL",
+   "avg": 4.388,
+   "min": 3.97,
+   "max": 4.79,
+   "count": 10,
+   "stations": [
+    {
+     "product": "ETANOL",
+     "price": 3.97,
+     "name": "Mc Posto De Servicos Ltda",
+     "address": "Avenida Doutor Plinio Salgado 5005",
+     "district": "Cruzeiro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.09,
+     "name": "Posto Europa Iii",
+     "address": "Rua Cel. Leme 499",
+     "district": "Centro",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.19,
+     "name": "Joao Valle Posto De Servicos Ltda",
+     "address": "Avenida Francisco Samuel Lucchesi Filho 500",
+     "district": "Penha",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.2,
+     "name": "Posto Cinco Skinas",
+     "address": "Alameda Marajo 22",
+     "district": "Resid. Das Ilhas",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.29,
+     "name": "Posto Taboao",
+     "address": "Rua Antonio Pires Pimentel 2520",
+     "district": "Taboao",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.39,
+     "name": "Auto Posto Midas Ltda",
+     "address": "Rua Doutor Freitas 436",
+     "district": "Matadouro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.58,
+     "name": "Auto Posto Brasil Grill",
+     "address": "Rodovia Fernao Dias S/N",
+     "district": "Penha",
+     "brand": "Vibra",
+     "date": "07/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.59,
+     "name": "Auto Posto Imigrantes De Braganca Paulista Ltda",
+     "address": "Avenida Dos Imigrantes 3500",
+     "district": "Jardim Sao Lourenco",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.79,
+     "name": "Auto Posto Sabella Ltda",
+     "address": "Praca Cel Jacinto Osorio 5",
+     "district": "Matadouro",
+     "brand": "Raizen",
+     "date": "08/12"
+    },
+    {
+     "product": "ETANOL",
+     "price": 4.79,
+     "name": "Centro Comercial Avenida Imigrantes Ltda",
+     "address": "Avenida Dos Imigrantes 1383",
+     "district": "Jardim America",
+     "brand": "Vibra",
+     "date": "08/12"
+    }
+   ]
+  },
+  {
+   "product": "DIESEL S10",
+   "avg": 7.539,
+   "min": 6.89,
+   "max": 7.99,
+   "count": 9,
+   "stations": [
+    {
+     "product": "DIESEL S10",
+     "price": 6.89,
+     "name": "Auto Posto Brasil Grill",
+     "address": "Rodovia Fernao Dias S/N",
+     "district": "Penha",
+     "brand": "Vibra",
+     "date": "07/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 6.97,
+     "name": "Mc Posto De Servicos Ltda",
+     "address": "Avenida Doutor Plinio Salgado 5005",
+     "district": "Cruzeiro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.01,
+     "name": "Posto Cinco Skinas",
+     "address": "Alameda Marajo 22",
+     "district": "Resid. Das Ilhas",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.49,
+     "name": "Joao Valle Posto De Servicos Ltda",
+     "address": "Avenida Francisco Samuel Lucchesi Filho 500",
+     "district": "Penha",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.74,
+     "name": "Auto Posto Imigrantes De Braganca Paulista Ltda",
+     "address": "Avenida Dos Imigrantes 3500",
+     "district": "Jardim Sao Lourenco",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.79,
+     "name": "Auto Posto Midas Ltda",
+     "address": "Rua Doutor Freitas 436",
+     "district": "Matadouro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.98,
+     "name": "Auto Posto Sabella Ltda",
+     "address": "Praca Cel Jacinto Osorio 5",
+     "district": "Matadouro",
+     "brand": "Raizen",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.99,
+     "name": "Posto Taboao",
+     "address": "Rua Antonio Pires Pimentel 2520",
+     "district": "Taboao",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S10",
+     "price": 7.99,
+     "name": "Centro Comercial Avenida Imigrantes Ltda",
+     "address": "Avenida Dos Imigrantes 1383",
+     "district": "Jardim America",
+     "brand": "Vibra",
+     "date": "08/12"
+    }
+   ]
+  },
+  {
+   "product": "GLP",
+   "avg": 115.419,
+   "min": 109.0,
+   "max": 120.0,
+   "count": 9,
+   "stations": [
+    {
+     "product": "GLP",
+     "price": 109.0,
+     "name": "C. M. Rosa Gas",
+     "address": "Avenida Doutor Tancredo De Almeida Neves 621",
+     "district": "Jardim Sevilha",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GLP",
+     "price": 109.0,
+     "name": "Auto Posto Biquinha Iii",
+     "address": "Rodovia Alkindar Monteiro Junqueira S/N",
+     "district": "Campo Novo",
+     "brand": "Supergasbras Energia",
+     "date": "10/12"
+    },
+    {
+     "product": "GLP",
+     "price": 109.99,
+     "name": "Auto Posto Midas Ltda",
+     "address": "Rua Doutor Freitas 436",
+     "district": "Matadouro",
+     "brand": "Nacional Gás Butano",
+     "date": "08/12"
+    },
+    {
+     "product": "GLP",
+     "price": 115.0,
+     "name": "Luis Donizete Do Prado Gás - Me",
+     "address": "Avenida   Paschoalino Cataldo 77",
+     "district": "Jardim São Miguel",
+     "brand": "Liquigás",
+     "date": "10/12"
+    },
+    {
+     "product": "GLP",
+     "price": 115.99,
+     "name": "Vh Comercio E Distribuidora De Gas Ltda",
+     "address": "Rua Benedito Goncalves Borges 48",
+     "district": "Cidade Planejada Ii",
+     "brand": "Nacional Gás Butano",
+     "date": "08/12"
+    },
+    {
+     "product": "GLP",
+     "price": 119.9,
+     "name": "Posto Europa Iii",
+     "address": "Avenida Dos Imigrantes 465",
+     "district": "Centro",
+     "brand": "Supergasbras Energia",
+     "date": "10/12"
+    },
+    {
+     "product": "GLP",
+     "price": 119.9,
+     "name": "Posto Europa Iii",
+     "address": "Rua Cel. Leme 499",
+     "district": "Centro",
+     "brand": "Supergasbras Energia",
+     "date": "08/12"
+    },
+    {
+     "product": "GLP",
+     "price": 119.99,
+     "name": "Vh Comercio E Distribuidora De Gas Ltda",
+     "address": "Rua Doutor Freitas 774",
+     "district": "Matadouro",
+     "brand": "Nacional Gás Butano",
+     "date": "08/12"
+    },
+    {
+     "product": "GLP",
+     "price": 120.0,
+     "name": "Raphael Elias De Lima Furtado",
+     "address": "Avenida Santa Isabel ( Vila Aparecida ) 256",
+     "district": "Aparecida",
+     "brand": "Supergasbras Energia",
+     "date": "10/12"
+    }
+   ]
+  },
+  {
+   "product": "GASOLINA COMUM",
+   "avg": 6.405,
+   "min": 5.89,
+   "max": 6.59,
+   "count": 10,
+   "stations": [
+    {
+     "product": "GASOLINA COMUM",
+     "price": 5.89,
+     "name": "Posto Cinco Skinas",
+     "address": "Alameda Marajo 22",
+     "district": "Resid. Das Ilhas",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.09,
+     "name": "Joao Valle Posto De Servicos Ltda",
+     "address": "Avenida Francisco Samuel Lucchesi Filho 500",
+     "district": "Penha",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.37,
+     "name": "Mc Posto De Servicos Ltda",
+     "address": "Avenida Doutor Plinio Salgado 5005",
+     "district": "Cruzeiro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.38,
+     "name": "Auto Posto Midas Ltda",
+     "address": "Rua Doutor Freitas 436",
+     "district": "Matadouro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.47,
+     "name": "Auto Posto Brasil Grill",
+     "address": "Rodovia Fernao Dias S/N",
+     "district": "Penha",
+     "brand": "Vibra",
+     "date": "07/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.49,
+     "name": "Auto Posto Imigrantes De Braganca Paulista Ltda",
+     "address": "Avenida Dos Imigrantes 3500",
+     "district": "Jardim Sao Lourenco",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.59,
+     "name": "Posto Europa Iii",
+     "address": "Rua Cel. Leme 499",
+     "district": "Centro",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.59,
+     "name": "Posto Taboao",
+     "address": "Rua Antonio Pires Pimentel 2520",
+     "district": "Taboao",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.59,
+     "name": "Auto Posto Sabella Ltda",
+     "address": "Praca Cel Jacinto Osorio 5",
+     "district": "Matadouro",
+     "brand": "Raizen",
+     "date": "08/12"
+    },
+    {
+     "product": "GASOLINA COMUM",
+     "price": 6.59,
+     "name": "Centro Comercial Avenida Imigrantes Ltda",
+     "address": "Avenida Dos Imigrantes 1383",
+     "district": "Jardim America",
+     "brand": "Vibra",
+     "date": "08/12"
+    }
+   ]
+  },
+  {
+   "product": "DIESEL S500",
+   "avg": 6.988,
+   "min": 6.39,
+   "max": 7.88,
+   "count": 6,
+   "stations": [
+    {
+     "product": "DIESEL S500",
+     "price": 6.39,
+     "name": "Auto Posto Brasil Grill",
+     "address": "Rodovia Fernao Dias S/N",
+     "district": "Penha",
+     "brand": "Vibra",
+     "date": "07/12"
+    },
+    {
+     "product": "DIESEL S500",
+     "price": 6.69,
+     "name": "Mc Posto De Servicos Ltda",
+     "address": "Avenida Doutor Plinio Salgado 5005",
+     "district": "Cruzeiro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S500",
+     "price": 6.79,
+     "name": "Joao Valle Posto De Servicos Ltda",
+     "address": "Avenida Francisco Samuel Lucchesi Filho 500",
+     "district": "Penha",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S500",
+     "price": 6.99,
+     "name": "Auto Posto Imigrantes De Braganca Paulista Ltda",
+     "address": "Avenida Dos Imigrantes 3500",
+     "district": "Jardim Sao Lourenco",
+     "brand": "Vibra",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S500",
+     "price": 7.19,
+     "name": "Auto Posto Midas Ltda",
+     "address": "Rua Doutor Freitas 436",
+     "district": "Matadouro",
+     "brand": "Branca",
+     "date": "08/12"
+    },
+    {
+     "product": "DIESEL S500",
+     "price": 7.88,
+     "name": "Auto Posto Sabella Ltda",
+     "address": "Praca Cel Jacinto Osorio 5",
+     "district": "Matadouro",
+     "brand": "Raizen",
+     "date": "08/12"
+    }
+   ]
+  }
+ ],
+ "updated_at": "2026-12-15T10:35-03:00"
+}
