@@ -157,6 +157,12 @@ table.fuel tr:last-child td{border-bottom:0}
 table.fuel td.r{text-align:right;white-space:nowrap}
 .cheapest{font-size:12px;color:var(--ok)}
 details summary{cursor:pointer;color:var(--brand2);font-size:13px;margin-top:8px}
+.map-link{white-space:nowrap;text-decoration:none;font-weight:600;color:var(--brand2)}
+.map-sheet{border:0;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:480px;background:var(--card);color:var(--ink)}
+.map-sheet::backdrop{background:rgba(0,0,0,.45)}
+.map-sheet b{display:block;margin-bottom:2px}
+.map-sheet a,.map-sheet button{display:block;width:100%;text-align:left;padding:13px 14px;margin-top:8px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;font:inherit;font-weight:600;border:0;cursor:pointer}
+.map-sheet button{text-align:center;color:var(--muted);background:transparent}
 .waze-box{height:340px;border-radius:12px;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
 .waze-box iframe{width:100%;height:100%;border:0}
 
@@ -342,6 +348,14 @@ footer a{color:var(--muted)}
   </div>
 </main>
 
+<dialog class="map-sheet" id="map-sheet" aria-label="Abrir no mapa">
+  <b></b><span class="small muted"></span>
+  <a data-app="apple" target="_blank" rel="noopener">🗺️ Apple Maps</a>
+  <a data-app="google" target="_blank" rel="noopener">📍 Google Maps</a>
+  <a data-app="waze" target="_blank" rel="noopener">🚗 Waze</a>
+  <button type="button" onclick="this.closest('dialog').close()">Cancelar</button>
+</dialog>
+
 <footer>
   Dados automáticos de fontes públicas: previsão e qualidade do ar <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
   radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> ·
@@ -403,6 +417,34 @@ function setUpdated(id, text, iso, maxHours){
     el.innerHTML = `<span class="stale" title="A fonte não atualiza desde ${escapeHtml(iso ? new Date(iso).toLocaleString(LOCALE, {timeZone:TZ}) : "--")}. Mostrando o último dado disponível.">⚠ desatualizado</span>`;
   }else el.textContent = text;
 }
+// "📍 Mapa" next to an address. Android: geo: link, so the system lists the map apps
+// installed. iPhone has no such chooser, so we show our own list (each link opens
+// the app when it is installed, or its website). Computers: Google Maps in a new tab.
+const CITY_SUFFIX = ", Bragança Paulista - SP";
+function mapLink(name, address, district){
+  if(!address) return "";
+  const q = [address, district].filter(Boolean).join(" - ") + CITY_SUFFIX;
+  return ` <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener" data-q="${escapeHtml(q)}" data-name="${escapeHtml(name || "")}">📍 Mapa</a>`;
+}
+const IS_ANDROID = /Android/.test(navigator.userAgent);
+const IS_IOS = !IS_ANDROID && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
+document.addEventListener("click", (ev) => {
+  const link = ev.target.closest("a.map-link");
+  if(!link) return;
+  const q = link.dataset.q, enc = encodeURIComponent(q);
+  countEvent("clique-mapa");
+  if(IS_ANDROID){ ev.preventDefault(); location.href = "geo:0,0?q=" + enc; return; }
+  if(!IS_IOS) return;   // computer: Google Maps website
+  ev.preventDefault();
+  const sheet = $("#map-sheet");
+  sheet.querySelector("b").textContent = link.dataset.name || "Abrir no mapa";
+  sheet.querySelector("span").textContent = q;
+  sheet.querySelector("[data-app=apple]").href = "https://maps.apple.com/?q=" + enc;
+  sheet.querySelector("[data-app=google]").href = "https://www.google.com/maps/search/?api=1&query=" + enc;
+  sheet.querySelector("[data-app=waze]").href = "https://waze.com/ul?q=" + enc + "&navigate=yes";
+  sheet.showModal();
+});
+$("#map-sheet")?.addEventListener("click", (ev) => { if(ev.target.id === "map-sheet" || ev.target.closest("#map-sheet a")) ev.currentTarget.close(); });
 const newsItem = (n) => `<li><a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a><div class="small muted">${escapeHtml(n.source)} · ${timeAgo(n.date)}</div></li>`;
 
 /* ---------------- clock ---------------- */
@@ -676,14 +718,14 @@ async function loadFuel(){
     const best = [gas, ethanol].filter(Boolean).map(p => {
       const s = p.stations[0];
       return `<div class="mini"><span class="small muted">${fuelName(p.product)} · mais barato</span><b>${brl(p.min)}</b>
-        <span class="small">${escapeHtml(s.name)}</span><span class="small muted" style="display:block">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""}</span></div>`;
+        <span class="small">${escapeHtml(s.name)}</span><span class="small muted" style="display:block">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""}${mapLink(s.name, s.address, s.district)}</span></div>`;
     }).join("");
     $("#fuel").innerHTML = (best ? `<div class="two" style="margin-bottom:10px">${best}</div>` : "") + comparison + `<table class="fuel">${f.products.map(p => `
       <tr><td><b>${fuelName(p.product)}</b><div class="cheapest">mais barato: ${escapeHtml(p.stations[0].name)} · ${brl(p.min)}</div></td>
       <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média · ${p.count} postos</div>${fuelChange(p)}</td></tr>`).join("")}</table>
       ${f.products.some(p => p.prev_avg != null) && f.prev_week ? `<p class="small muted" style="margin:6px 0 0">Setas: variação da média em relação à pesquisa de ${escapeHtml(f.prev_week)}.</p>` : ""}
       ${f.products.map(p => `<details><summary>Todos os postos · ${fuelName(p.product)}</summary><ul class="list">${p.stations.map(s =>
-        `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.brand)} · ${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span></li>`).join("")}</ul></details>`).join("")}
+        `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.brand)} · ${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span>${mapLink(s.name, s.address, s.district)}</li>`).join("")}</ul></details>`).join("")}
       <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado. <a href="combustivel.html">Página com todos os postos</a></p>`;
     // Show when ANP surveyed the price, not when we downloaded it
     // ANP surveys weekly; a survey that ended more than 2 weeks ago means the collector is stuck
@@ -705,7 +747,7 @@ function renderCookingGas(gas, survey){
       <div class="mini"><span class="small muted">Média</span><b>${brl(gas.avg)}</b><span class="small muted">${gas.count} revendas pesquisadas</span></div>
     </div>
     <details><summary>Todas as revendas</summary><ul class="list">${gas.stations.map(s =>
-      `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span></li>`).join("")}</ul></details>
+      `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span>${mapLink(s.name, s.address, s.district)}</li>`).join("")}</ul></details>
     <p class="small muted" style="margin:8px 0 0">Preço do botijão de 13 kg na pesquisa semanal da ANP. Pode ter mudado desde a coleta.</p>`;
 }
 

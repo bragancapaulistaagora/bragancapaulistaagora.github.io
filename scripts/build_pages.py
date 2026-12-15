@@ -59,6 +59,13 @@ def long_date(iso):
     return f"{d.day} de {MONTHS[d.month - 1]} de {d.year}"
 
 
+def map_link(s):
+    """Google Maps link for a station (opens the app on phones that have it)."""
+    from urllib.parse import quote
+    q = " - ".join(x for x in (s.get("address"), s.get("district")) if x) + ", Bragança Paulista - SP"
+    return f" <a href='https://www.google.com/maps/search/?api=1&query={quote(q)}' rel='noopener' style='white-space:nowrap'>📍 Mapa</a>"
+
+
 def page(slug, title, description, h1, body, updated_iso):
     other = [("previsao.html", "Previsão do tempo"), ("eventos.html", "Eventos"), ("combustivel.html", "Combustível"),
              ("represa.html", "Represa"), ("dengue.html", "Dengue")]
@@ -138,7 +145,7 @@ def fuel_page():
     for p in products:
         rows = "".join(
             f"<tr><td class='r'><b>{brl(s['price'])}</b></td><td>{e(s['name'])}<br><span class='muted'>{e(s.get('brand') or '')}"
-            f"</span></td><td>{e(s['address'])}{' – ' + e(s['district']) if s.get('district') else ''}</td></tr>"
+            f"</span></td><td>{e(s['address'])}{' – ' + e(s['district']) if s.get('district') else ''}{map_link(s)}</td></tr>"
             for s in p["stations"])
         sections.append(f"<h2>{e(FUEL_NAMES.get(p['product'], p['product']))} em Bragança Paulista</h2>"
                         f"<table><tr><th class='r'>Preço</th><th>Posto</th><th>Endereço</th></tr>{rows}</table>")
