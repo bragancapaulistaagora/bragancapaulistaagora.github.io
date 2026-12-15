@@ -97,67 +97,70 @@ def run(filename, collector):
 
 
 # ---------------------------------------------------------------- Sabesp
+SABESP_API = "https://mananciais.sabesp.com.br/api/v4"
+CANTAREIRA_ID = 64  # looked up by name below; this is only the fallback
+
+
+def sabesp_get(path):
+    body = json.loads(fetch(f"{SABESP_API}/{path}"))
+    if isinstance(body, dict) and body.get("succeeded") is False:
+        raise RuntimeError(f"Sabesp API error on {path}: {body.get('errors')}")
+    return body.get("data") if isinstance(body, dict) else body
+
+
+def cantareira_id():
+    try:
+        for system in sabesp_get("sistemas") or []:
+            if normalize(system.get("name")) == "cantareira":
+                return system["id"]
+    except Exception:
+        pass
+    return CANTAREIRA_ID
+
+
+def cantareira_on(day, system_id):
+    """Daily summary of the Cantareira system for one date (YYYY-MM-DD), or None."""
+    rows = sabesp_get(f"sistemas/dados/resumo-diario/{day}") or []
+    return next((r for r in rows if r.get("idSistema") == system_id), None)
+
+
 def collect_reservoir():
     """Cantareira system level (the Jaguari/Jacareí reservoirs sit in Bragança/Vargem)."""
-    payload, reference_date = None, None
-    for days_back in range(4):  # try today, then a few days back
-        day = (now() - timedelta(days=days_back)).strftime("%Y-%m-%d")
-        try:
-            raw = fetch(f"https://mananciais.sabesp.com.br/api/Mananciais/ResumoSistemas/{day}")
-            payload, reference_date = json.loads(raw), day
-            break
-        except Exception:
-            continue
-    if payload is None:
-        raise RuntimeError("Sabesp API did not respond")
+    system_id = cantareira_id()
+    latest = sabesp_get("dados/ultima-data")
+    latest_day = (latest.get("data") if isinstance(latest, dict) else latest) or now().strftime("%Y-%m-%d")
+    row = cantareira_on(latest_day, system_id)
+    if not row or row.get("volumeUtilArmazenadoPorcentagem") is None:
+        raise RuntimeError(f"no Cantareira data for {latest_day}")
 
-    # Find the object that describes Cantareira anywhere in the JSON
-    matches = []
-
-    def walk(node):
-        if isinstance(node, dict):
-            if any("cantareira" in normalize(v) for v in node.values() if isinstance(v, str)):
-                matches.append(node)
-            for v in node.values():
-                walk(v)
-        elif isinstance(node, list):
-            for v in node:
-                walk(v)
-
-    walk(payload)
-    if not matches:
-        raise RuntimeError("Cantareira not found in the response")
-    system = matches[0]
-    numbers = {k: to_number(v) for k, v in system.items() if to_number(v) is not None}
-
-    def pick(*must_contain, exclude=()):
-        """First numeric field whose (Portuguese) key contains all the given fragments."""
-        for key, value in numbers.items():
-            k = normalize(key)
-            if all(p in k for p in must_contain) and not any(x in k for x in exclude):
-                return value
-        return None
-
-    not_avg = ("hist", "media")
-    volume = pick("volume", "porc") or pick("volume", "percent") or pick("volume", exclude=("var", "hm", "m3"))
+    volume = to_number(row.get("volumeUtilArmazenadoPorcentagem"))
     result = {
-        "reference_date": reference_date,
-        "volume_pct": volume,
-        "change": pick("var"),
-        "rain_day_mm": pick("prec", "dia") or pick("pluv", "dia") or pick("chuva", "dia"),
-        "rain_month_mm": (pick("prec", "mes", exclude=not_avg) or pick("prec", "mens", exclude=not_avg)
-                          or pick("pluv", "mes", exclude=not_avg) or pick("chuva", "mes", exclude=not_avg)),
-        "rain_month_avg_mm": pick("hist") or pick("media"),
-        "raw": system,
+        "reference_date": latest_day,
+        "volume_pct": round(volume, 1),
+        "change": to_number(row.get("variacaoVolumeUtil")),
+        "rain_day_mm": to_number(row.get("chuva")),
+        "rain_month_mm": to_number(row.get("chuvaAcumuladaNoMes")),
+        "rain_month_avg_mm": to_number(row.get("chuvaMediaHistorica")),
+        "raw": row,
     }
 
     # Daily history (up to 2 years) for the chart
     history = read_json("reservoir_history.json", {"series": []}) or {"series": []}
-    series = [p for p in history.get("series", []) if p.get("d") != reference_date]
-    if volume is not None:
-        series.append({"d": reference_date, "v": round(volume, 1)})
-    series = sorted(series, key=lambda p: p["d"])[-730:]
-    write_json("reservoir_history.json", {"series": series})
+    series = {p["d"]: p["v"] for p in history.get("series", []) if "d" in p}
+    if len(series) < 10:
+        # First run: backfill one point per week for the past year
+        start = datetime.strptime(latest_day, "%Y-%m-%d")
+        for weeks_back in range(1, 53):
+            day = (start - timedelta(weeks=weeks_back)).strftime("%Y-%m-%d")
+            try:
+                past = cantareira_on(day, system_id)
+                if past and past.get("volumeUtilArmazenadoPorcentagem") is not None:
+                    series[day] = round(to_number(past["volumeUtilArmazenadoPorcentagem"]), 1)
+            except Exception:
+                continue
+    series[latest_day] = round(volume, 1)
+    points = [{"d": d, "v": v} for d, v in sorted(series.items())][-730:]
+    write_json("reservoir_history.json", {"series": points})
     return result
 
 
@@ -172,7 +175,9 @@ ANP_COLUMNS = {
     "number": ["numero"], "district": ["bairro"], "brand": ["bandeira"],
     "date": ["data da coleta", "data"],
 }
-PRODUCT_ORDER = ["GASOLINA", "GASOLINA ADITIVADA", "ETANOL", "DIESEL S10", "DIESEL", "GNV"]
+PRODUCT_ORDER = ["GASOLINA", "GASOLINA ADITIVADA", "ETANOL", "DIESEL S10", "DIESEL S500", "GNV", "GLP"]
+# ANP product names → the names the site expects
+PRODUCT_ALIASES = {"GASOLINA COMUM": "GASOLINA", "DIESEL": "DIESEL S500"}
 
 
 def collect_fuel():
@@ -213,7 +218,8 @@ def collect_fuel():
             continue
         date = cell("date")
         stations.append({
-            "product": str(cell("product") or "").strip().upper(),
+            "product": PRODUCT_ALIASES.get(str(cell("product") or "").strip().upper(),
+                                           str(cell("product") or "").strip().upper()),
             "price": round(price, 3),
             "name": str(cell("trade_name") or cell("company") or "Posto").strip().title(),
             "address": " ".join(str(x) for x in [cell("street"), cell("number")] if x).title(),
@@ -293,6 +299,17 @@ def collect_fires():
 
 
 # ---------------------------------------------------------------- INMET
+def parse_inmet_time(text):
+    return datetime.fromisoformat(text.replace(" ", "T")[:19]).replace(tzinfo=TZ)
+
+
+def is_active(start, end):
+    try:
+        return parse_inmet_time(start) <= now() <= parse_inmet_time(end)
+    except Exception:
+        return True  # unknown dates: show it rather than hide a warning
+
+
 def collect_alerts():
     root = ET.fromstring(fetch("https://apiprevmet3.inmet.gov.br/avisos/rss"))
     alerts = []
@@ -305,12 +322,9 @@ def collect_alerts():
         cells = [re.sub(r"<[^>]+>", "", c).strip()
                  for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", description_html, flags=re.S | re.I)]
         fields = {normalize(cells[i]): cells[i + 1] for i in range(0, len(cells) - 1, 2)}
-        end = fields.get("fim", "")
-        try:
-            if datetime.fromisoformat(end.replace(" ", "T")[:19]).replace(tzinfo=TZ) < now():
-                continue  # already expired
-        except Exception:
-            pass
+        start, end = fields.get("inicio", ""), fields.get("fim", "")
+        if not is_active(start, end):
+            continue  # expired, or only starts on a later day
         severity = normalize(title)
         if "grande" in severity:
             level = "severe"        # "Grande Perigo"
@@ -321,13 +335,18 @@ def collect_alerts():
         alerts.append({
             "title": title,
             "event": fields.get("evento", ""),
-            "start": fields.get("inicio", ""),
+            "start": start,
             "end": end,
             "description": fields.get("descricao", ""),
             "level": level,
             "link": (item.findtext("link") or "").strip(),
         })
-    return {"alerts": alerts}
+    # INMET often repeats the same warning; keep one per event and level
+    unique = {}
+    for a in alerts:
+        unique.setdefault((normalize(a["event"]), a["level"]), a)
+    order = {"severe": 0, "danger": 1, "potential": 2}
+    return {"alerts": sorted(unique.values(), key=lambda a: order[a["level"]])}
 
 
 # ---------------------------------------------------------------- Google News
