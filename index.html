@@ -75,7 +75,10 @@ header.top{background:linear-gradient(135deg,#0c5b57,#12807a 60%,#1a9a8f);color:
 
 /* ---------- layout ---------- */
 main.wrap{margin-top:14px;padding-bottom:40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;grid-auto-flow:dense}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;grid-auto-flow:dense;align-items:start}
+/* City tab: cards of very different heights, so stack them in columns (no stretched cards, no gaps) */
+#tab-city .grid{display:block;columns:3 320px;column-gap:12px}
+#tab-city .grid>.card{break-inside:avoid;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
 .card.wide{grid-column:1/-1}
 .card{scroll-margin-top:64px}
@@ -305,6 +308,7 @@ footer a{color:var(--muted)}
       <section class="card" id="events-card" hidden>
         <h2>Agenda · eventos e shows <span class="updated" id="updated-events"></span></h2>
         <ul class="list" id="events"></ul>
+        <details id="events-more" hidden><summary></summary><ul class="list" id="events-rest"></ul></details>
       </section>
       <section class="card" id="gas-card" hidden>
         <h2>Gás de cozinha · botijão 13 kg <span class="updated" id="updated-gas"></span></h2>
@@ -816,9 +820,15 @@ async function loadEvents(){
   if(!all.length) return;
   $("#events-card").hidden = false;
   const dated = all.filter(e => rank(e) <= 1).slice(0, 15), running = all.filter(e => rank(e) >= 2).slice(0, 8);
-  $("#events").innerHTML = dated.map(e => eventItem(e, today)).join("")
-    + (running.length ? `<li class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:14px">Em cartaz e outros anúncios</li>`
-      + running.map(e => eventItem(e, today)).join("") : "");
+  // Show the next few; the rest goes behind "Ver mais" so the card doesn't tower over the others
+  const VISIBLE = 6;
+  const runningHead = `<li class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:14px">Em cartaz e outros anúncios</li>`;
+  const items = dated.map(e => eventItem(e, today)).concat(running.length ? [runningHead, ...running.map(e => eventItem(e, today))] : []);
+  const shown = items.slice(0, items[VISIBLE - 1] === runningHead ? VISIBLE - 1 : VISIBLE), rest = items.slice(shown.length);
+  $("#events").innerHTML = shown.join("");
+  $("#events-rest").innerHTML = rest.join("");
+  $("#events-more").hidden = !rest.length;
+  $("#events-more summary").textContent = `Ver mais ${rest.filter(x => x !== runningHead).length} eventos`;
   if(updated) setUpdated("updated-events", timeAgo(updated), updated, 24);
   // Summary: what's coming up next (skip long-running ones that already started)
   const next = all.filter(e => rank(e) <= 1).slice(0, 4);
