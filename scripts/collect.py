@@ -12,6 +12,7 @@ Sources:
   - INPE .......... wildfire hotspots within a 40 km radius
   - INMET ......... weather alerts covering the region
   - Google News ... local headlines (with a politics filter)
+  - InfoDengue .... weekly dengue alert level and cases (Fiocruz/FGV)
 
 Usage:
   python scripts/collect.py            # run every collector
@@ -35,6 +36,7 @@ LAT, LON = -22.9527, -46.5419
 FIRE_RADIUS_KM = 40
 # Area names used by INMET alerts that cover Bragança Paulista (lowercase, no accents)
 INMET_AREAS = ["braganca paulista", "macro metropolitana paulista", "3507605"]
+IBGE_CODE = "3507605"
 
 TZ = timezone(timedelta(hours=-3))  # America/Sao_Paulo (no DST since 2019)
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -390,6 +392,40 @@ def collect_news():
     return {"news": items[:15]}
 
 
+# ---------------------------------------------------------------- InfoDengue
+DENGUE_WEEKS = 16  # weeks of history shown in the chart
+
+
+def collect_dengue():
+    year = now().year
+    # The API returns every epidemiological week between (ey_start, ew_start) and (ey_end, ew_end)
+    url = ("https://info.dengue.mat.br/api/alertcity?disease=dengue&format=json"
+           f"&geocode={IBGE_CODE}&ew_start=1&ew_end=53&ey_start={year - 1}&ey_end={year}")
+    rows = json.loads(fetch(url))
+    if not rows:
+        raise RuntimeError("InfoDengue returned no weeks")
+    rows.sort(key=lambda r: r["SE"])
+    weeks = [{
+        "week": r["SE"],  # YYYYWW
+        "start": datetime.fromtimestamp(r["data_iniSE"] / 1000, timezone.utc).date().isoformat(),
+        "cases": int(r.get("casos") or 0),          # notified so far (recent weeks are still incomplete)
+        "estimated": round(r.get("casos_est") or 0),  # nowcast that accounts for reporting delay
+        "level": int(r.get("nivel") or 1),          # 1 green, 2 yellow, 3 orange, 4 red
+        "per_100k": round(r.get("p_inc100k") or 0, 1),
+        "rt": round(r["Rt"], 2) if r.get("Rt") is not None else None,
+    } for r in rows][-DENGUE_WEEKS:]
+    last = rows[-1]
+    return {
+        "disease": "dengue",
+        "weeks": weeks,
+        "year": int(str(last["SE"])[:4]),
+        "year_total": int(last.get("notif_accum_year") or 0),
+        "population": int(float(last.get("pop") or 0)),
+        "climate_favorable": bool(last.get("receptivo")),
+        "transmission": bool(last.get("transmissao")),
+    }
+
+
 # ---------------------------------------------------------------- main
 COLLECTORS = {
     "reservoir": ("reservoir.json", collect_reservoir),
@@ -397,9 +433,10 @@ COLLECTORS = {
     "fires": ("fires.json", collect_fires),
     "alerts": ("alerts.json", collect_alerts),
     "news": ("news.json", collect_news),
+    "dengue": ("dengue.json", collect_dengue),
 }
-# ANP publishes once a week, so download its spreadsheet at most every 12 hours
-MIN_INTERVAL_HOURS = {"fuel": 12}
+# ANP and InfoDengue publish once a week, so download them only every few hours
+MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6}
 
 
 def updated_recently(filename, hours):

@@ -1,0 +1,155 @@
+{
+ "disease": "dengue",
+ "weeks": [
+  {
+   "week": 202633,
+   "start": "2026-08-16",
+   "cases": 6,
+   "estimated": 6,
+   "level": 1,
+   "per_100k": 3.3,
+   "rt": 0.62
+  },
+  {
+   "week": 202634,
+   "start": "2026-08-23",
+   "cases": 9,
+   "estimated": 9,
+   "level": 1,
+   "per_100k": 5.0,
+   "rt": 0.93
+  },
+  {
+   "week": 202635,
+   "start": "2026-08-30",
+   "cases": 12,
+   "estimated": 12,
+   "level": 1,
+   "per_100k": 6.6,
+   "rt": 1.36
+  },
+  {
+   "week": 202636,
+   "start": "2026-09-06",
+   "cases": 4,
+   "estimated": 4,
+   "level": 1,
+   "per_100k": 2.2,
+   "rt": 0.45
+  },
+  {
+   "week": 202637,
+   "start": "2026-09-13",
+   "cases": 10,
+   "estimated": 10,
+   "level": 1,
+   "per_100k": 5.5,
+   "rt": 1.13
+  },
+  {
+   "week": 202638,
+   "start": "2026-09-20",
+   "cases": 11,
+   "estimated": 11,
+   "level": 1,
+   "per_100k": 6.1,
+   "rt": 1.37
+  },
+  {
+   "week": 202639,
+   "start": "2026-09-27",
+   "cases": 19,
+   "estimated": 19,
+   "level": 1,
+   "per_100k": 10.5,
+   "rt": 2.04
+  },
+  {
+   "week": 202640,
+   "start": "2026-10-04",
+   "cases": 17,
+   "estimated": 17,
+   "level": 1,
+   "per_100k": 9.4,
+   "rt": 1.35
+  },
+  {
+   "week": 202641,
+   "start": "2026-10-11",
+   "cases": 18,
+   "estimated": 18,
+   "level": 1,
+   "per_100k": 9.9,
+   "rt": 1.13
+  },
+  {
+   "week": 202642,
+   "start": "2026-10-18",
+   "cases": 6,
+   "estimated": 6,
+   "level": 1,
+   "per_100k": 3.3,
+   "rt": 0.36
+  },
+  {
+   "week": 202643,
+   "start": "2026-10-25",
+   "cases": 8,
+   "estimated": 8,
+   "level": 1,
+   "per_100k": 4.4,
+   "rt": 0.56
+  },
+  {
+   "week": 202644,
+   "start": "2026-11-01",
+   "cases": 10,
+   "estimated": 11,
+   "level": 1,
+   "per_100k": 6.1,
+   "rt": 1.07
+  },
+  {
+   "week": 202645,
+   "start": "2026-11-08",
+   "cases": 10,
+   "estimated": 13,
+   "level": 1,
+   "per_100k": 7.2,
+   "rt": 1.44
+  },
+  {
+   "week": 202646,
+   "start": "2026-11-15",
+   "cases": 16,
+   "estimated": 21,
+   "level": 1,
+   "per_100k": 11.6,
+   "rt": 1.91
+  },
+  {
+   "week": 202647,
+   "start": "2026-11-22",
+   "cases": 15,
+   "estimated": 25,
+   "level": 1,
+   "per_100k": 13.8,
+   "rt": 1.7
+  },
+  {
+   "week": 202648,
+   "start": "2026-11-29",
+   "cases": 3,
+   "estimated": 18,
+   "level": 1,
+   "per_100k": 9.9,
+   "rt": 0.94
+  }
+ ],
+ "year": 2026,
+ "year_total": 4192,
+ "population": 181556,
+ "climate_favorable": false,
+ "transmission": false,
+ "updated_at": "2026-12-15T10:58-03:00"
+}

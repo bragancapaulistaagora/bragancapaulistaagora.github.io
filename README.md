@@ -1,6 +1,6 @@
 # Bragança Paulista Agora
 
-Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, reservoir level, fuel prices, traffic, weather alerts, wildfires and local news, all on one page.
+Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, reservoir level, fuel prices, traffic, weather alerts, wildfires, dengue and local news, all on one page.
 
 **Live site:** https://bragancapaulistaagora.github.io
 
@@ -14,6 +14,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 | Fuel prices per gas station | [ANP](https://www.gov.br/anp/) weekly survey | weekly |
 | Weather alerts | [INMET](https://alertas2.inmet.gov.br/) | every 30 min |
 | Wildfire hotspots (40 km radius) | [INPE](https://terrabrasilis.dpi.inpe.br/queimadas/) | every 30 min |
+| Dengue alert level and weekly cases | [InfoDengue](https://info.dengue.mat.br/) (Fiocruz/FGV) | weekly (checked every 6 h) |
 | Local news (politics filtered out) | Google News | every 30 min |
 | Live traffic | Waze | real time |
 | Holidays | [BrasilAPI](https://brasilapi.com.br/) | in the browser |
