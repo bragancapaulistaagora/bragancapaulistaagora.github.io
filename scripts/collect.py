@@ -579,6 +579,11 @@ def dates_in_text(text, ref):
     return dates, ends
 
 
+# Words too common in city hall titles to tell two events apart
+TITLE_STOPWORDS = {"braganca", "paulista", "cidade", "para", "pela", "pelo", "como", "com", "sera", "tera",
+                   "esta", "evento", "eventos", "programacao", "especial", "prefeitura", "municipal"}
+
+
 def collect_prefeitura(today):
     page = fetch(PREFEITURA + "/eventos").decode("utf-8", "ignore")
     items = re.findall(r'<li class="list-item[^"]*">(.*?)</li>', page, re.S)
@@ -611,9 +616,9 @@ def collect_prefeitura(today):
             except Exception:
                 pass
         # The city hall often posts about the same event more than once: keep the newest post
-        # (same end date and at least 3 words of the title in common)
+        # (same end date and at least 3 words of the title in common, numbers like "263" included)
         end = max(dates + ends).isoformat() if dates or ends else None
-        words = set(w for w in re.findall(r"[a-z0-9]{5,}", normalize(name)) if w not in ("braganca", "paulista"))
+        words = set(w for w in re.findall(r"[a-z0-9]{4,}|\d{2,}", normalize(name)) if w not in TITLE_STOPWORDS)
         if end and any(ev["end"] == end and len(ev["words"] & words) >= 3 for ev in events):
             continue
         events.append({
