@@ -569,6 +569,8 @@ async function loadFuel(){
     const f = await loadData("fuel.json");
     if(!f.products?.length) throw 0;
     f.products.forEach(p => { p.product = FUEL_ALIASES[p.product] || p.product; });
+    const order = Object.keys(FUEL_NAMES);
+    f.products.sort((a, b) => (order.indexOf(a.product) + 1 || 99) - (order.indexOf(b.product) + 1 || 99));
     const gas = f.products.find(p => p.product === "GASOLINA"), ethanol = f.products.find(p => p.product === "ETANOL");
     const ratio = gas && ethanol ? ethanol.avg / gas.avg : null;
     const ethanolPays = ratio != null && ratio <= 0.7;   // the classic 70% rule
@@ -582,8 +584,13 @@ async function loadFuel(){
       ${f.products.map(p => `<details><summary>Todos os postos · ${fuelName(p.product)}</summary><ul class="list">${p.stations.map(s =>
         `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.brand)} · ${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span></li>`).join("")}</ul></details>`).join("")}
       <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado.</p>`;
-    $("#updated-fuel").textContent = timeAgo(f.updated_at);
-    if(gas) setTile("tile-fuel", brl(gas.min), `${escapeHtml(gas.stations[0].name)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}`);
+    // Show when ANP surveyed the price, not when we downloaded it
+    $("#updated-fuel").textContent = f.week ? `pesquisa ANP ${f.week}` : timeAgo(f.updated_at);
+    if(gas){
+      const cheapest = gas.stations[0];
+      setTile("tile-fuel", brl(gas.min),
+        `${escapeHtml(cheapest.name)}<br>pesquisa ANP de ${escapeHtml(cheapest.date)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}`);
+    }
   }catch(e){}
 }
 
