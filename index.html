@@ -6,7 +6,7 @@
 <title>Bragança Paulista Agora · tempo, represa, combustível e trânsito em tempo real</title>
 <meta name="description" content="Tudo de Bragança Paulista numa tela: tempo agora, radar de chuva, nível da represa Jaguari/Cantareira, preço dos combustíveis por posto, trânsito, alertas, queimadas, dengue e notícias.">
 <link rel="canonical" href="https://bragancapaulistaagora.github.io/">
-<meta name="theme-color" content="#0c5b57">
+<meta name="theme-color" content="#17476b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -33,19 +33,25 @@
      numbers in ADS_SLOTS. While a slot is empty, its space stays hidden.
 ============================================================== -->
 
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>window.ADS_SLOTS = ["", ""];</script>
 <script>/* text size chosen with the A+ button, applied before the page draws */
 try{ const t = localStorage.getItem("text-size"); if(t) document.documentElement.classList.add(t); }catch(e){}</script>
 <style>
+/* Atkinson Hyperlegible Next (SIL Open Font License), served from this site: made for low-vision readers */
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-ext.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --bg:#f3f6f5; --card:#ffffff; --ink:#15221f; --muted:#5d6f6a; --line:#e1e8e6;
-  --brand:#0c5b57; --brand2:#0e6f6a;
-  --ok:#23764a; --warn:#a86a00; --bad:#c43c2e; --info:#2f6fb5;
-  --focus:#0b57d0; --on-brand:#fff;
-  --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0e1514;--card:#16201e;--ink:#e6efec;--muted:#93a7a1;--line:#24312e;--brand:#3fb6ad;--brand2:#3fb6ad;--shadow:none;--focus:#8ab4f8;--on-brand:#06201e;--ok:#5cc98f;--warn:#f0b13c;--bad:#f07167;--info:#7ab3f0}
+  /* dark only: the site has no light theme. Brand = the reservoir's water blue; the sun yellow comes from the logo */
+  color-scheme:dark;
+  --bg:#0e1514; --card:#16201e; --ink:#e6efec; --muted:#9aaca7; --line:#24312e;
+  --brand:#5aaed3; --brand2:#7cc0e0; --sun:#f5c24d;
+  --sky-top:#17476b; --sky-bottom:#2a6f9e;
+  --ok:#5cc98f; --warn:#f0b13c; --bad:#f07167; --info:#7ab3f0;
+  --focus:#8ab4f8; --on-brand:#06201e;
+  --radius:16px; --shadow:none;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -58,14 +64,19 @@ header.top :focus-visible,.alert.severe :focus-visible{outline-color:#fff}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (prefers-contrast:more){:root{--muted:var(--ink);--line:#8a9a96}}
-body{font:.9375rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{font:1rem/1.5 "Atkinson Next",system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--brand2)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 14px}
 
 /* ---------- header ---------- */
-header.top{background:linear-gradient(135deg,#0c5b57,#12807a 60%,#1a9a8f);color:#fff;padding:18px 16px}
+/* The header is the sky over the city right now (time of day + weather, set by applySky),
+   closed at the bottom by the outline of the Serra da Mantiqueira melting into the page */
+header.top{position:relative;background:linear-gradient(180deg,var(--sky-top),var(--sky-bottom));color:#fff;padding:18px 16px 58px;transition:background-color .6s}
+header.top>:not(.ridge){position:relative;z-index:1}
+.ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;z-index:0;display:block}
+.ridge .far{fill:#000;fill-opacity:.22}.ridge .near{fill:var(--bg)}
 .top .row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px;margin:0 auto}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.3px;color:#fff;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.3px;color:#fff;text-decoration:none}
 .logo small{display:block;font-weight:500;font-size:.75rem;opacity:.85;letter-spacing:0}
 .clock{text-align:right;font-variant-numeric:tabular-nums}
 .clock b{font-size:1.375rem;display:block;line-height:1.1}
@@ -73,19 +84,27 @@ header.top{background:linear-gradient(135deg,#0c5b57,#12807a 60%,#1a9a8f);color:
 .top-right{display:flex;align-items:center;gap:12px}
 .text-size{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;min-width:44px;height:44px;padding:0 8px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer;line-height:1}
 .text-size:hover{background:rgba(255,255,255,.26)}
-.hero{max-width:1120px;margin:14px auto 0;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.hero .big{font-size:3.5rem;font-weight:800;line-height:1;letter-spacing:-2px}
-.hero .icon{font-size:3.25rem;line-height:1}
-.hero .desc{font-size:1rem}
+/* icon and temperature on the left; description, then the chips, on the right */
+.hero{max-width:1120px;margin:14px auto 0;display:grid;grid-template-columns:auto auto 1fr;grid-template-areas:"icon big desc" "icon big chips";column-gap:14px;align-items:center}
+.hero .icon{grid-area:icon;width:3.25rem;height:3.25rem}
+.hero .icon svg{width:100%;height:100%}
+.hero .big{grid-area:big;font-size:4rem;font-weight:300;line-height:1;letter-spacing:-2px}
+.hero .desc{grid-area:desc;font-size:1rem;align-self:end;min-width:0}
 .hero .desc small{display:block;opacity:.85;font-size:.8125rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px;font-size:.8125rem;white-space:nowrap}
+.hero .desc small span{display:block}
+.chips{grid-area:chips;align-self:start;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;font-size:.8125rem;white-space:nowrap}
+/* a holiday or the city's birthday, shown under the weather on that day */
+.today-note{max-width:1120px;margin:14px auto 0;padding-left:10px;border-left:3px solid #f5c24d;font-weight:700;font-size:1rem}
+
+/* ---------- icons (one stroke set, see the sprite at the top of <body>) ---------- */
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
 
 /* ---------- navigation ---------- */
-.tabs{position:sticky;top:0;z-index:1000;display:flex;gap:4px;justify-content:center;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto}
-.tabs a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.875rem;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:1000;display:flex;gap:4px;justify-content:center;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto}
+.tabs a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:.9375rem;white-space:nowrap}
 .tabs a b{font-weight:600}.tabs a i{display:none;font-style:normal}
-.tabs a:hover{background:var(--bg)}
+.tabs a:hover{background:var(--card);color:var(--ink)}
 .tabs a.on{background:var(--brand);color:var(--on-brand)}
 
 /* ---------- layout ---------- */
@@ -106,7 +125,7 @@ main.wrap:focus{outline:none}
 .alert.stale-note{background:var(--card);color:var(--ink);border:1px solid var(--warn)}
 .muted{color:var(--muted)} .small{font-size:.8125rem}
 .skeleton{color:var(--muted);font-size:.8125rem}
-.kpi{font-size:2.125rem;font-weight:800;letter-spacing:-1px;line-height:1.05}
+.kpi{font-size:2.75rem;font-weight:300;letter-spacing:-1px;line-height:1.05}
 .kpi small{font-size:.9375rem;font-weight:600;letter-spacing:0;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini{background:var(--bg);border-radius:12px;padding:10px}
@@ -123,17 +142,21 @@ main.wrap:focus{outline:none}
 .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* ---------- categories ---------- */
-.cat-weather{--cat:#2f6fb5}.cat-water{--cat:#12807a}.cat-traffic{--cat:#9a5f00}.cat-city{--cat:#7a4fb5}
-@media (prefers-color-scheme:dark){.cat-weather{--cat:#6aa7ec}.cat-water{--cat:#3fb6ad}.cat-traffic{--cat:#e8a33d}.cat-city{--cat:#a98be0}}
-.cat-head{border-left:5px solid var(--cat);padding:2px 0 2px 12px;margin:4px 0 14px}
-.cat-head h1{margin:0;font-size:1.375rem;letter-spacing:-.3px}
+.cat-head{margin:4px 0 14px}
+.cat-head h1{margin:0;font-size:1.5rem;font-weight:700;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.cat-head h1 .ic{color:var(--brand2)}
 .cat-head p{margin:2px 0 0;color:var(--muted);font-size:.8438rem}
-.tab .card, .card.cat-city{border-top:3px solid var(--cat)}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{display:block;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cat);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .12s}
-.tile:hover{transform:translateY(-2px)}
-.tile .tile-label{display:block;font-size:.8125rem;font-weight:700;color:var(--cat);margin-bottom:4px}
-.tile b{display:block;font-size:1.5rem;letter-spacing:-.5px;line-height:1.15}
+/* Summary: one list, the name of each thing on the left and its value on the right.
+   The dot only appears where the source gives an official level (reservoir, dengue, wildfires). */
+.summary{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+.summary-side{display:grid;gap:12px;min-width:0}
+.today{list-style:none;margin:0;padding:0}
+.today li+li{border-top:1px solid var(--line)}
+.tile{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 12px;align-items:baseline;padding:12px 6px;margin:0 -6px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.tile:hover{background:var(--bg)}
+.tile-label{font-size:.875rem;font-weight:600;color:var(--muted)}
+.tile-label::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:.05em;background:var(--dot,transparent)}
+.tile b{display:block;font-size:1.3125rem;font-weight:600;letter-spacing:-.2px;line-height:1.25}
 .tile small{display:block;color:var(--muted);font-size:.8125rem;margin-top:2px}
 .more{font-size:.8125rem;color:var(--brand2);text-decoration:none;font-weight:600;white-space:nowrap}
 
@@ -141,7 +164,9 @@ main.wrap:focus{outline:none}
 #alerts:empty{display:none}
 .alert{border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;color:#fff;box-shadow:var(--shadow)}
 .alert.potential{background:#f0bf2c;color:#1d1600}.alert.danger{background:#f08a2c;color:#1d1000}.alert.severe{background:#b3261e}
-.alert b{display:block;font-size:1rem}
+.alert-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
+.alert-head b{font-size:1rem}
+.alert-head span{font-weight:700;font-size:.875rem}
 .alert p{margin:4px 0 0}
 .alert details summary{color:inherit;font-weight:700;text-decoration:underline;margin-top:6px}
 .alert details p{font-size:.8125rem}
@@ -154,15 +179,26 @@ main.wrap:focus{outline:none}
 .days{display:grid;gap:2px}
 .day{display:grid;grid-template-columns:62px 28px 1fr 74px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 .day:last-child{border-bottom:0}
-.day .bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#5aa9e6,#f5b041,#e74c3c);opacity:.85}
+.day .bar{height:6px;border-radius:6px}
 .day .rain{font-size:.75rem;color:var(--info);text-align:right}
 .map{height:300px;border-radius:12px;overflow:hidden;background:var(--bg)}
 .map.short{height:220px}
 .radar-controls{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.8125rem}
 
 /* ---------- reservoir ---------- */
-.gauge{height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 4px}
-.gauge>i{display:block;height:100%;border-radius:8px;transition:width .8s}
+/* the tank: water fills from the bottom; the stripe on its left shows the ANA bands;
+   the yellow line is the level on the same day a year ago */
+.res{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:end;margin-top:4px}
+.tank-wrap{display:grid;grid-template-columns:22px 60px;gap:6px}
+.tank-scale{position:relative;font-size:.6875rem;color:var(--muted)}
+.tank-scale span{position:absolute;right:0;transform:translateY(50%)}
+.tank{position:relative;height:190px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.tank .water{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#7cc0e0,#3a8cb3);transition:height .8s}
+.tank .bands{position:absolute;left:0;top:0;bottom:0;width:6px}
+.tank .tick{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.22)}
+.tank .ago{position:absolute;left:0;right:0;border-top:2px solid var(--sun)}
+.res-key{display:flex;align-items:baseline;gap:8px;font-size:.8125rem;color:var(--muted);margin-top:8px}
+.res-key i{display:inline-block;flex:none;width:16px;border-top:2px solid var(--sun);transform:translateY(-.3em)}
 .scale{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted)}
 .spark{width:100%;height:70px;display:block;margin-top:8px}
 .bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:10px}
@@ -176,6 +212,9 @@ table.fuel td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:t
 table.fuel tr:last-child td{border-bottom:0}
 table.fuel td.r{text-align:right;white-space:nowrap}
 .cheapest{font-size:.75rem;color:var(--ok)}
+/* which fuel pays off: the answer people come for, so it opens the card */
+.verdict{border-left:3px solid var(--ok);padding:2px 0 2px 12px;margin:0 0 12px}
+.verdict b{display:block;font-size:1.25rem;font-weight:700;color:var(--ok)}
 details summary{cursor:pointer;color:var(--brand2);font-size:.8125rem;margin-top:8px}
 .map-link{white-space:nowrap;text-decoration:none;font-weight:600;color:var(--brand2)}
 .map-sheet{border:0;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:480px;background:var(--card);color:var(--ink)}
@@ -195,33 +234,78 @@ details summary{cursor:pointer;color:var(--brand2);font-size:.8125rem;margin-top
 .install-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
 footer{max-width:1120px;margin:0 auto;padding:10px 16px 40px;color:var(--muted);font-size:.8125rem}
 footer a{color:var(--muted)}
+footer p{margin:10px 0 0;max-width:72ch}
+footer .emergency{color:var(--ink);font-size:.9375rem;margin-top:0}
+footer .emergency a{color:var(--ink);font-weight:700}
+.footer-links{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.footer-links a{color:var(--ink)}
 
 /* ---------- mobile ---------- */
 @media (max-width:760px){
-  html.text-xl .tiles{grid-template-columns:1fr}
-  header.top{padding:14px 14px 16px}
-  .tiles{grid-template-columns:1fr 1fr}
-  .tile b{font-size:1.25rem}
+  /* compact header: name and clock on one line, weather in two short columns, chips on one scrolling line */
+  header.top{padding:12px 14px 40px}
+  .ridge{height:36px}
+  /* the top row is in px: with A+ at its largest it must still fit next to the clock */
+  .top .row{gap:8px}
+  .logo{font-size:17px;gap:8px;white-space:nowrap;min-width:0}
+  .logo svg{width:28px;height:28px}
+  .logo small{display:none}
+  .top-right{gap:8px}
+  .text-size{min-width:40px;height:40px;font-size:16px}
+  .clock b{font-size:18px}
+  .clock span{white-space:nowrap;font-size:12px}
+  .hero{margin-top:10px;column-gap:10px;grid-template-areas:"icon big desc" "chips chips chips"}
+  .hero .icon{width:2.5rem;height:2.5rem}
+  .hero .big{font-size:3.25rem;letter-spacing:-1.5px}
+  .hero .desc{font-size:.9375rem;align-self:center}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:10px -14px 0;padding:0 14px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .today-note{margin-top:10px;font-size:.9375rem}
+  /* an active alert sits right under the header, edge to edge */
+  #alerts:not(:empty){margin:-14px -14px 12px}
+  #alerts .alert{border-radius:0;margin-bottom:0;box-shadow:none}
   .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;border-top:1px solid var(--line);border-bottom:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));gap:0;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
-  .tabs a{flex-direction:column;gap:0;padding:5px 4px;border-radius:12px;font-size:.75rem;flex:1;max-width:84px}
-  .tabs a span{font-size:1.25rem;line-height:1.2}
+  /* labels in px: the bar has a fixed width, so the A+ size must not push "Cidade" off screen */
+  .tabs a{flex-direction:column;gap:2px;padding:5px 2px;border-radius:12px;font-size:12px;flex:1 1 0;min-width:0;max-width:84px}
+  .tabs .ic{width:22px;height:22px}
   .tabs a b{display:none}.tabs a i{display:block}
   .tabs a.short b{display:block;font-weight:500}
-  .tabs a.on{background:transparent;color:var(--brand2)}
-  .tabs a.on span{transform:scale(1.12)}
+  .tabs a.on{background:rgba(90,174,211,.16);color:var(--brand2)}
+  .tabs a.on b{font-weight:700}
   body{padding-bottom:70px}
   .card{scroll-margin-top:12px}
-  body:not(.tab-summary) #hero-feels, body:not(.tab-summary) .hero .chips{display:none}
+  body:not(.tab-summary) #hero-feels, body:not(.tab-summary) #hero-chips, body:not(.tab-summary) .today-note{display:none}
   body:not(.tab-summary) .hero{margin-top:8px}
   body:not(.tab-summary) .hero .big{font-size:2.5rem}
-  body:not(.tab-summary) .hero .icon{font-size:2.375rem}
+  body:not(.tab-summary) .hero .icon{width:2rem;height:2rem}
+  .summary{grid-template-columns:1fr}
+  .tile{grid-template-columns:7.25em minmax(0,1fr);gap:2px 8px}
+  html.text-xl .tile{grid-template-columns:1fr}
 }
-@media (max-width:420px){.hero .big{font-size:3rem}.grid{grid-template-columns:1fr}
-  .logo{font-size:1.125rem}.logo small{display:none}
-  html.text-lg .tiles,html.text-xl .tiles{grid-template-columns:1fr}.top-right{gap:8px}.text-size{min-width:40px;height:40px}}
+@media (max-width:420px){.grid{grid-template-columns:1fr}
+  .logo svg{display:none}
+  html.text-lg .tile{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<!-- Icons: one 24px stroke set, used with <svg class="ic"><use href="#id"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.6 4.3 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.4-6.7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 13.5 5.7 8.6A2.2 2.2 0 0 1 7.8 7h8.4a2.2 2.2 0 0 1 2.1 1.6l1.7 4.9V18h-2.6v-1.8H6.6V18H4z"/><path d="M4 13.5h16M7.5 11h.01M16.5 11h.01"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l5-2.5V21M10 21V4h7v17M17 21v-8h2.5v8M13 8h1M13 11.5h1M13 15h1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="w-sun" viewBox="0 0 24 24"><g style="stroke:var(--sun,currentColor)"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="w-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/></symbol>
+  <symbol id="w-cloud-sun" viewBox="0 0 24 24"><g style="stroke:var(--sun,currentColor)"><path d="M9.5 6.2A3.2 3.2 0 0 0 5 9.6M7.5 2.5v1.3M2.5 7.5h1.3M3.9 3.9l.9.9M11.1 3.9l-.9.9"/></g><path d="M9 20h8.5a3.6 3.6 0 0 0 .3-7.2 5.2 5.2 0 0 0-10 1.4A2.9 2.9 0 0 0 9 20z"/></symbol>
+  <symbol id="w-cloud-moon" viewBox="0 0 24 24"><path d="M10.6 6.6a4 4 0 0 1-5.2-3.9 4.3 4.3 0 1 0 5.2 3.9z"/><path d="M9 20h8.5a3.6 3.6 0 0 0 .3-7.2 5.2 5.2 0 0 0-10 1.4A2.9 2.9 0 0 0 9 20z"/></symbol>
+  <symbol id="w-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.4 3.4 0 0 0 7 18.5z"/></symbol>
+  <symbol id="w-fog" viewBox="0 0 24 24"><path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A2.9 2.9 0 0 0 7 14z"/><path d="M4 17.5h16M7 20.5h10"/></symbol>
+  <symbol id="w-drizzle" viewBox="0 0 24 24"><path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A2.9 2.9 0 0 0 7 14z"/><path d="M8 17.5v.5M12 19v.5M16 17.5v.5M10 21.5v.01M14 21.5v.01"/></symbol>
+  <symbol id="w-rain" viewBox="0 0 24 24"><path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A2.9 2.9 0 0 0 7 14z"/><path d="M8.5 17l-1.2 3.5M12.5 17l-1.2 3.5M16.5 17l-1.2 3.5"/></symbol>
+  <symbol id="w-storm" viewBox="0 0 24 24"><path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A2.9 2.9 0 0 0 7 14z"/><path d="M12.5 15.5 10 19.2h3.5L11.5 22.5" style="stroke:var(--sun,currentColor)"/></symbol>
+  <symbol id="w-snow" viewBox="0 0 24 24"><path d="M7 14h10.5a3.5 3.5 0 0 0 .3-7 5.5 5.5 0 0 0-10.6 1.3A2.9 2.9 0 0 0 7 14z"/><path d="M8 18v.01M12 20v.01M16 18v.01M10 22v.01M14 22v.01"/></symbol>
+</svg>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top">
@@ -236,21 +320,25 @@ footer a{color:var(--muted)}
     </div>
   </div>
   <div class="hero">
-    <div class="icon" id="hero-icon" aria-hidden="true">⛅</div>
+    <div class="icon" id="hero-icon" aria-hidden="true"></div>
     <div class="big" id="hero-temp">--°</div>
-    <div class="desc"><span id="hero-desc">Carregando o tempo…</span><small id="hero-feels"></small>
-      <div class="chips" id="hero-chips"></div>
-    </div>
+    <div class="desc"><span id="hero-desc">Carregando o tempo…</span><small id="hero-feels"></small></div>
+    <div class="chips" id="hero-chips"></div>
   </div>
+  <p class="today-note" id="today-note" hidden></p>
+  <svg class="ridge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 34 L70 28 L130 31 L210 17 L260 22 L330 12 L390 20 L450 16 L520 26 L600 14 L660 9 L720 18 L800 13 L870 22 L940 15 L1010 19 L1080 8 L1140 14 L1210 11 L1280 21 L1350 16 L1440 24 V56 H0Z"/>
+    <path class="near" d="M0 44 L90 38 L170 42 L250 33 L320 37 L400 30 L480 39 L560 34 L640 41 L720 32 L800 36 L880 29 L960 38 L1040 35 L1120 42 L1200 33 L1290 39 L1370 35 L1440 40 V56 H0Z"/>
+  </svg>
 </header>
 
 <!-- The URL hashes stay in Portuguese because visitors see and share them. -->
 <nav class="tabs" id="tabs" aria-label="Categorias">
-  <a href="#resumo"   data-tab="summary" class="short"><span aria-hidden="true">🏠</span><b>Resumo</b></a>
-  <a href="#tempo"    data-tab="weather" class="short"><span aria-hidden="true">🌦️</span><b>Tempo</b></a>
-  <a href="#agua"     data-tab="water"><span aria-hidden="true">💧</span><b>Água e ambiente</b><i aria-hidden="true">Água</i></a>
-  <a href="#transito" data-tab="traffic"><span aria-hidden="true">🚗</span><b>Trânsito e combustível</b><i aria-hidden="true">Trânsito</i></a>
-  <a href="#cidade"   data-tab="city" class="short"><span aria-hidden="true">🏙️</span><b>Cidade</b></a>
+  <a href="#resumo"   data-tab="summary" class="short"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><b>Resumo</b></a>
+  <a href="#tempo"    data-tab="weather" class="short"><svg class="ic" aria-hidden="true"><use href="#w-cloud-sun"/></svg><b>Tempo</b></a>
+  <a href="#agua"     data-tab="water"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><b>Água e ambiente</b><i aria-hidden="true">Água</i></a>
+  <a href="#transito" data-tab="traffic"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><b>Trânsito e combustível</b><i aria-hidden="true">Trânsito</i></a>
+  <a href="#cidade"   data-tab="city" class="short"><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg><b>Cidade</b></a>
 </nav>
 
 <main class="wrap" id="conteudo" tabindex="-1">
@@ -259,28 +347,35 @@ footer a{color:var(--muted)}
   <!-- ===================== SUMMARY ===================== -->
   <section class="tab-panel" id="tab-summary" aria-label="Resumo">
     <h1 class="sr-only">Resumo de hoje em Bragança Paulista</h1>
-    <div class="tiles">
-      <a class="tile cat-weather" href="#tempo" data-card="card-hours"><span class="tile-label">🌦️ Chuva hoje</span><div id="tile-rain"><b>--</b></div></a>
-      <a class="tile cat-water" href="#agua" data-card="card-reservoir"><span class="tile-label">💧 Represa</span><div id="tile-reservoir"><b>--</b><small>aguardando coleta</small></div></a>
-      <a class="tile cat-traffic" href="#transito" data-card="card-fuel"><span class="tile-label">⛽ Gasolina mais barata</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a>
-      <a class="tile cat-water" href="#agua" data-card="card-fires"><span class="tile-label">🔥 Queimadas (2 dias)</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a>
-      <a class="tile cat-city" href="#cidade" data-card="card-calendar"><span class="tile-label">📅 Próximo feriado</span><div id="tile-holiday"><b>--</b></div></a>
-      <a class="tile cat-city" href="#cidade" data-card="card-dengue"><span class="tile-label">🦟 Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a>
-    </div>
-    <div class="ad-slot" data-ad="1" style="margin-top:12px"></div>
-    <div class="card cat-city" style="margin-top:12px" id="summary-events-card" hidden>
-      <h2>🎟️ Próximos eventos <a class="more" href="#cidade" data-card="events-card">ver agenda →</a></h2>
-      <ul class="list" id="summary-events"></ul>
-    </div>
-    <div class="card cat-city" style="margin-top:12px">
-      <h2>📰 Últimas da cidade <a class="more" href="#cidade" data-card="card-news">ver tudo →</a></h2>
-      <ul class="list" id="tile-news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
+    <!-- data-count keeps the visit-stats names these shortcuts had before the summary became a list -->
+    <div class="summary">
+      <section class="card" aria-label="Agora na cidade">
+        <ul class="today">
+          <li><a class="tile" href="#tempo" data-card="card-hours" data-count="atalho-chuva-hoje"><span class="tile-label">Chuva hoje</span><div id="tile-rain"><b>--</b></div></a></li>
+          <li><a class="tile" href="#agua" data-card="card-reservoir" data-count="atalho-represa"><span class="tile-label">Represa</span><div id="tile-reservoir"><b>--</b><small>aguardando coleta</small></div></a></li>
+          <li><a class="tile" href="#transito" data-card="card-fuel" data-count="atalho-gasolina-mais-barata"><span class="tile-label">Gasolina</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a></li>
+          <li><a class="tile" href="#agua" data-card="card-fires" data-count="atalho-queimadas-2-dias"><span class="tile-label">Queimadas</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a></li>
+          <li><a class="tile" href="#cidade" data-card="card-dengue" data-count="atalho-dengue"><span class="tile-label">Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a></li>
+          <li><a class="tile" href="#cidade" data-card="card-calendar" data-count="atalho-próximo-feriado"><span class="tile-label">Feriado</span><div id="tile-holiday"><b>--</b></div></a></li>
+        </ul>
+      </section>
+      <div class="summary-side">
+        <div class="ad-slot" data-ad="1"></div>
+        <section class="card" id="summary-events-card" hidden>
+          <h2>Próximos eventos <a class="more" href="#cidade" data-card="events-card">Ver agenda</a></h2>
+          <ul class="list" id="summary-events"></ul>
+        </section>
+        <section class="card">
+          <h2>Últimas da cidade <a class="more" href="#cidade" data-card="card-news">Ver todas</a></h2>
+          <ul class="list" id="tile-news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
+        </section>
+      </div>
     </div>
   </section>
 
   <!-- ===================== WEATHER ===================== -->
   <section class="tab-panel tab cat-weather" id="tab-weather" aria-label="Tempo" hidden>
-    <div class="cat-head"><h1>🌦️ Tempo</h1><p>Previsão, radar de chuva, sol e qualidade do ar</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#w-cloud-sun"/></svg>Tempo</h1><p>Previsão, radar de chuva, sol e qualidade do ar</p></div>
     <div class="grid">
       <section class="card" id="card-hours">
         <h2>Próximas horas <span class="updated" id="updated-weather"></span></h2>
@@ -291,13 +386,13 @@ footer a{color:var(--muted)}
         </div>
       </section>
       <section class="card">
-        <h2>Próximos 7 dias <a class="more" href="previsao.html">página da previsão →</a></h2>
+        <h2>Próximos 7 dias <a class="more" href="previsao.html">Página da previsão</a></h2>
         <div class="days" id="daily"><span class="skeleton">Carregando…</span></div>
       </section>
       <section class="card wide">
         <h2>Radar de chuva <span class="updated" id="updated-radar"></span></h2>
         <div class="map" id="radar" role="region" aria-label="Mapa do radar de chuva"></div>
-        <div class="radar-controls"><button class="btn ghost" id="radar-play" type="button">▶ Animar</button><span class="muted" id="radar-time"></span></div>
+        <div class="radar-controls"><button class="btn ghost" id="radar-play" type="button">Animar</button><span class="muted" id="radar-time"></span></div>
       </section>
       <section class="card">
         <h2>Ar e sol <span class="updated">estimativa</span></h2>
@@ -308,10 +403,10 @@ footer a{color:var(--muted)}
 
   <!-- ===================== WATER & ENVIRONMENT ===================== -->
   <section class="tab-panel tab cat-water" id="tab-water" aria-label="Água e ambiente" hidden>
-    <div class="cat-head"><h1>💧 Água e ambiente</h1><p>Nível da represa e focos de queimada na região</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>Água e ambiente</h1><p>Nível da represa e focos de queimada na região</p></div>
     <div class="grid">
       <section class="card" id="card-reservoir">
-        <h2>Represa Jaguari · Cantareira <span class="updated" id="updated-reservoir"></span></h2>
+        <h2>Represa Jaguari (Cantareira) <span class="updated" id="updated-reservoir"></span></h2>
         <div id="reservoir"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
       <section class="card" id="card-fires">
@@ -323,14 +418,14 @@ footer a{color:var(--muted)}
 
   <!-- ===================== TRAFFIC & FUEL ===================== -->
   <section class="tab-panel tab cat-traffic" id="tab-traffic" aria-label="Trânsito e combustível" hidden>
-    <div class="cat-head"><h1>🚗 Trânsito e combustível</h1><p>Trânsito ao vivo e preço em cada posto da cidade</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg>Trânsito e combustível</h1><p>Trânsito ao vivo e preço em cada posto da cidade</p></div>
     <div class="grid">
       <section class="card wide" id="card-fuel">
         <h2>Combustível <span class="updated" id="updated-fuel"></span></h2>
         <div id="fuel"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
       <section class="card wide">
-        <h2>Trânsito agora · Fernão Dias e centro <span class="updated">Waze</span></h2>
+        <h2>Trânsito agora na Fernão Dias e no centro <span class="updated">Waze</span></h2>
         <div class="waze-box" id="waze"><button class="btn" type="button" id="waze-button">Ver mapa de trânsito ao vivo</button></div>
       </section>
     </div>
@@ -338,16 +433,16 @@ footer a{color:var(--muted)}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" aria-label="Cidade" hidden>
-    <div class="cat-head"><h1>🏙️ Cidade</h1><p>Agenda de eventos, notícias, dengue, gás de cozinha e feriados</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Agenda de eventos, notícias, dengue, gás de cozinha e feriados</p></div>
     <div class="grid">
       <section class="card" id="events-card" hidden>
-        <h2>Agenda · eventos e shows <span class="updated" id="updated-events"></span></h2>
+        <h2>Eventos e shows <span class="updated" id="updated-events"></span></h2>
         <ul class="list" id="events"></ul>
         <details id="events-more" hidden><summary></summary><ul class="list" id="events-rest"></ul></details>
-        <p class="small" style="margin:10px 0 0"><a href="eventos.html">Agenda completa numa página →</a></p>
+        <p class="small" style="margin:10px 0 0"><a href="eventos.html">Agenda completa numa página</a></p>
       </section>
       <section class="card" id="gas-card" hidden>
-        <h2>Gás de cozinha · botijão 13 kg <span class="updated" id="updated-gas"></span></h2>
+        <h2>Gás de cozinha (botijão de 13 kg) <span class="updated" id="updated-gas"></span></h2>
         <div id="gas"></div>
       </section>
       <section class="card" id="card-dengue">
@@ -370,7 +465,7 @@ footer a{color:var(--muted)}
   <div class="install-box" id="install-box">
     <div><b>Use como app no celular</b><br><span class="muted small" id="install-help">No navegador do celular, abra o menu e toque em "Adicionar à tela inicial".</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="install" type="button" hidden>📲 Instalar app</button>
+      <button class="btn" id="install" type="button" hidden>Instalar app</button>
       <button class="btn ghost" id="share" type="button">Compartilhar com amigos</button>
     </div>
   </div>
@@ -378,21 +473,32 @@ footer a{color:var(--muted)}
 
 <dialog class="map-sheet" id="map-sheet" aria-label="Abrir no mapa">
   <b></b><span class="small muted"></span>
-  <a data-app="apple" target="_blank" rel="noopener">🗺️ Apple Maps</a>
-  <a data-app="google" target="_blank" rel="noopener">📍 Google Maps</a>
-  <a data-app="waze" target="_blank" rel="noopener">🚗 Waze</a>
+  <a data-app="apple" target="_blank" rel="noopener">Apple Maps</a>
+  <a data-app="google" target="_blank" rel="noopener">Google Maps</a>
+  <a data-app="waze" target="_blank" rel="noopener">Waze</a>
   <button type="button" onclick="this.closest('dialog').close()">Cancelar</button>
 </dialog>
 
 <footer>
-  Dados automáticos de fontes públicas: previsão e qualidade do ar <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> ·
-  radar <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> ·
-  represa <a href="https://mananciais.sabesp.com.br/" target="_blank" rel="noopener">Sabesp</a> ·
-  combustível <a href="https://www.gov.br/anp/" target="_blank" rel="noopener">ANP</a> ·
-  queimadas <a href="https://terrabrasilis.dpi.inpe.br/queimadas/" target="_blank" rel="noopener">INPE</a> ·
-  alertas <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a> ·
-  trânsito Waze · notícias Google Notícias · feriados BrasilAPI.
-  Site independente, sem vínculo com a prefeitura ou órgãos públicos. Em emergência ligue 193 (Bombeiros) ou 199 (Defesa Civil).<br><a href="previsao.html">Previsão do tempo</a> · <a href="eventos.html">Agenda de eventos</a> · <a href="combustivel.html">Preço dos combustíveis</a> · <a href="represa.html">Nível da represa</a> · <a href="dengue.html">Dengue na cidade</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Política de privacidade</a>
+  <p class="emergency">Em emergência ligue <a href="tel:193">193</a> (Bombeiros) ou <a href="tel:199">199</a> (Defesa Civil).</p>
+  <nav aria-label="Páginas do site"><ul class="footer-links">
+    <li><a href="previsao.html">Previsão do tempo</a></li>
+    <li><a href="eventos.html">Agenda de eventos</a></li>
+    <li><a href="combustivel.html">Preço dos combustíveis</a></li>
+    <li><a href="represa.html">Nível da represa</a></li>
+    <li><a href="dengue.html">Dengue na cidade</a></li>
+    <li><a href="sobre.html">Sobre</a></li>
+    <li><a href="privacidade.html">Política de privacidade</a></li>
+  </ul></nav>
+  <p>Site independente, sem vínculo com a prefeitura ou órgãos públicos. Dados de
+  <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>,
+  <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>,
+  <a href="https://mananciais.sabesp.com.br/" target="_blank" rel="noopener">Sabesp</a>,
+  <a href="https://www.gov.br/anp/" target="_blank" rel="noopener">ANP</a>,
+  <a href="https://terrabrasilis.dpi.inpe.br/queimadas/" target="_blank" rel="noopener">INPE</a>,
+  <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>,
+  <a href="https://info.dengue.mat.br/" target="_blank" rel="noopener">InfoDengue</a>,
+  Waze, Google Notícias e BrasilAPI.</p>
 </footer>
 
 <script>
@@ -401,6 +507,7 @@ footer a{color:var(--muted)}
 
 /* ---------------- config & helpers ---------------- */
 const LAT = -22.9527, LON = -46.5419, TZ = "America/Sao_Paulo", LOCALE = "pt-BR";
+const CITY_FOUNDED = 1763;   // founded on 15 December 1763: the city's birthday line counts from here
 const MINUTE = 60 * 1000;
 const $ = (sel) => document.querySelector(sel);
 const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -439,29 +546,39 @@ function textOn(hex){
 const tag = (label, hex) => `<span class="tag" style="background:${hex};color:${textOn(hex)}">${label}</span>`;
 const GREEN = "#23764a";
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const setTile = (id, main, sub = "") => {
+// dot: colour of the official level (reservoir band, dengue alert...), shown before the label
+const setTile = (id, main, sub = "", dot = "") => {
   const el = document.getElementById(id);
-  if(el) el.innerHTML = `<b>${main}</b>${sub ? `<small>${sub}</small>` : ""}`;
+  if(!el) return;
+  el.innerHTML = `<b>${main}</b>${sub ? `<small>${sub}</small>` : ""}`;
+  el.closest(".tile").style.setProperty("--dot", dot || "transparent");
 };
 // Marks a section's "updated" label when its source has not refreshed for too long
 // (the collector keeps the last good data when a source is down).
 const HOUR = 60 * MINUTE;
 const isStale = (iso, maxHours) => !iso || (Date.now() - new Date(iso).getTime()) > maxHours * HOUR;
+// "14h" when it was today, "13/12" otherwise
+function sinceText(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString("sv-SE", {timeZone:TZ}) === todayIso()
+    ? d.toLocaleTimeString(LOCALE, {hour:"2-digit", timeZone:TZ}).replace(/\D/g, "") + "h"
+    : d.toLocaleDateString(LOCALE, {day:"2-digit", month:"2-digit", timeZone:TZ});
+}
 function setUpdated(id, text, iso, maxHours){
   const el = document.getElementById(id);
   if(!el) return;
   if(isStale(iso, maxHours)){
-    el.innerHTML = `<span class="stale" title="A fonte não atualiza desde ${escapeHtml(iso ? new Date(iso).toLocaleString(LOCALE, {timeZone:TZ}) : "--")}. Mostrando o último dado disponível.">⚠ desatualizado</span>`;
+    el.innerHTML = `<span class="stale" title="A fonte não atualiza desde ${escapeHtml(iso ? new Date(iso).toLocaleString(LOCALE, {timeZone:TZ}) : "--")}. Mostrando o último dado disponível.">⚠ sem dados novos${iso ? " desde " + sinceText(iso) : ""}</span>`;
   }else el.textContent = /^(há|agora)/.test(text) ? "atualizado " + text : text;
 }
-// "📍 Mapa" next to an address. Android: geo: link, so the system lists the map apps
+// "Mapa" link (with a pin icon) next to an address. Android: geo: link, so the system lists the map apps
 // installed. iPhone has no such chooser, so we show our own list (each link opens
 // the app when it is installed, or its website). Computers: Google Maps in a new tab.
 const CITY_SUFFIX = ", Bragança Paulista - SP";
 function mapLink(name, address, district){
   if(!address) return "";
   const q = [address, district].filter(Boolean).join(" - ") + CITY_SUFFIX;
-  return ` <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener" data-q="${escapeHtml(q)}" data-name="${escapeHtml(name || "")}">📍 Mapa</a>`;
+  return ` <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener" data-q="${escapeHtml(q)}" data-name="${escapeHtml(name || "")}"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Mapa</a>`;
 }
 const IS_ANDROID = /Android/.test(navigator.userAgent);
 const IS_IOS = !IS_ANDROID && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
@@ -482,32 +599,74 @@ document.addEventListener("click", (ev) => {
   sheet.showModal();
 });
 $("#map-sheet")?.addEventListener("click", (ev) => { if(ev.target.id === "map-sheet" || ev.target.closest("#map-sheet a")) ev.currentTarget.close(); });
-const newsItem = (n) => `<li><a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a><div class="small muted">${escapeHtml(n.source)} · ${timeAgo(n.date)}</div></li>`;
+const newsItem = (n) => `<li><a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a><div class="small muted">${escapeHtml(n.source)}, ${timeAgo(n.date)}</div></li>`;
 
 /* ---------------- clock ---------------- */
 function tick(){
   const now = new Date();
   const compact = matchMedia("(max-width:760px)").matches;
   $("#clock-time").textContent = now.toLocaleTimeString(LOCALE, {hour:"2-digit", minute:"2-digit", timeZone:TZ});
-  $("#clock-date").textContent = now.toLocaleDateString(LOCALE, compact
-    ? {weekday:"short", day:"numeric", month:"short", timeZone:TZ}
-    : {weekday:"long", day:"numeric", month:"long", timeZone:TZ});
+  // On a phone: "ter, 15 dez", short enough to stay on one line next to the name
+  $("#clock-date").textContent = compact
+    ? `${now.toLocaleDateString(LOCALE, {weekday:"short", timeZone:TZ})} ${now.toLocaleDateString(LOCALE, {day:"numeric", month:"short", timeZone:TZ})}`.replace(/\./g, "").replace(" de ", " ").replace(/^(\S+)/, "$1,")
+    : now.toLocaleDateString(LOCALE, {weekday:"long", day:"numeric", month:"long", timeZone:TZ});
 }
 tick(); setInterval(tick, 15000);
 
 /* ---------------- weather (Open-Meteo, fetched by the browser) ---------------- */
-const WMO_CODES = {0:["Céu limpo","☀️"],1:["Poucas nuvens","🌤️"],2:["Parcialmente nublado","⛅"],3:["Nublado","☁️"],
- 45:["Neblina","🌫️"],48:["Neblina","🌫️"],51:["Garoa fraca","🌦️"],53:["Garoa","🌦️"],55:["Garoa forte","🌧️"],
- 56:["Garoa gelada","🌧️"],57:["Garoa gelada","🌧️"],61:["Chuva fraca","🌦️"],63:["Chuva","🌧️"],65:["Chuva forte","🌧️"],
- 66:["Chuva gelada","🌧️"],67:["Chuva gelada","🌧️"],71:["Neve","🌨️"],73:["Neve","🌨️"],75:["Neve","🌨️"],77:["Neve","🌨️"],
- 80:["Pancadas de chuva","🌦️"],81:["Pancadas de chuva","🌧️"],82:["Temporal","⛈️"],85:["Neve","🌨️"],86:["Neve","🌨️"],
- 95:["Trovoadas","⛈️"],96:["Trovoadas com granizo","⛈️"],99:["Trovoadas com granizo","⛈️"]};
+// Colour for a temperature: blue when cold, green when mild, orange and red when hot
+const TEMP_STOPS = [[8,[90,169,230]],[18,[110,196,160]],[25,[245,176,65]],[33,[231,76,60]]];
+function tempColor(t){
+  const i = TEMP_STOPS.findIndex(s => t <= s[0]);
+  if(i === 0) return `rgb(${TEMP_STOPS[0][1]})`;
+  if(i < 0) return `rgb(${TEMP_STOPS.at(-1)[1]})`;
+  const [t0, c0] = TEMP_STOPS[i - 1], [t1, c1] = TEMP_STOPS[i], k = (t - t0) / (t1 - t0);
+  return `rgb(${c0.map((v, j) => Math.round(v + (c1[j] - v) * k))})`;
+}
+// [text, icon id from the sprite]
+const WMO_CODES = {0:["Céu limpo","w-sun"],1:["Poucas nuvens","w-cloud-sun"],2:["Parcialmente nublado","w-cloud-sun"],3:["Nublado","w-cloud"],
+ 45:["Neblina","w-fog"],48:["Neblina","w-fog"],51:["Garoa fraca","w-drizzle"],53:["Garoa","w-drizzle"],55:["Garoa forte","w-drizzle"],
+ 56:["Garoa gelada","w-drizzle"],57:["Garoa gelada","w-drizzle"],61:["Chuva fraca","w-rain"],63:["Chuva","w-rain"],65:["Chuva forte","w-rain"],
+ 66:["Chuva gelada","w-rain"],67:["Chuva gelada","w-rain"],71:["Neve","w-snow"],73:["Neve","w-snow"],75:["Neve","w-snow"],77:["Neve","w-snow"],
+ 80:["Pancadas de chuva","w-rain"],81:["Pancadas de chuva","w-rain"],82:["Temporal","w-storm"],85:["Neve","w-snow"],86:["Neve","w-snow"],
+ 95:["Trovoadas","w-storm"],96:["Trovoadas com granizo","w-storm"],99:["Trovoadas com granizo","w-storm"]};
+const NIGHT_ICONS = {"w-sun":"w-moon", "w-cloud-sun":"w-cloud-moon"};
 const describeWeather = (code, isDay = 1) => {
-  const w = WMO_CODES[code] || ["—", "🌡️"];
-  return (!isDay && (code === 0 || code === 1)) ? [w[0], "🌙"] : w;
+  const w = WMO_CODES[code] || ["—", "w-cloud"];
+  return isDay ? w : [w[0], NIGHT_ICONS[w[1]] || w[1]];
 };
+const weatherIcon = (id) => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 const uvLabel = (u) => u == null ? "--" : u < 3 ? "fraco" : u < 6 ? "moderado" : u < 8 ? "forte" : u < 11 ? "muito forte" : "extremo";
 const uvNow = {current: null, max: null};
+
+/* ---------------- the sky in the header ---------------- */
+// Each pair is [top, bottom] of the gradient; every bottom keeps white text at 4.5:1 or more.
+const SKIES = {
+  day:["#17476b", "#2a6f9e"],       // clear or a few clouds
+  twilight:["#2a3563", "#9a5468"],  // within 50 min of sunrise or sunset
+  cloudy:["#2c3a45", "#4a5c68"],
+  storm:["#161e25", "#2e3c47"],     // rain, thunder, or an INMET alert in force
+  night:["#08101f", "#182a4a"],
+  nightCloudy:["#10161c", "#222d36"],
+};
+const sky = {code:null, isDay:1, now:"", sunrise:"", sunset:"", alert:false};
+const minutesOf = (t) => t ? +t.slice(11, 13) * 60 + +t.slice(14, 16) : null;   // "2026-12-15T05:15" -> 315
+function skyName(){
+  const c = sky.code, wet = c >= 51, grey = c === 3 || c === 45 || c === 48;
+  if(sky.alert || (wet && c !== 51 && c !== 61 && c !== 80) || c >= 95) return "storm";
+  if(!sky.isDay) return grey || wet ? "nightCloudy" : "night";
+  if(grey || wet) return "cloudy";
+  const now = minutesOf(sky.now), near = (t) => t != null && now != null && Math.abs(now - t) <= 50;
+  return near(minutesOf(sky.sunrise)) || near(minutesOf(sky.sunset)) ? "twilight" : "day";
+}
+function applySky(){
+  if(sky.code == null) return;
+  const name = skyName(), [top, bottom] = SKIES[name], header = $("header.top");
+  header.style.setProperty("--sky-top", top);
+  header.style.setProperty("--sky-bottom", bottom);
+  header.dataset.sky = name;
+  document.querySelector('meta[name="theme-color"]').content = top;   // phone status bar matches the sky
+}
 
 async function loadWeather(){
   try{
@@ -523,22 +682,24 @@ async function loadWeather(){
     const uvMax = daily.uv_index_max[0];
 
     // hero
-    $("#hero-icon").textContent = icon;
+    $("#hero-icon").innerHTML = weatherIcon(icon);
+    sky.code = cur.weather_code; sky.isDay = cur.is_day; sky.now = cur.time; sky.sunrise = daily.sunrise[0]; sky.sunset = daily.sunset[0];
+    applySky();
     $("#hero-temp").textContent = Math.round(cur.temperature_2m) + "°";
     $("#hero-desc").textContent = text;
-    $("#hero-feels").textContent = `Sensação de ${Math.round(cur.apparent_temperature)}° · máxima ${Math.round(daily.temperature_2m_max[0])}°, mínima ${Math.round(daily.temperature_2m_min[0])}°`;
+    $("#hero-feels").innerHTML = `<span>Sensação de ${Math.round(cur.apparent_temperature)}°</span><span>Máxima ${Math.round(daily.temperature_2m_max[0])}°, mínima ${Math.round(daily.temperature_2m_min[0])}°</span>`;
+    // The chance of rain is already the first line of the summary, so it is not repeated here
     $("#hero-chips").innerHTML = [
-      `💧 Umidade ${cur.relative_humidity_2m}%`,
-      `💨 Vento ${Math.round(cur.wind_speed_10m)} km/h` + (cur.wind_gusts_10m > 30 ? ` (rajadas de ${Math.round(cur.wind_gusts_10m)})` : ""),
-      `☔ Chance de chuva hoje: ${rainChance}%`,
-      `🔆 Sol ${uvLabel(uvMax)} (UV)`
+      `Umidade ${cur.relative_humidity_2m}%`,
+      `Vento ${Math.round(cur.wind_speed_10m)} km/h` + (cur.wind_gusts_10m > 30 ? `, rajadas de ${Math.round(cur.wind_gusts_10m)}` : ""),
+      `UV ${uvLabel(uvMax)} hoje`
     ].map(x => `<span class="chip">${x}</span>`).join("");
 
     // next 24 hours
     const start = Math.max(0, hourly.time.findIndex(t => t >= cur.time.slice(0, 13)));
     $("#hourly").innerHTML = hourly.time.slice(start, start + 24).map((t, i) => {
       const k = start + i, [, e] = describeWeather(hourly.weather_code[k], hourly.is_day[k]), p = hourly.precipitation_probability[k];
-      return `<div class="hour"><div class="h">${i === 0 ? "agora" : t.slice(11, 13) + "h"}</div><div class="e">${e}</div><div class="t">${Math.round(hourly.temperature_2m[k])}°</div><div class="p">${p >= 10 ? p + "%" : "&nbsp;"}</div></div>`;
+      return `<div class="hour"><div class="h">${i === 0 ? "agora" : t.slice(11, 13) + "h"}</div><div class="e">${weatherIcon(e)}</div><div class="t">${Math.round(hourly.temperature_2m[k])}°</div><div class="p">${p >= 10 ? p + "%" : "&nbsp;"}</div></div>`;
     }).join("");
     $("#sunrise").textContent = localTime(daily.sunrise[0]);
     $("#sunset").textContent = localTime(daily.sunset[0]);
@@ -550,11 +711,11 @@ async function loadWeather(){
       const lo = daily.temperature_2m_min[i], hi = daily.temperature_2m_max[i];
       const left = (lo - tMin) / range * 100, width = (hi - lo) / range * 100;
       const mm = daily.precipitation_sum[i], pp = daily.precipitation_probability_max[i];
-      return `<div class="day"><b>${name}</b><span>${describeWeather(daily.weather_code[i])[1]}</span>
+      return `<div class="day"><b>${name}</b><span>${weatherIcon(describeWeather(daily.weather_code[i])[1])}</span>
         <div style="display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums"><span class="muted small">${Math.round(lo)}°</span>
-        <div style="flex:1;position:relative;height:6px;background:var(--line);border-radius:6px"><div class="bar" style="position:absolute;left:${left}%;width:${Math.max(width, 4)}%"></div></div>
+        <div style="flex:1;position:relative;height:6px;background:var(--line);border-radius:6px"><div class="bar" style="position:absolute;left:${left}%;width:${Math.max(width, 4)}%;background:linear-gradient(90deg,${tempColor(lo)},${tempColor(hi)})"></div></div>
         <b class="small">${Math.round(hi)}°</b></div>
-        <span class="rain">${pp >= 20 ? `☔ ${pp}%` : ""}${mm >= 1 ? `<br>${fmt(mm, 0)} mm` : ""}</span></div>`;
+        <span class="rain">${pp >= 20 ? `${pp}%` : ""}${mm >= 1 ? `<br>${fmt(mm, 0)} mm` : ""}</span></div>`;
     }).join("");
     $("#updated-weather").textContent = "atualizado " + timeOf(new Date().toISOString());
 
@@ -564,7 +725,7 @@ async function loadWeather(){
     const rainyHours = hourly.time.map((t, k) => ({t, k}))
       .filter(o => o.t.slice(0, 10) === today && o.k >= start && hourly.precipitation_probability[o.k] >= 50);
     setTile("tile-rain", rainChance >= 60 ? "Vai chover" : rainChance >= 30 ? "Pode chover" : "Sem chuva", rainyHours.length
-      ? `${rainChance}% de chance · mais provável a partir das ${rainyHours[0].t.slice(11, 13)}h`
+      ? `${rainChance}% de chance, mais provável a partir das ${rainyHours[0].t.slice(11, 13)}h`
       : `${rainChance}% de chance${rainChance >= 30 ? " de pancadas" : ""}`);
   }catch(e){
     $("#hero-desc").textContent = "Não foi possível carregar o tempo agora.";
@@ -585,9 +746,9 @@ async function loadAirQuality(){
     const uv = d.current.uv_index ?? uvNow.current;
     $("#air").innerHTML = `<div class="two">
       <div class="mini"><span class="small muted">Qualidade do ar</span><b style="color:${color}">${label}</b><span class="small muted">índice ${aqi ?? "--"} (quanto menor, melhor)</span></div>
-      <div class="mini"><span class="small muted">Índice UV agora</span><b>${fmt(uv, 0)}</b><span class="small muted">${uvLabel(uv)}${uvNow.max != null ? ` · pico ${fmt(uvNow.max, 0)} hoje` : ""}</span></div>
+      <div class="mini"><span class="small muted">Índice UV agora</span><b>${fmt(uv, 0)}</b><span class="small muted">${uvLabel(uv)}${uvNow.max != null ? `, pico de ${fmt(uvNow.max, 0)} hoje` : ""}</span></div>
     </div><p class="small muted" style="margin:10px 0 0">${(uv ?? 0) >= 6
-      ? "☀️ Sol forte: use protetor solar e evite o sol entre 10h e 16h."
+      ? "Sol forte: use protetor solar e evite o sol entre 10h e 16h."
       : "Bragança não tem estação oficial de qualidade do ar; valor estimado por modelo."}</p>`;
   }catch(e){
     $("#air").innerHTML = `<span class="skeleton">Indisponível no momento.</span>`;
@@ -649,11 +810,11 @@ function showRadarFrame(i){
 $("#radar-play").addEventListener("click", () => {
   if(radar.timer){
     clearInterval(radar.timer); radar.timer = null;
-    $("#radar-play").textContent = "▶ Animar";
+    $("#radar-play").textContent = "Animar";
     showRadarFrame(radar.frames.length - 1);
     return;
   }
-  $("#radar-play").textContent = "⏸ Parar";
+  $("#radar-play").textContent = "Parar";
   radar.timer = setInterval(() => { radar.index = (radar.index + 1) % radar.frames.length; showRadarFrame(radar.index); }, 700);
 });
 
@@ -670,14 +831,19 @@ async function loadReservoir(){
     try{ history = await loadData("reservoir_history.json"); }catch(e){}
     const series = history.series || [];
 
+    const pct = (x) => Math.min(100, Math.max(0, x));
+    // ANA bands, bottom to top, as hard colour stops for the tank's stripe
+    const bandStops = () => [...RESERVOIR_BANDS].reverse().map((b, i, all) => `${b[2]} ${b[0]}% ${i + 1 < all.length ? all[i + 1][0] : 100}%`).join(",");
+    let lastYearPoint = null;
     let yearAgo = "";
     if(series.length){
       const target = noonOf(r.reference_date); target.setFullYear(target.getFullYear() - 1);
       const point = nearestPoint(series, target, 7);
+      lastYearPoint = point;
       if(point){
         const diff = v - point.v;
-        yearAgo = `<div class="mini" style="margin-top:10px"><span class="small muted">Mesma época do ano passado (${noonOf(point.d).toLocaleDateString(LOCALE)})</span>
-          <b>${fmt(point.v)}%</b><span class="small" style="color:${diff >= 0 ? "var(--ok)" : "var(--bad)"}">Hoje está ${fmt(Math.abs(diff))} pontos ${diff >= 0 ? "acima" : "abaixo"}</span></div>`;
+        yearAgo = `<div class="res-key"><i></i><span>Há um ano (${noonOf(point.d).toLocaleDateString(LOCALE, {day:"2-digit", month:"2-digit", year:"numeric"})}): ${fmt(point.v)}%.
+          <span style="color:${diff >= 0 ? "var(--ok)" : "var(--bad)"}">Hoje está ${fmt(Math.abs(diff))} pontos ${diff >= 0 ? "acima" : "abaixo"}.</span></span></div>`;
       }
     }
     // Daily change, in percentage points of the volume
@@ -686,20 +852,33 @@ async function loadReservoir(){
     const change = changeText ? `<span style="color:${r.change > 0 ? "var(--ok)" : r.change < 0 ? "var(--bad)" : "var(--muted)"}">${changeText}</span>` : "";
 
     $("#reservoir").innerHTML = `
-      <div class="kpi">${fmt(v)}%<small> cheia</small></div>
-      <div class="small">${tag("Nível " + band[1].toLowerCase(), band[2])} ${change}</div>
-      <div class="gauge"><i style="width:${Math.min(100, Math.max(0, v))}%;background:${band[2]}"></i></div>
-      <div class="scale"><span>0</span><span>20</span><span>30</span><span>40</span><span>60</span><span>100%</span></div>
+      <div class="res">
+        <div class="tank-wrap">
+          <div class="tank-scale" aria-hidden="true">${[0, 20, 30, 40, 60, 100].map(t => `<span style="bottom:${t}%">${t}</span>`).join("")}</div>
+          <div class="tank" role="img" aria-label="Represa ${fmt(v)}% cheia${lastYearPoint ? `; um ano atrás estava em ${fmt(lastYearPoint.v)}%` : ""}">
+            <div class="water" style="height:${pct(v)}%"></div>
+            <div class="bands" style="background:linear-gradient(0deg,${bandStops()})"></div>
+            ${[20, 30, 40, 60].map(t => `<div class="tick" style="bottom:${t}%"></div>`).join("")}
+            ${lastYearPoint ? `<div class="ago" style="bottom:${pct(lastYearPoint.v)}%"></div>` : ""}
+          </div>
+        </div>
+        <div>
+          <div class="kpi">${fmt(v)}%<small> cheia</small></div>
+          <div class="small" style="margin-top:4px">${tag("Nível " + band[1].toLowerCase(), band[2])}</div>
+          ${change ? `<div class="small" style="margin-top:6px">${change}</div>` : ""}
+          ${yearAgo}
+          <p class="small muted" style="margin:8px 0 0">A faixa colorida à esquerda mostra os níveis oficiais: normal, atenção, alerta, restrição e crítico.</p>
+        </div>
+      </div>
       ${r.rain_month_mm != null ? `<div class="two" style="margin-top:10px">
         <div class="mini"><span class="small muted">Chuva no mês</span><b>${fmt(r.rain_month_mm, 0)} mm</b></div>
         <div class="mini"><span class="small muted">Média do mês</span><b>${r.rain_month_avg_mm != null ? fmt(r.rain_month_avg_mm, 0) + " mm" : "--"}</b></div></div>` : ""}
-      ${yearAgo}
       ${series.length > 2 ? sparkline(series) : ""}
       <p class="small muted" style="margin:6px 0 0">Sistema Cantareira (Jaguari/Jacareí e demais represas). Dado de ${noonOf(r.reference_date).toLocaleDateString(LOCALE)}. As faixas (normal, atenção, alerta, restrição e crítico) são definidas pela ANA, a agência nacional de águas.</p>`;
     // Sabesp publishes once a day: stale when the collector stopped or the reference date is old
     setUpdated("updated-reservoir", timeAgo(r.updated_at), isStale(r.reference_date + "T12:00-03:00", 72) ? null : r.updated_at, 12);
     const lastYear = series.length ? nearestPoint(series, (() => { const t = noonOf(r.reference_date); t.setFullYear(t.getFullYear() - 1); return t; })(), 7) : null;
-    setTile("tile-reservoir", `${fmt(v)}% cheia`, `nível ${band[1].toLowerCase()}${changeText ? ` · ${changeText.replace(/^[▲▼] /, "")}` : ""}${lastYear ? `<br>um ano atrás: ${fmt(lastYear.v)}%` : ""}`);
+    setTile("tile-reservoir", `${fmt(v)}% cheia`, `Nível ${band[1].toLowerCase()}${changeText ? `, ${changeText.replace(/^[▲▼] /, "")}` : ""}${lastYear ? `<br>Um ano atrás: ${fmt(lastYear.v)}%` : ""}`, band[2]);
   }catch(e){}
 }
 function nearestPoint(series, date, maxDays){
@@ -750,19 +929,21 @@ async function loadFuel(){
     const ratio = gas && ethanol ? ethanol.avg / gas.avg : null;
     const ethanolPays = ratio != null && ratio <= 0.7;   // the classic 70% rule
     const comparison = ratio == null ? "" :
-      `<p class="small" style="margin:0 0 8px">${ethanolPays
-        ? "<b style='color:var(--ok)'>Compensa abastecer com etanol.</b>" : "<b>A gasolina compensa mais.</b>"} O etanol custa ${fmt(ratio * 100, 0)}% do preço da gasolina; ele vale a pena quando custa até 70%.</p>`;
+      `<div class="verdict"><b>${ethanolPays ? "Compensa abastecer com etanol" : "A gasolina compensa mais que o etanol"}</b>
+        <span class="small muted">O etanol custa ${fmt(ratio * 100, 0)}% do preço da gasolina; ele vale a pena quando custa até 70%.</span></div>`;
 
     const best = [gas, ethanol].filter(Boolean).map(p => {
       const s = p.stations[0];
-      return `<div class="mini"><span class="small muted">${fuelName(p.product)} · mais barato</span><b>${brl(p.min)}</b>
+      const saving = p.avg - p.min;
+      return `<div class="mini"><span class="small muted">${fuelName(p.product)}, mais barato</span><b>${brl(p.min)}</b>
+        ${saving >= 0.01 ? `<span class="small" style="color:var(--ok);display:block">${brl(saving)} abaixo da média da cidade</span>` : ""}
         <span class="small">${escapeHtml(s.name)}</span><span class="small muted" style="display:block">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""}${mapLink(s.name, s.address, s.district)}</span></div>`;
     }).join("");
-    $("#fuel").innerHTML = (best ? `<div class="two" style="margin-bottom:10px">${best}</div>` : "") + comparison + `<table class="fuel">${f.products.map(p => `
-      <tr><td><b>${fuelName(p.product)}</b><div class="cheapest">mais barato: ${escapeHtml(p.stations[0].name)} · ${brl(p.min)}</div></td>
-      <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média · ${p.count} postos</div>${fuelChange(p)}</td></tr>`).join("")}</table>
+    $("#fuel").innerHTML = comparison + (best ? `<div class="two" style="margin-bottom:10px">${best}</div>` : "") + `<table class="fuel">${f.products.map(p => `
+      <tr><td><b>${fuelName(p.product)}</b><div class="cheapest">mais barato: ${escapeHtml(p.stations[0].name)}, ${brl(p.min)}</div></td>
+      <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média de ${p.count} postos</div>${fuelChange(p)}</td></tr>`).join("")}</table>
       ${f.products.some(p => p.prev_avg != null) && f.prev_week ? `<p class="small muted" style="margin:6px 0 0">As setas mostram quanto a média subiu ou caiu desde a pesquisa de ${escapeHtml(f.prev_week)}.</p>` : ""}
-      ${f.products.map(p => `<details><summary>Todos os postos · ${fuelName(p.product)}</summary><ul class="list">${p.stations.map(s =>
+      ${f.products.map(p => `<details><summary>Todos os postos: ${fuelName(p.product)}</summary><ul class="list">${p.stations.map(s =>
         `<li><b>${brl(s.price)}</b> · ${escapeHtml(s.name)} <span class="small muted">${escapeHtml(s.brand)} · ${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""} · coletado ${escapeHtml(s.date)}</span>${mapLink(s.name, s.address, s.district)}</li>`).join("")}</ul></details>`).join("")}
       <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado. <a href="combustivel.html">Página com todos os postos</a></p>`;
     // Show when ANP surveyed the price, not when we downloaded it
@@ -771,7 +952,7 @@ async function loadFuel(){
     if(gas){
       const cheapest = gas.stations[0];
       setTile("tile-fuel", brl(gas.min),
-        `${escapeHtml(cheapest.name)}<br>preço de ${escapeHtml(cheapest.date)}${ratio != null ? ` · etanol ${ethanolPays ? "compensa" : "não compensa"}` : ""}${gas.prev_avg != null ? "<br>média " + fuelChange(gas, true) : ""}`);
+        `Mais barata em ${escapeHtml(cheapest.name)}, preço de ${escapeHtml(cheapest.date)}${ratio != null ? `<br>${ethanolPays ? "Etanol compensa mais" : "Gasolina compensa mais que etanol"}` : ""}${gas.prev_avg != null ? "<br>Média " + fuelChange(gas, true) : ""}`);
     }
   }catch(e){}
 }
@@ -797,6 +978,7 @@ async function loadAlerts(){
       ? `<div class="alert stale-note small">⚠ Não conseguimos consultar os alertas do INMET ${timeAgo(a.updated_at) || "recentemente"}. Confira em <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">alertas2.inmet.gov.br</a>.</div>` : "";
     // Only redraw when something changed: keeps "Ver detalhes" open and avoids repeating it to screen readers
     const html = staleNote + (a.alerts || []).map(alertHtml).join("");
+    sky.alert = !!(a.alerts || []).length; applySky();
     if($("#alerts").dataset.html !== html){ $("#alerts").innerHTML = html; $("#alerts").dataset.html = html; }
   }catch(e){}
 }
@@ -805,11 +987,13 @@ async function loadAlerts(){
 // show the title, how serious it is and until when; the full text stays behind "Ver detalhes"
 function alertHtml(x){
   const [title, grade] = String(x.title || "").split(/\.\s*Severidade Grau:\s*/i);
-  const until = x.end ? `Válido até ${x.end.slice(0, 10) === todayIso() ? "hoje" : x.end.slice(8, 10) + "/" + x.end.slice(5, 7)}, ${x.end.slice(11, 13)}h${x.end.slice(14, 16)}` : "";
+  const until = x.end ? `Até ${x.end.slice(0, 10) === todayIso() ? "hoje" : x.end.slice(8, 10) + "/" + x.end.slice(5, 7)}, ${x.end.slice(11, 13)}h${x.end.slice(14, 16)}` : "";
   const text = String(x.description || "").replace(/^INMET publica aviso iniciando em:[^.]*\d\.\s*/i, "");
   const [first, ...more] = text.split(/(?<=\.)\s+/);
-  return `<div class="alert ${escapeHtml(x.level)}"><b>⚠️ ${escapeHtml(title)}${grade ? ` · ${escapeHtml(grade.toLowerCase())}` : ""}</b>
-    <p class="small">${escapeHtml(first)}${until ? ` <b style="display:inline">${until}.</b>` : ""}</p>
+  // Title and how long it lasts first; the INMET grade opens the sentence ("Perigo potencial: chuva entre...")
+  const gradeText = grade ? grade.trim().toLowerCase().replace(/^./, c => c.toUpperCase()) + ": " : "";
+  return `<div class="alert ${escapeHtml(x.level)}"><div class="alert-head"><b>${escapeHtml(title)}</b>${until ? `<span>${until}</span>` : ""}</div>
+    <p class="small">${escapeHtml(gradeText)}${escapeHtml(gradeText ? first.replace(/^./, c => c.toLowerCase()) : first)}</p>
     <details><summary>Ver detalhes</summary>${more.length ? `<p>${escapeHtml(more.join(" "))}</p>` : ""}
       <p>Em emergência ligue <a href="tel:199">199</a> (Defesa Civil) ou <a href="tel:193">193</a> (Bombeiros). Fonte: <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>.</p></details></div>`;
 }
@@ -828,14 +1012,15 @@ async function loadFires(){
     const plural = q.total > 1 ? "s" : "";
     setUpdated("updated-fires", timeAgo(q.updated_at), q.updated_at, 8);
     setTile("tile-fires", q.total ? `${q.total} foco${plural}` : "Nenhum foco",
-      q.total ? `o mais perto a ${fmt(q.fires[0].km)} km (${escapeHtml(q.fires[0].city)})` : `até ${q.radius_km} km da cidade`);
+      q.total ? `Nos últimos 2 dias; o mais perto a ${fmt(q.fires[0].km)} km (${escapeHtml(q.fires[0].city)})` : `Nos últimos 2 dias, até ${q.radius_km} km da cidade`,
+      q.total ? "var(--warn)" : GREEN);
     if(!q.total){
       $("#fires").innerHTML = `<div class="kpi" style="color:var(--ok)">0<small> focos</small></div><p class="small muted">Os satélites não viram nenhum foco de fogo até ${q.radius_km} km da cidade nos últimos 2 dias.</p>`;
       return;
     }
     $("#fires").innerHTML = `<div class="kpi" style="color:var(--bad)">${q.total}<small> foco${plural} de fogo até ${q.radius_km} km, nos últimos 2 dias</small></div>
       <div class="map short" id="fire-map" style="margin-top:8px"></div>
-      <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>🔥 ${escapeHtml(f.city || "—")} · ${fmt(f.km)} km · ${escapeHtml(localFromUtc(f.detected_utc))}</li>`).join("")}</ul>`;
+      <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>${escapeHtml(f.city || "—")}, a ${fmt(f.km)} km <span class="muted">${escapeHtml(localFromUtc(f.detected_utc))}</span></li>`).join("")}</ul>`;
     if(await loadLeaflet()){
       fireMap = L.map("fire-map", {scrollWheelZoom:false}).setView([LAT, LON], 9);
       L.tileLayer(BASEMAP, {maxZoom:13, attribution:BASEMAP_CREDIT}).addTo(fireMap);
@@ -880,7 +1065,7 @@ async function loadDengue(){
         <div class="mini"><span class="small muted">Casos a cada 100 mil moradores (semana)</span><b>${fmt(last.per_100k)}</b></div></div>
       <p class="small muted" style="margin:8px 0 0">Dados do InfoDengue (Fiocruz e FGV), semana de ${noonOf(last.start).toLocaleDateString(LOCALE)}. Os casos demoram a ser registrados, por isso mostramos uma estimativa. Elimine água parada. Com febre alta e dor no corpo, procure a unidade de saúde.</p>`;
     setUpdated("updated-dengue", `semana de ${shortDate(last.start)}`, isStale(last.start + "T12:00-03:00", 24 * 21) ? null : d.updated_at, 48);
-    setTile("tile-dengue", `Alerta ${levelName.toLowerCase()}`, `cerca de ${last.estimated} casos na semana de ${shortDate(last.start)}${trend ? " · " + trend.replace(/^[▲▼] /, "") : ""}`);
+    setTile("tile-dengue", `Alerta ${levelName.toLowerCase()}`, `Cerca de ${last.estimated} casos na semana de ${shortDate(last.start)}${trend ? ", " + trend.replace(/^[▲▼] /, "") : ""}`, levelColor);
   }catch(e){}
 }
 
@@ -895,16 +1080,16 @@ function eventWhen(e, today){
       : `${dayMonth(e.start)} a ${dayMonth(e.end)}`;
   }
   const day = e.start === today ? "hoje" : noonOf(e.start).toLocaleDateString(LOCALE, {weekday:"short", day:"numeric", month:"short"}).replace(/\./g, "");
-  return day + (e.time ? " · " + e.time.replace(":00", "h").replace(":", "h") : "");
+  return day + (e.time ? ", " + e.time.replace(":00", "h").replace(":", "h") : "");
 }
 function eventItem(e, today){
   const price = e.free ? tag("Grátis", GREEN)
-    : e.price != null ? `· a partir de <b style="color:var(--ink)">${brl(e.price)}</b>` : "";
+    : e.price != null ? `, a partir de <b style="color:var(--ink)">${brl(e.price)}</b>` : "";
   const source = {sympla:"Sympla", prefeitura:"Prefeitura"}[e.source] || "";
   const name = e.link ? `<a class="clamp" href="${escapeHtml(e.link)}" target="_blank" rel="noopener" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</a>` : `<b class="clamp">${escapeHtml(e.name)}</b>`;
   const when = eventWhen(e, today);
   return `<li>${when ? `<span class="when">${e.featured ? "⭐ " : ""}${when.charAt(0).toUpperCase() + when.slice(1)}</span>` : ""}${name}
-    <div class="small muted" style="margin-top:2px">${[e.place && escapeHtml(e.place), source && "fonte: " + source].filter(Boolean).join(" · ")}${price ? ` ${price}` : ""}</div></li>`;
+    <div class="small muted" style="margin-top:2px">${[e.place && escapeHtml(e.place), source && "fonte: " + source].filter(Boolean).join(", ")}${price ? (e.free ? " " : "") + price : ""}</div></li>`;
 }
 async function loadEvents(){
   await manualLoaded;
@@ -994,10 +1179,21 @@ async function loadCalendar(){
   const [, moonName, moonIcon] = moonPhase();
   const next = upcoming[0];
 
-  if(next) setTile("tile-holiday", escapeHtml(next.name), `${noonOf(next.date).toLocaleDateString(LOCALE, {weekday:"long", day:"numeric", month:"short"})} · ${daysUntil(next.date)}`);
+  // A holiday today gets its own line in the header; the summary then shows the one after it
+  const todays = upcoming.filter(h => h.date === today);
+  const note = $("#today-note");
+  note.hidden = !todays.length;
+  note.textContent = todays.map(h => /anivers[aá]rio de bragan[cç]a/i.test(h.name)
+    ? `Hoje Bragança Paulista faz ${+today.slice(0, 4) - CITY_FOUNDED} anos.`
+    : `Hoje é feriado: ${h.name}.`).join(" ");
+  const later = upcoming.find(h => h.date > today);
+  if(later){
+    const when = noonOf(later.date).toLocaleDateString(LOCALE, {weekday:"long", day:"numeric", month:"short"}).replace(".", "");
+    setTile("tile-holiday", escapeHtml(later.name), `${daysUntil(later.date).replace(/^./, c => c.toUpperCase())}, ${when}`);
+  }
   $("#calendar").innerHTML = `<div class="two"><div class="mini"><span class="small muted">Lua</span><b>${moonIcon} ${moonName}</b></div>
     <div class="mini"><span class="small muted">Próximo feriado</span><b style="font-size:1rem">${next ? escapeHtml(next.name) : "--"}</b><span class="small muted">${next ? daysUntil(next.date) : ""}</span></div></div>
-    <ul class="list small" style="margin-top:8px">${upcoming.slice(1).map(h => `<li>${noonOf(h.date).toLocaleDateString(LOCALE, {day:"numeric", month:"short"})} · ${escapeHtml(h.name)} <span class="muted">${daysUntil(h.date)}</span></li>`).join("")}</ul>`;
+    <ul class="list small" style="margin-top:8px">${upcoming.slice(1).map(h => `<li>${noonOf(h.date).toLocaleDateString(LOCALE, {day:"numeric", month:"short"}).replace(".", "")}: ${escapeHtml(h.name)} <span class="muted">${daysUntil(h.date)}</span></li>`).join("")}</ul>`;
 }
 
 /* ---------------- traffic (Waze embed, loaded on demand) ---------------- */
@@ -1126,14 +1322,14 @@ const CLICKS = [
   ["#events a, #summary-events a", "clique-evento"],
   ["#news a, #tile-news a", "clique-noticia"],
   ["footer a[target]", "clique-fonte-dados"],
-  [".tile", null],  // summary tiles: named after their label below
+  [".tile", null],  // summary lines: named by their data-count
 ];
 document.addEventListener("click", (ev) => {
   for(const [selector, name] of CLICKS){
     const el = ev.target.closest(selector);
     if(!el) continue;
     if(name) countEvent(name);
-    else { const label = el.querySelector(".tile-label"); countEvent("atalho-" + (label ? label.textContent.replace(/[^\p{L}\d ]/gu, "").trim().toLowerCase().replace(/\s+/g, "-") : "resumo")); }
+    else countEvent(el.dataset.count || "atalho-resumo");
     return;
   }
 });

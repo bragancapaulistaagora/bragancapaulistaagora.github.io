@@ -66,10 +66,15 @@ def map_link(s):
     return f" <a href='https://www.google.com/maps/search/?api=1&query={quote(q)}' rel='noopener' style='white-space:nowrap'>📍 Mapa</a>"
 
 
+# Same look as the live page: dark, the Atkinson Hyperlegible Next font served from fonts/, a sky header closed by the Mantiqueira ridge
+PAGE_CSS = '@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-next-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}\n:root{color-scheme:dark}body{margin:0;font:17px/1.6 "Atkinson Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0e1514;color:#e6efec}\nheader{position:relative;background:linear-gradient(180deg,#17476b,#2a6f9e);color:#fff;padding:18px 16px 50px}header a{position:relative;z-index:1;color:#fff;text-decoration:none;font-weight:700;font-size:20px}\nheader svg{position:absolute;left:0;bottom:-1px;width:100%;height:44px}header .far{fill:#000;fill-opacity:.22}header .near{fill:#0e1514}\nmain{max-width:760px;margin:8px auto 20px;background:#16201e;border:1px solid #24312e;border-radius:16px;padding:8px 24px 24px}h1{font-size:28px;line-height:1.25}h2{font-size:19px;margin-top:28px}a{color:#7cc0e0}\n.lead{font-size:19px}.muted{color:#9aaca7;font-size:15px}.btn{display:inline-block;background:#5aaed3;color:#06201e;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700}\ntable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #24312e;vertical-align:top}td.r,th.r{text-align:right;white-space:nowrap}main li{margin-bottom:12px}\nfooter{max-width:760px;margin:0 auto;padding:0 16px 40px;color:#9aaca7;font-size:14px}footer a{color:#9aaca7}footer .links a{display:inline-block;margin-right:16px}\n:focus-visible{outline:3px solid #8ab4f8;outline-offset:2px}\n@media (max-width:600px){main{margin:0;border-radius:0;border-width:0 0 1px;padding:4px 16px 20px}}'
+PAGE_HEADER = '<header><a href="./">← Bragança Paulista Agora</a><svg viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path class="far" d="M0 34 L70 28 L130 31 L210 17 L260 22 L330 12 L390 20 L450 16 L520 26 L600 14 L660 9 L720 18 L800 13 L870 22 L940 15 L1010 19 L1080 8 L1140 14 L1210 11 L1280 21 L1350 16 L1440 24 V56 H0Z"/><path class="near" d="M0 44 L90 38 L170 42 L250 33 L320 37 L400 30 L480 39 L560 34 L640 41 L720 32 L800 36 L880 29 L960 38 L1040 35 L1120 42 L1200 33 L1290 39 L1370 35 L1440 40 V56 H0Z"/></svg></header>'
+
+
 def page(slug, title, description, h1, body, updated_iso):
     other = [("previsao.html", "Previsão do tempo"), ("eventos.html", "Eventos"), ("combustivel.html", "Combustível"),
              ("represa.html", "Represa"), ("dengue.html", "Dengue")]
-    nav = " · ".join(f'<a href="{s}">{n}</a>' for s, n in other if s != slug)
+    nav = "".join(f'<a href="{s}">{n}</a>' for s, n in other if s != slug)
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
@@ -77,21 +82,14 @@ def page(slug, title, description, h1, body, updated_iso):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="article"><meta property="og:url" content="{SITE}{slug}"><meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="{SITE}og-image.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0c5b57">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#17476b">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "url": SITE + slug, "inLanguage": "pt-BR", "dateModified": updated_iso[:10], "isPartOf": {"@type": "WebSite", "name": "Bragança Paulista Agora", "url": SITE}}, ensure_ascii=False)}</script>
-<style>body{{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f6f5;color:#15221f}}
-header{{background:linear-gradient(135deg,#0c5b57,#1a9a8f);color:#fff;padding:18px 16px}}header a{{color:#fff;text-decoration:none;font-weight:800;font-size:20px}}
-main{{max-width:760px;margin:20px auto;background:#fff;border:1px solid #e1e8e6;border-radius:16px;padding:8px 24px 24px}}h1{{font-size:26px;line-height:1.25}}h2{{font-size:18px;margin-top:28px}}a{{color:#12807a}}
-.lead{{font-size:18px}}.muted{{color:#5d6f6a;font-size:14px}}.btn{{display:inline-block;background:#0c5b57;color:#fff;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:600}}
-table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}}th,td{{text-align:left;padding:7px 6px;border-bottom:1px solid #e1e8e6;vertical-align:top}}td.r,th.r{{text-align:right;white-space:nowrap}}main li{{margin-bottom:12px}}
-footer{{max-width:760px;margin:0 auto;padding:0 16px 40px;color:#5d6f6a;font-size:13px}}footer a{{color:#5d6f6a}}
-@media (prefers-color-scheme:dark){{body{{background:#0e1514;color:#e6efec}}main{{background:#16201e;border-color:#24312e}}a{{color:#3fb6ad}}th,td{{border-color:#24312e}}.muted,footer,footer a{{color:#93a7a1}}.btn{{background:#3fb6ad;color:#0e1514}}}}
-@media (max-width:600px){{main{{margin:0;border-radius:0;border-width:0 0 1px;padding:4px 16px 20px}}}}</style></head>
-<body><header><a href="./">← Bragança Paulista Agora</a></header><main>
+<style>{PAGE_CSS}</style></head>
+<body>{PAGE_HEADER}<main>
 <h1>{e(h1)}</h1>
 {body}
 </main>
-<footer>Veja também: {nav} · <a href="./">painel completo ao vivo</a> · <a href="sobre.html">Sobre</a> · <a href="privacidade.html">Privacidade</a><br>
+<footer><p class="links">{nav}<a href="./">Painel ao vivo</a><a href="sobre.html">Sobre</a><a href="privacidade.html">Privacidade</a></p>
 Site independente, sem vínculo com a prefeitura ou órgãos públicos.</footer>
 <script data-goatcounter="https://bragancapaulistaagora.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
