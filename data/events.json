@@ -32,16 +32,6 @@
   },
   {
    "source": "prefeitura",
-   "name": "Bragança Paulista celebra 263 anos de história com grande festa, música e valorização da cultura, do turismo e do comércio local",
-   "summary": "Grupo Pixote e Papel.Com são as atrações da comemoração no Lago do Taboão, no dia 15 de dezembro, em uma programação especial integrada ao Natal de Luzes e Encantos 2026.",
-   "link": "https://www.braganca.sp.gov.br/eventos/cultural/braganca-paulista-celebra-263-anos-de-historia-com-grande-festa-musica-e-valorizacao-da-cultura-do-turismo-e-do-comercio-local",
-   "start": "2026-12-15",
-   "end": "2026-12-15",
-   "posted": "2026-12-14",
-   "free": true
-  },
-  {
-   "source": "prefeitura",
    "name": "Mini Cidade do Trânsito terá programação especial de Natal no dia 18 de dezembro",
    "summary": "Espaço estará aberto ao público das 15h às 21h; nos demais dias, funcionamento segue normalmente com as atividades educativas.",
    "link": "https://www.braganca.sp.gov.br/eventos/cultural/mini-cidade-do-transito-tera-programacao-especial-de-natal-no-dia-18-de-dezembro",
@@ -214,5 +204,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-15T22:37-03:00"
+ "updated_at": "2026-12-16T01:37-03:00"
 }
