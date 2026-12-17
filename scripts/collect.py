@@ -755,7 +755,7 @@ QD_API = "https://api.queridodiario.org.br"
 DOSP_EDITIONS = "https://dosp.com.br/api/index.php/dioe.js/4735?callback=dioe"
 CONTEST_DAYS = 60    # how far back to look
 CONTEST_MAX = 40     # notices kept in the file
-CONTEST_PARSER = 1   # bump when contest_notices() changes, so gazettes read before are read again
+CONTEST_PARSER = 2   # bump when contest_notices() changes, so gazettes read before are read again
 # A notice header: "CONCURSO PÚBLICO - 01/2026 – Edital 03", "CONCURSO PÚBLICO EDITAL Nº 03/2026",
 # "PROCESSO SELETIVO SIMPLIFICADO Nº 02/2026", "RETIFICAÇÃO DO EDITAL DE ABERTURA DO CONCURSO PÚBLICO Nº 01/2026 –"
 CONTEST_HEADER = re.compile(r"^(?:RETIFICA\S+ D[OA] EDITAL.{0,30})?(CONCURSO P\S+|PROCESSO SELETIVO)\b.{0,50}?\d{1,3}/\d{4}")
@@ -840,13 +840,18 @@ def contest_notices(text):
         key = normalize(header + " " + title + " " + (clause.group(1) if clause else flat[:200]))
         kind = next((k for k, words in CONTEST_KINDS if any(w in key for w in words)), "outro")
         what = "Processo seletivo" if "SELETIVO" in header.upper() else "Concurso"
+        # The gazette names the same notice two ways: "CONCURSO PÚBLICO - 01/2026 – Edital 03" during the
+        # contest and "CONCURSO PÚBLICO EDITAL Nº 03/2026" when calling people to take office. Both become
+        # "Concurso de 2026 (edital 03)", so readers see at once which year's contest it is.
         edital_num = re.search(r"EDITAL\s*N\S*\s*(\d{1,3})/(\d{4})", header, re.I)
-        if edital_num:  # "CONCURSO PÚBLICO EDITAL Nº 03/2026"
-            contest = f"{what}, edital {int(edital_num.group(1)):02d}/{edital_num.group(2)}"
-        else:           # "CONCURSO PÚBLICO - 01/2026 – Edital 03"
+        if edital_num:
+            number, year, sub = None, edital_num.group(2), int(edital_num.group(1))
+        else:
             num = re.search(r"(\d{1,3})/(\d{4})", header)
             sub = re.search(r"Edital\s*(?:n\S*\s*)?(\d{1,3})(?![\d/])", header, re.I)
-            contest = f"{what} {int(num.group(1)):02d}/{num.group(2)}" + (f", edital {int(sub.group(1)):02d}" if sub else "")
+            number, year, sub = int(num.group(1)), num.group(2), sub and int(sub.group(1))
+        # Only the year when it is the year's first (or only) contest
+        contest = (f"{what} de {year}" if number in (None, 1) else f"{what} {number:02d}/{year}") + (f" (edital {sub:02d})" if sub else "")
         deadline = None
         m = re.search(r"at[ée] (?:o )?(?:dia )?(\d{1,2})/(\d{1,2})/(\d{4})", flat)
         if m:
