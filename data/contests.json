@@ -1,9 +1,9 @@
 {
  "source": "Diário Oficial de Bragança Paulista, via Querido Diário",
- "parser": 1,
+ "parser": 2,
  "notices": [
   {
-   "contest": "Concurso, edital 01/2024",
+   "contest": "Concurso de 2024 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -19,7 +19,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-25/ed-2399-912050-b54b4c05be78.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2026",
+   "contest": "Concurso de 2026 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -34,7 +34,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-25/ed-2399-912050-b54b4c05be78.pdf"
   },
   {
-   "contest": "Concurso, edital 03/2026",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -52,7 +52,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-25/ed-2399-912050-b54b4c05be78.pdf"
   },
   {
-   "contest": "Concurso, edital 03/2024",
+   "contest": "Concurso de 2024 (edital 03)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -65,7 +65,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-19/ed-2396-909858-654d7ae08ebe.pdf"
   },
   {
-   "contest": "Concurso, edital 03/2026",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -83,7 +83,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-19/ed-2396-909858-654d7ae08ebe.pdf"
   },
   {
-   "contest": "Concurso, edital 05/2026",
+   "contest": "Concurso de 2026 (edital 05)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -97,7 +97,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-19/ed-2396-909858-654d7ae08ebe.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2026",
+   "contest": "Concurso de 2026 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -110,7 +110,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-18/ed-2395a-909188-2a97d2e85934.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -121,7 +121,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-13/ed-2392-906760-ea93b0d30c8a.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "final",
    "title": "Classificação final",
    "roles": [],
@@ -132,7 +132,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-13/ed-2392-906760-ea93b0d30c8a.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2024",
+   "contest": "Concurso de 2024 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -145,7 +145,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-06/ed-2387-904066-f0a98da9cea5.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "retificacao",
    "title": "Retificação do edital",
    "roles": [],
@@ -156,7 +156,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-06/ed-2387-904066-f0a98da9cea5.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 04",
+   "contest": "Concurso de 2026 (edital 04)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -167,7 +167,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-04/ed-2385-902712-cae637afbbb0.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 04",
+   "contest": "Concurso de 2026 (edital 04)",
    "kind": "final",
    "title": "Classificação final",
    "roles": [
@@ -183,7 +183,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-04/ed-2385-902712-cae637afbbb0.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 05",
+   "contest": "Concurso de 2026 (edital 05)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -194,7 +194,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-04/ed-2385-902712-cae637afbbb0.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 05",
+   "contest": "Concurso de 2026 (edital 05)",
    "kind": "final",
    "title": "Classificação final",
    "roles": [
@@ -210,7 +210,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-04/ed-2385-902712-cae637afbbb0.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2026",
+   "contest": "Concurso de 2026 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -223,7 +223,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-04/ed-2385-902712-cae637afbbb0.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -234,7 +234,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-29/ed-2383-901233-318ecb52c451.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "retificacao",
    "title": "Retificação do edital",
    "roles": [],
@@ -245,7 +245,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-29/ed-2383-901233-318ecb52c451.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "preliminar",
    "title": "Classificação preliminar",
    "roles": [
@@ -269,7 +269,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-29/ed-2383-901233-318ecb52c451.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2026",
+   "contest": "Concurso de 2026 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -282,7 +282,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-28/ed-2382-900398-17900e008314.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2026",
+   "contest": "Concurso de 2026 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -295,7 +295,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-27/ed-2381-899810-a33dc1f00dbb.pdf"
   },
   {
-   "contest": "Concurso, edital 01/2026",
+   "contest": "Concurso de 2026 (edital 01)",
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
@@ -308,7 +308,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 04",
+   "contest": "Concurso de 2026 (edital 04)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -319,7 +319,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 05",
+   "contest": "Concurso de 2026 (edital 05)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -330,7 +330,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 04",
+   "contest": "Concurso de 2026 (edital 04)",
    "kind": "preliminar",
    "title": "Classificação preliminar",
    "roles": [],
@@ -341,7 +341,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 05",
+   "contest": "Concurso de 2026 (edital 05)",
    "kind": "preliminar",
    "title": "Classificação preliminar",
    "roles": [],
@@ -352,7 +352,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "recursos",
    "title": "Resultado de recursos",
    "roles": [],
@@ -363,7 +363,7 @@
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-20/ed-2376-896271-a81391dc93aa.pdf"
   },
   {
-   "contest": "Concurso 01/2026, edital 03",
+   "contest": "Concurso de 2026 (edital 03)",
    "kind": "notas",
    "title": "Notas divulgadas",
    "roles": [],
@@ -393,5 +393,5 @@
   "https://data.queridodiario.ok.org.br/3507605/2026-11-27/ba2008daf2c1a5347a5b78674cc82b8705dd5b88.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-12-11/05b03c38a58577fd6d51448a7dfc5c61a2bd95cb.txt"
  ],
- "updated_at": "2026-12-16T23:50-03:00"
+ "updated_at": "2026-12-16T23:55-03:00"
 }
