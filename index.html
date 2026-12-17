@@ -988,10 +988,12 @@ async function loadAlerts(){
     const staleNote = isStale(a.updated_at, 6)
       ? `<div class="alert stale-note small">⚠ Não conseguimos consultar os alertas do INMET ${timeAgo(a.updated_at) || "recentemente"}. Confira em <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">alertas2.inmet.gov.br</a>.</div>` : "";
     // Only redraw when something changed: keeps "Ver detalhes" open and avoids repeating it to screen readers
-    // One warning per event: when INMET publishes the same storm at two grades, show the most serious
+    // One warning per event: when INMET publishes the same storm at two grades, or "Chuvas Intensas"
+    // next to a "Tempestade" (same weather), show the most serious (the collector does this too)
     const rank = {severe:0, danger:1, potential:2}, seen = new Set();
+    const group = (x) => { const k = (x.event || x.title || "").toLowerCase(); return /tempestade|chuva|granizo|vendaval/.test(k) ? "tempestade" : k; };
     const alerts = [...(a.alerts || [])].sort((x, y) => (rank[x.level] ?? 3) - (rank[y.level] ?? 3))
-      .filter(x => { const k = (x.event || x.title || "").toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; });
+      .filter(x => { const k = group(x); if(seen.has(k)) return false; seen.add(k); return true; });
     const html = staleNote + alerts.map(alertHtml).join("");
     if($("#alerts").dataset.html !== html){ $("#alerts").innerHTML = html; $("#alerts").dataset.html = html; }
   }catch(e){}

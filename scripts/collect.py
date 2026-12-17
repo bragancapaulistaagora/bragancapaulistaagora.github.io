@@ -378,6 +378,15 @@ def is_active(start, end):
         return True  # unknown dates: show it rather than hide a warning
 
 
+# Rain, storm, hail and wind warnings describe the same weather: shown as one event
+STORM_WORDS = ("tempestade", "chuva", "granizo", "vendaval")
+
+
+def alert_group(event):
+    e = normalize(event)
+    return "tempestade" if any(w in e for w in STORM_WORDS) else e
+
+
 def collect_alerts():
     root = ET.fromstring(fetch("https://apiprevmet3.inmet.gov.br/avisos/rss"))
     alerts = []
@@ -409,12 +418,13 @@ def collect_alerts():
             "level": level,
             "link": (item.findtext("link") or "").strip(),
         })
-    # INMET often repeats a warning, and publishes the same storm at two grades at once
-    # ("Perigo Potencial" and "Perigo"): keep only the most serious one per event
+    # INMET often repeats a warning, publishes the same storm at two grades at once ("Perigo Potencial"
+    # and "Perigo"), and issues "Chuvas Intensas" alongside a "Tempestade" that already covers the rain:
+    # keep only the most serious one per event, counting the rain/storm events as one
     order = {"severe": 0, "danger": 1, "potential": 2}
     unique = {}
-    for a in sorted(alerts, key=lambda a: order[a["level"]]):
-        unique.setdefault(normalize(a["event"]), a)
+    for a in sorted(alerts, key=lambda a: (order[a["level"]], "tempestade" not in normalize(a["event"]))):
+        unique.setdefault(alert_group(a["event"]), a)
     return {"alerts": sorted(unique.values(), key=lambda a: order[a["level"]])}
 
 
