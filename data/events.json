@@ -192,6 +192,16 @@
   },
   {
    "source": "sympla",
+   "name": "PAULINHO GOGÓ | Quem me Conhece, Sabe! | Bragança Paulista, SP",
+   "link": "https://bileto.sympla.com.br/event/131740",
+   "start": "2027-03-20",
+   "end": "2027-03-20",
+   "time": "20:00",
+   "price": 55.0,
+   "free": false
+  },
+  {
+   "source": "sympla",
    "name": "Congresso Nacional de Muay Thai - 2027",
    "link": "https://www.sympla.com.br/evento/congresso-nacional-de-muay-thai-2027/3393579",
    "start": "2027-09-20",
@@ -234,5 +244,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-17T10:37-03:00"
+ "updated_at": "2026-12-17T13:37-03:00"
 }
