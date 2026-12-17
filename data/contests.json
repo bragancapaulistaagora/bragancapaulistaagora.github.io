@@ -7,6 +7,58 @@
    "kind": "posse",
    "title": "Convocação para posse",
    "roles": [
+    "Zelador"
+   ],
+   "deadline": "2026-12-28",
+   "date": "2026-12-15",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.pdf",
+   "edition": "2411",
+   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-12-15/ed-2411-921423-0ab397a03d74.pdf"
+  },
+  {
+   "contest": "Concurso de 2026 (edital 03)",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Contador Júnior"
+   ],
+   "deadline": "2026-12-28",
+   "date": "2026-12-15",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.pdf",
+   "edition": "2411",
+   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-12-15/ed-2411-921423-0ab397a03d74.pdf"
+  },
+  {
+   "contest": "Concurso de 2026 (edital 01)",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Administrativo"
+   ],
+   "deadline": "2026-12-28",
+   "date": "2026-12-15",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.pdf",
+   "edition": "2411",
+   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-12-15/ed-2411-921423-0ab397a03d74.pdf"
+  },
+  {
+   "contest": "Concurso de 2024 (edital 03)",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Advogado do Suas"
+   ],
+   "deadline": "2026-12-28",
+   "date": "2026-12-15",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.pdf",
+   "edition": "2411",
+   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-12-15/ed-2411-921423-0ab397a03d74.pdf"
+  },
+  {
+   "contest": "Concurso de 2024 (edital 01)",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
     "Encanador",
     "Pintor",
     "Terapeuta Ocupacional",
@@ -391,8 +443,8 @@
   "https://data.queridodiario.ok.org.br/3507605/2026-11-24/3794a6322cf1b44e9c5de1a1aef960d814552d77.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-11-25/5bc6de14b348635e8c10b658ecc9e0d01d4ffa00.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-11-27/ba2008daf2c1a5347a5b78674cc82b8705dd5b88.txt",
-  "https://data.queridodiario.ok.org.br/3507605/2026-12-11/05b03c38a58577fd6d51448a7dfc5c61a2bd95cb.txt"
+  "https://data.queridodiario.ok.org.br/3507605/2026-12-11/05b03c38a58577fd6d51448a7dfc5c61a2bd95cb.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.txt"
  ],
- "updated_at": "2026-12-17T03:09-03:00",
- "last_error": "2026-12-17T07:08-03:00: HTTP Error 503: Service Unavailable"
+ "updated_at": "2026-12-17T07:37-03:00"
 }
