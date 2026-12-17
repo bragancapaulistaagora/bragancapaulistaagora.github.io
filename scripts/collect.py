@@ -407,11 +407,12 @@ def collect_alerts():
             "level": level,
             "link": (item.findtext("link") or "").strip(),
         })
-    # INMET often repeats the same warning; keep one per event and level
-    unique = {}
-    for a in alerts:
-        unique.setdefault((normalize(a["event"]), a["level"]), a)
+    # INMET often repeats a warning, and publishes the same storm at two grades at once
+    # ("Perigo Potencial" and "Perigo"): keep only the most serious one per event
     order = {"severe": 0, "danger": 1, "potential": 2}
+    unique = {}
+    for a in sorted(alerts, key=lambda a: order[a["level"]]):
+        unique.setdefault(normalize(a["event"]), a)
     return {"alerts": sorted(unique.values(), key=lambda a: order[a["level"]])}
 
 
