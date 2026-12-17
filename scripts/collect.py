@@ -751,6 +751,8 @@ def collect_forecast():
 
 # ---------------------------------------------------------------- Diário Oficial: concursos (Querido Diário)
 QD_API = "https://api.queridodiario.org.br"
+# The city's own gazette platform: its PDFs open in the browser (Querido Diário's download instead)
+DOSP_EDITIONS = "https://dosp.com.br/api/index.php/dioe.js/4735?callback=dioe"
 CONTEST_DAYS = 60    # how far back to look
 CONTEST_MAX = 40     # notices kept in the file
 CONTEST_PARSER = 1   # bump when contest_notices() changes, so gazettes read before are read again
@@ -854,6 +856,17 @@ def contest_notices(text):
     return notices
 
 
+def official_gazette_links():
+    """{(date, edition): link to the PDF on the city's gazette platform}; empty if it is down."""
+    try:
+        text = fetch(DOSP_EDITIONS, timeout=60).decode("utf-8", "replace")
+        data = json.loads(text[text.index("(") + 1:text.rindex(")")])["data"]
+        return {(e["data"], str(e["edicao_do"]).upper()): e["link"] for e in data if e.get("link")}
+    except Exception as e:  # noqa: BLE001
+        print(f"[warn]  official gazette links: {e}", file=sys.stderr)
+        return {}
+
+
 def collect_contests():
     """Public job contests (concursos, processos seletivos) in the city's official gazette,
     read from Querido Diário (Open Knowledge Brasil), which publishes each gazette as text."""
@@ -899,6 +912,10 @@ def collect_contests():
         else:
             merged[k] = dict(n)
     out = sorted(merged.values(), key=lambda n: (n["date"], n["kind"] == "inscricoes"), reverse=True)[:CONTEST_MAX]
+    official = official_gazette_links()
+    for n in out:
+        # Keep a link found before if the platform is down this time
+        n["link"] = official.get((n["date"], str(n.get("edition") or "").upper())) or n.get("link")
     return {"source": "Diário Oficial de Bragança Paulista, via Querido Diário", "parser": CONTEST_PARSER, "notices": out,
             "gazettes_read": sorted(read)}
 
