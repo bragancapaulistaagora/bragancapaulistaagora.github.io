@@ -435,7 +435,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" aria-label="Cidade" hidden>
-    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Agenda de eventos, notícias, dengue, gás de cozinha e feriados</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Agenda de eventos, notícias, concursos, dengue, gás de cozinha e feriados</p></div>
     <div class="grid">
       <section class="card" id="events-card" hidden>
         <h2>Eventos e shows <span class="updated" id="updated-events"></span></h2>
@@ -454,6 +454,12 @@ footer .emergency a{color:var(--ink);font-weight:700}
       <section class="card" id="card-news">
         <h2>Notícias <span class="updated" id="updated-news"></span></h2>
         <ul class="list" id="news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
+      </section>
+      <section class="card" id="card-contests" hidden>
+        <h2>Concursos da prefeitura <span class="updated" id="updated-contests"></span></h2>
+        <ul class="list" id="contests"></ul>
+        <details id="contests-more" hidden><summary></summary><ul class="list" id="contests-rest"></ul></details>
+        <p class="small muted" style="margin:10px 0 0">Do Diário Oficial do município, lido pelo <a href="https://queridodiario.ok.org.br/" target="_blank" rel="noopener">Querido Diário</a>. Confira sempre o edital original.</p>
       </section>
       <section class="card" id="card-calendar">
         <h2>Calendário</h2>
@@ -1142,6 +1148,35 @@ async function loadNews(){
   }catch(e){}
 }
 
+/* ---------------- public job contests (official gazette, via Querido Diário) ---------------- */
+function contestItem(n, today){
+  const open = n.kind === "inscricoes";
+  const deadline = n.deadline ? (n.deadline >= today
+      ? ` · <b style="color:var(--ink)">prazo até ${shortDate(n.deadline)}</b> (${daysUntil(n.deadline)})`
+      : ` · prazo encerrado em ${shortDate(n.deadline)}`) : "";
+  const roles = n.roles?.length ? `<div class="small" style="margin-top:2px">${escapeHtml(n.roles.join(", "))}</div>` : "";
+  return `<li>${open ? tag("Inscrições abertas", GREEN) + " " : ""}<a href="${escapeHtml(n.gazette)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a>
+    <div class="small muted">${escapeHtml(n.contest)}, Diário Oficial de ${shortDate(n.date)}${deadline}</div>${roles}</li>`;
+}
+async function loadContests(){
+  try{
+    const d = await loadData("contests.json");
+    const today = todayIso();
+    // Open registrations and notices with a deadline still running come first
+    const rank = (n) => n.kind === "inscricoes" ? 0 : (n.deadline && n.deadline >= today) ? 1 : 2;
+    const all = (d.notices || []).slice().sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date));
+    if(!all.length) return;
+    const VISIBLE = 5;
+    $("#contests").innerHTML = all.slice(0, VISIBLE).map(n => contestItem(n, today)).join("");
+    const rest = all.slice(VISIBLE, 20);
+    $("#contests-rest").innerHTML = rest.map(n => contestItem(n, today)).join("");
+    $("#contests-more").hidden = !rest.length;
+    $("#contests-more summary").textContent = `Ver mais ${rest.length} publicações`;
+    $("#card-contests").hidden = false;
+    setUpdated("updated-contests", timeAgo(d.updated_at), d.updated_at, 24);
+  }catch(e){}
+}
+
 /* ---------------- hand-edited data: events, local dates ---------------- */
 let manual = {}, manualLoaded = Promise.resolve();
 async function loadManual(){
@@ -1343,7 +1378,7 @@ document.addEventListener("click", (ev) => {
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
   loadWeather().then(loadAirQuality);
-  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents();
+  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents(); loadContests();
 }
 manualLoaded = loadManual();
 refreshAll(); loadAds();
