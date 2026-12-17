@@ -1,0 +1,369 @@
+{
+ "source": "Diário Oficial de Bragança Paulista, via Querido Diário",
+ "parser": 1,
+ "notices": [
+  {
+   "contest": "Concurso, edital 01/2024",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Encanador",
+    "Pintor",
+    "Terapeuta Ocupacional",
+    "Zelador"
+   ],
+   "deadline": "2026-12-05",
+   "date": "2026-11-25",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-25/5bc6de14b348635e8c10b658ecc9e0d01d4ffa00.pdf",
+   "edition": "2399"
+  },
+  {
+   "contest": "Concurso, edital 01/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Administrativo",
+    "Topógrafo",
+    "Operador de Monitoramento"
+   ],
+   "deadline": "2026-12-05",
+   "date": "2026-11-25",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-25/5bc6de14b348635e8c10b658ecc9e0d01d4ffa00.pdf",
+   "edition": "2399"
+  },
+  {
+   "contest": "Concurso, edital 03/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Social",
+    "Contador",
+    "Dentista",
+    "Museólogo",
+    "Psicólogo",
+    "Terapeuta Ocupacional"
+   ],
+   "deadline": "2026-12-05",
+   "date": "2026-11-25",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-25/5bc6de14b348635e8c10b658ecc9e0d01d4ffa00.pdf",
+   "edition": "2399"
+  },
+  {
+   "contest": "Concurso, edital 03/2024",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Advogado do Suas"
+   ],
+   "deadline": "2026-11-30",
+   "date": "2026-11-19",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-19/fbb377bedb05be42761282bc3434c26f4e824aff.pdf",
+   "edition": "2396"
+  },
+  {
+   "contest": "Concurso, edital 03/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Auxiliar de Farmácia",
+    "Dentista Júnior",
+    "Enfermeiro",
+    "Farmacêutico",
+    "Médico Veterinário",
+    "Tecnico em Segurança do Trabalho Júnior"
+   ],
+   "deadline": "2026-11-30",
+   "date": "2026-11-19",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-19/fbb377bedb05be42761282bc3434c26f4e824aff.pdf",
+   "edition": "2396"
+  },
+  {
+   "contest": "Concurso, edital 05/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Médico Júnior Neurologista",
+    "Médico Júnior Psiquiatra"
+   ],
+   "deadline": "2026-11-30",
+   "date": "2026-11-19",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-19/fbb377bedb05be42761282bc3434c26f4e824aff.pdf",
+   "edition": "2396"
+  },
+  {
+   "contest": "Concurso, edital 01/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Administrativo"
+   ],
+   "deadline": "2026-11-27",
+   "date": "2026-11-18",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-18/43cf06d010e2efa7534f7f4755f9dbec0bc80a1b.pdf",
+   "edition": "2395A"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-11-13",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-13/4a361c6ff959961a002b98142f2162f3060e9969.pdf",
+   "edition": "2392"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "final",
+   "title": "Classificação final",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-11-13",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-13/4a361c6ff959961a002b98142f2162f3060e9969.pdf",
+   "edition": "2392"
+  },
+  {
+   "contest": "Concurso, edital 01/2024",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Auxiliar de Serviços Escolares"
+   ],
+   "deadline": "2026-11-18",
+   "date": "2026-11-06",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-06/6a7d76d9e32191dac473f44e81ecfaa84681a126.pdf",
+   "edition": "2387"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "retificacao",
+   "title": "Retificação do edital",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-11-06",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-06/6a7d76d9e32191dac473f44e81ecfaa84681a126.pdf",
+   "edition": "2387"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 04",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-11-04",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.pdf",
+   "edition": "2385"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 04",
+   "kind": "final",
+   "title": "Classificação final",
+   "roles": [
+    "Professor de Arte",
+    "Professor de Educação Física",
+    "Professor de Ensino Fundamental",
+    "Professor de Inglês"
+   ],
+   "deadline": null,
+   "date": "2026-11-04",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.pdf",
+   "edition": "2385"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 05",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-11-04",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.pdf",
+   "edition": "2385"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 05",
+   "kind": "final",
+   "title": "Classificação final",
+   "roles": [
+    "Médico Júnior Neurologista",
+    "Médico Júnior Neurologista Infantil",
+    "Médico Júnior Psiquiatra",
+    "Médico Júnior Psiquiatra Infantil"
+   ],
+   "deadline": null,
+   "date": "2026-11-04",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.pdf",
+   "edition": "2385"
+  },
+  {
+   "contest": "Concurso, edital 01/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Administrativo"
+   ],
+   "deadline": "2026-11-16",
+   "date": "2026-11-04",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.pdf",
+   "edition": "2385"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-29",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.pdf",
+   "edition": "2383"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "retificacao",
+   "title": "Retificação do edital",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-29",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.pdf",
+   "edition": "2383"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "preliminar",
+   "title": "Classificação preliminar",
+   "roles": [
+    "Analista de Tecnologia da Informação",
+    "Assistente Social Júnior",
+    "Auditor Fiscal de Tributos Imobiliários Júnior",
+    "Auditor Fiscal de Tributos Mobiliários Júnior",
+    "Contador Júnior",
+    "Dentista Júnior",
+    "Enfermeiro Júnior",
+    "Farmacêutico",
+    "Fisioterapeuta Júnior",
+    "Fonoaudiólogo Júnior",
+    "Médico Veterinário",
+    "Museólogo Júnior"
+   ],
+   "deadline": null,
+   "date": "2026-10-29",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.pdf",
+   "edition": "2383"
+  },
+  {
+   "contest": "Concurso, edital 01/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Administrativo"
+   ],
+   "deadline": "2026-11-06",
+   "date": "2026-10-28",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-28/cb24391a01d03dd8c58662319e2f099d372cea1c.pdf",
+   "edition": "2382"
+  },
+  {
+   "contest": "Concurso, edital 01/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Operador de Monitoramento"
+   ],
+   "deadline": "2026-11-05",
+   "date": "2026-10-27",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-27/9e2847284c1c70efed24c9d5aa842d688274e23e.pdf",
+   "edition": "2381"
+  },
+  {
+   "contest": "Concurso, edital 01/2026",
+   "kind": "posse",
+   "title": "Convocação para posse",
+   "roles": [
+    "Assistente Administrativo"
+   ],
+   "deadline": "2026-11-03",
+   "date": "2026-10-21",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
+   "edition": "2377"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 04",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-21",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
+   "edition": "2377"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 05",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-21",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
+   "edition": "2377"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 04",
+   "kind": "preliminar",
+   "title": "Classificação preliminar",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-21",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
+   "edition": "2377"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 05",
+   "kind": "preliminar",
+   "title": "Classificação preliminar",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-21",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
+   "edition": "2377"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "recursos",
+   "title": "Resultado de recursos",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-20",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-20/8b79be301ba544d3676866a8941dc8952b1aaf36.pdf",
+   "edition": "2376"
+  },
+  {
+   "contest": "Concurso 01/2026, edital 03",
+   "kind": "notas",
+   "title": "Notas divulgadas",
+   "roles": [],
+   "deadline": null,
+   "date": "2026-10-20",
+   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-20/8b79be301ba544d3676866a8941dc8952b1aaf36.pdf",
+   "edition": "2376"
+  }
+ ],
+ "gazettes_read": [
+  "https://data.queridodiario.ok.org.br/3507605/2026-10-20/8b79be301ba544d3676866a8941dc8952b1aaf36.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-10-27/9e2847284c1c70efed24c9d5aa842d688274e23e.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-10-28/cb24391a01d03dd8c58662319e2f099d372cea1c.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-03/bc25aa395fc8414d0da6a46407d9b17aa8b8fc9c.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-06/6a7d76d9e32191dac473f44e81ecfaa84681a126.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-13/4a361c6ff959961a002b98142f2162f3060e9969.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-18/3dc6aa356af6a5964ee90735afe6d97e44b2c2d6.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-18/43cf06d010e2efa7534f7f4755f9dbec0bc80a1b.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-19/fbb377bedb05be42761282bc3434c26f4e824aff.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-23/a1630d5ad5709cf1a4730977bcf5981342008e74.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-24/3794a6322cf1b44e9c5de1a1aef960d814552d77.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-25/5bc6de14b348635e8c10b658ecc9e0d01d4ffa00.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-11-27/ba2008daf2c1a5347a5b78674cc82b8705dd5b88.txt",
+  "https://data.queridodiario.ok.org.br/3507605/2026-12-11/05b03c38a58577fd6d51448a7dfc5c61a2bd95cb.txt"
+ ],
+ "updated_at": "2026-12-16T23:41-03:00"
+}

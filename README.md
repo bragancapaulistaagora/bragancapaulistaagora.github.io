@@ -1,6 +1,6 @@
 # Bragança Paulista Agora
 
-Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, reservoir level, fuel prices, traffic, weather alerts, wildfires, dengue, events and local news, all on one page.
+Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, reservoir level, fuel prices, traffic, weather alerts, wildfires, dengue, events, city job contests and local news, all on one page.
 
 **Live site:** https://bragancapaulistaagora.github.io
 
@@ -17,6 +17,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 | Dengue alert level and weekly cases | [InfoDengue](https://info.dengue.mat.br/) (Fiocruz/FGV) | weekly (checked every 6 h) |
 | Events and shows | [Sympla](https://www.sympla.com.br/eventos?city=braganca-paulista-sp) (paid events) and the [city hall events page](https://www.braganca.sp.gov.br/eventos) (free events; dates read from the text). When the city hall site refuses GitHub's servers (Cloudflare 403), new posts come from Google News instead, with only the title to read dates from | every 3 h |
 | Local news (politics filtered out) | Google News | every 30 min |
+| City hall job contests (concursos, processos seletivos): calls to take office, rankings, deadlines. Candidate names are never kept | Official gazette, read through [Querido Diário](https://queridodiario.ok.org.br/) (Open Knowledge Brasil) | every 3 h |
 | Live traffic | Waze | real time |
 | Holidays | [BrasilAPI](https://brasilapi.com.br/) | in the browser |
 

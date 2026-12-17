@@ -15,6 +15,7 @@ Sources:
   - InfoDengue .... weekly dengue alert level and cases (Fiocruz/FGV)
   - Sympla ........ shows and paid events listed in the city
   - Prefeitura .... free events announced on the city hall website
+  - Querido Diário  public job contests (concursos) in the city's official gazette
   - Open-Meteo .... 7-day forecast, for the static previsao.html page
                     (the main page fetches the weather itself, in the browser)
 
@@ -31,6 +32,7 @@ import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -747,6 +749,160 @@ def collect_forecast():
     return {"days": days}
 
 
+# ---------------------------------------------------------------- Diário Oficial: concursos (Querido Diário)
+QD_API = "https://api.queridodiario.org.br"
+CONTEST_DAYS = 60    # how far back to look
+CONTEST_MAX = 40     # notices kept in the file
+CONTEST_PARSER = 1   # bump when contest_notices() changes, so gazettes read before are read again
+# A notice header: "CONCURSO PÚBLICO - 01/2026 – Edital 03", "CONCURSO PÚBLICO EDITAL Nº 03/2026",
+# "PROCESSO SELETIVO SIMPLIFICADO Nº 02/2026", "RETIFICAÇÃO DO EDITAL DE ABERTURA DO CONCURSO PÚBLICO Nº 01/2026 –"
+CONTEST_HEADER = re.compile(r"^(?:RETIFICA\S+ D[OA] EDITAL.{0,30})?(CONCURSO P\S+|PROCESSO SELETIVO)\b.{0,50}?\d{1,3}/\d{4}")
+# What the notice is about, checked in this order against its title and first sentence
+CONTEST_KINDS = [
+    ("posse", ["nomeacao/posse", "nomeacao e posse", "para posse", "para nomeacao"]),
+    ("retificacao", ["retifica"]),
+    ("inscricoes", ["periodo de inscric", "abertura de inscric", "inscricoes abertas", "edital de abertura", "torna publica a abertura",
+                    "abertas as inscric", "realizacao de concurso", "realizacao do concurso", "realizacao de processo"]),
+    ("habilitados", ["candidatos habilitados na prova", "relacao de candidatos habilitados"]),
+    ("recursos", ["recurs"]),
+    ("final", ["classificacao final", "homologa"]),
+    ("preliminar", ["classificacao preliminar"]),
+    ("notas", ["notas", "gabarito", "resultado"]),
+    ("prova", ["convoca"]),
+]
+CONTEST_LABELS = {
+    "posse": "Convocação para posse", "inscricoes": "Inscrições abertas", "retificacao": "Retificação do edital",
+    "recursos": "Resultado de recursos", "final": "Classificação final", "preliminar": "Classificação preliminar",
+    "habilitados": "Lista de aprovados na prova", "notas": "Notas divulgadas", "prova": "Convocação para prova", "outro": "Publicação",
+}
+SMALL_WORDS = {"de", "da", "do", "das", "dos", "e", "em", "a", "o", "para", "com"}
+
+
+def nice_case(s):
+    """'PROFESSOR DE ENSINO FUNDAMENTAL' -> 'Professor de Ensino Fundamental'."""
+    words = re.sub(r"\s+", " ", s).strip(" .,;:").lower().split(" ")
+    return " ".join(w if (i and w in SMALL_WORDS) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+
+
+def contest_roles(block, kind):
+    """Job titles in a notice: bullet lists, 'para os cargos de A, B e C', or the uppercase
+    headings above each list of names. Names of candidates are never kept."""
+    roles = []
+    for line in block:
+        s = line.strip().lstrip("●•▪-– ​").strip()
+        if line.strip()[:1] in "●•▪" and 3 < len(s) < 80:
+            roles.append(s)
+    if not roles:
+        text = re.sub(r"\s+", " ", " ".join(block))
+        m = re.search(r"para os (?:cargos|empregos|empregos públicos|cargos públicos) de (.{5,300}?)(?:[.;:]|, conforme| nos termos)", text)
+        if m:
+            listed = re.split(r"\s+para (?:a |o )?(?:entrega|realiza|apresenta|prova)", m.group(1), flags=re.I)[0]
+            roles = [r for r in re.split(r",\s*|\s+E\s+|\s+e\s+", listed) if 3 < len(r) < 80]
+    if not roles and kind == "posse":
+        # Posse lists: "ASSISTENTE SOCIAL" then "4º NAME", "5º NAME"... (one name per line).
+        # Never used on ranking lists, where long names wrap and a surname alone could pass for a job.
+        for i, line in enumerate(block):
+            s = line.strip()
+            prev = next((b.strip() for b in reversed(block[:i]) if b.strip()), "")
+            if prev == prev.upper() and not re.search(r"[\d:.,]", prev):
+                continue  # the line above is a bare uppercase line: s is probably the rest of a name
+            # the next line with text, past a "CLASSIFICAÇÃO NOME" table header
+            nxt = next((b.strip() for b in block[i + 1:]
+                        if b.strip() and not re.search(r"classif|nome", normalize(b))), "")
+            if (s and s == s.upper() and not re.search(r"\d", s) and 3 < len(s) < 70
+                    and re.match(r"^\d{1,4}\s*[º°ª]", nxt) and not s.startswith(("EDITAL", "ANEXO", "COMISS"))):
+                roles.append(s)
+    seen, out = set(), []
+    for r in roles:
+        r = nice_case(r)
+        if r and normalize(r) not in seen and not re.search(r"\b(nome|classif|inscri|nota)", normalize(r)):
+            seen.add(normalize(r))
+            out.append(r)
+    return out
+
+
+def contest_notices(text):
+    """Contest notices in one gazette's text: [{contest, kind, title, roles, deadline}]."""
+    lines = text.splitlines()
+    heads = [i for i, l in enumerate(lines) if len(l.strip()) < 110 and CONTEST_HEADER.match(l.strip())]
+    notices = []
+    for n, i in enumerate(heads):
+        end = min(heads[n + 1] if n + 1 < len(heads) else len(lines), i + 120)
+        block = lines[i + 1:end]
+        header = re.sub(r"\s+", " ", lines[i]).strip(" –-")
+        flat = re.sub(r"\s+", " ", " ".join(block[:40]))
+        # Title: the "EDITAL DE ..." line under the header, else the "torna pública ..." clause
+        title = next((re.sub(r"\s+", " ", b).strip() for b in block[:6]
+                      if re.match(r"^\s*EDITAL\b", b) and not re.search(r"\d+/\d{4}", b)), "")
+        clause = re.search(r"(?:torna[m]? p\S+|CONVOCA)\s(.{0,160})", flat)
+        key = normalize(header + " " + title + " " + (clause.group(1) if clause else flat[:200]))
+        kind = next((k for k, words in CONTEST_KINDS if any(w in key for w in words)), "outro")
+        what = "Processo seletivo" if "SELETIVO" in header.upper() else "Concurso"
+        edital_num = re.search(r"EDITAL\s*N\S*\s*(\d{1,3})/(\d{4})", header, re.I)
+        if edital_num:  # "CONCURSO PÚBLICO EDITAL Nº 03/2026"
+            contest = f"{what}, edital {int(edital_num.group(1)):02d}/{edital_num.group(2)}"
+        else:           # "CONCURSO PÚBLICO - 01/2026 – Edital 03"
+            num = re.search(r"(\d{1,3})/(\d{4})", header)
+            sub = re.search(r"Edital\s*(?:n\S*\s*)?(\d{1,3})(?![\d/])", header, re.I)
+            contest = f"{what} {int(num.group(1)):02d}/{num.group(2)}" + (f", edital {int(sub.group(1)):02d}" if sub else "")
+        deadline = None
+        m = re.search(r"at[ée] (?:o )?(?:dia )?(\d{1,2})/(\d{1,2})/(\d{4})", flat)
+        if m:
+            deadline = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+        notices.append({"contest": contest, "kind": kind, "title": CONTEST_LABELS[kind],
+                        "roles": contest_roles(block, kind)[:12], "deadline": deadline})
+    return notices
+
+
+def collect_contests():
+    """Public job contests (concursos, processos seletivos) in the city's official gazette,
+    read from Querido Diário (Open Knowledge Brasil), which publishes each gazette as text."""
+    since = (now() - timedelta(days=CONTEST_DAYS)).date().isoformat()
+    query = urllib.parse.quote('"concurso público" | "processo seletivo"')
+    url = (f"{QD_API}/gazettes?territory_ids={IBGE_CODE}&querystring={query}"
+           f"&published_since={since}&size=100&sort_by=descending_date")
+    gazettes = None
+    for attempt in range(3):  # the API often times out
+        try:
+            gazettes = json.loads(fetch(url, timeout=90))["gazettes"]
+            break
+        except Exception:  # noqa: BLE001
+            if attempt == 2:
+                raise
+    previous = read_json("contests.json", {}) or {}
+    # A gazette never changes once published: reuse what was read from it before
+    known = {}
+    for n in previous.get("notices", []):
+        known.setdefault(n["gazette"], []).append(n)
+    read_before = set(previous.get("gazettes_read", [])) if previous.get("parser") == CONTEST_PARSER else set()
+    notices, read = [], []
+    for g in gazettes:
+        src = g.get("txt_url")
+        if not src:
+            continue
+        if src in read_before:
+            found = known.get(g["url"], [])
+        else:
+            text = fetch(src, timeout=90).decode("utf-8", "replace")
+            found = [{**n, "date": g["date"], "gazette": g["url"], "edition": g.get("edition")}
+                     for n in contest_notices(text)]
+        read.append(src)
+        notices.extend(found)
+    # One entry per contest, kind and day (a gazette often repeats a notice per job group)
+    merged = {}
+    for n in notices:
+        k = (n["date"], n["contest"], n["kind"])
+        if k in merged:
+            m = merged[k]
+            m["roles"] = m["roles"] + [r for r in n["roles"] if r not in m["roles"]]
+            m["deadline"] = m["deadline"] or n["deadline"]
+        else:
+            merged[k] = dict(n)
+    out = sorted(merged.values(), key=lambda n: (n["date"], n["kind"] == "inscricoes"), reverse=True)[:CONTEST_MAX]
+    return {"source": "Diário Oficial de Bragança Paulista, via Querido Diário", "parser": CONTEST_PARSER, "notices": out,
+            "gazettes_read": sorted(read)}
+
+
 # ---------------------------------------------------------------- main
 COLLECTORS = {
     "reservoir": ("reservoir.json", collect_reservoir),
@@ -757,9 +913,10 @@ COLLECTORS = {
     "dengue": ("dengue.json", collect_dengue),
     "events": ("events.json", collect_events),
     "forecast": ("forecast.json", collect_forecast),
+    "contests": ("contests.json", collect_contests),
 }
 # Slow-changing sources are downloaded only every few hours (keep these >= HEARTBEAT_HOURS)
-MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3}
+MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3, "contests": 3}
 
 
 def updated_recently(filename, hours):
