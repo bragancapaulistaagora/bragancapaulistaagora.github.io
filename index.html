@@ -1155,7 +1155,7 @@ function contestItem(n, today){
       ? ` · <b style="color:var(--ink)">prazo até ${shortDate(n.deadline)}</b> (${daysUntil(n.deadline)})`
       : ` · prazo encerrado em ${shortDate(n.deadline)}`) : "";
   const roles = n.roles?.length ? `<div class="small" style="margin-top:2px">${escapeHtml(n.roles.join(", "))}</div>` : "";
-  return `<li>${open ? tag("Inscrições abertas", GREEN) + " " : ""}<a href="${escapeHtml(n.gazette)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a>
+  return `<li>${open ? tag("Inscrições abertas", GREEN) + " " : ""}<a href="${escapeHtml(n.link || n.gazette)}" target="_blank" rel="noopener">${escapeHtml(n.title)}</a>
     <div class="small muted">${escapeHtml(n.contest)}, Diário Oficial de ${shortDate(n.date)}${deadline}</div>${roles}</li>`;
 }
 async function loadContests(){
