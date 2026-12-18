@@ -1,246 +1,243 @@
 {
  "urgent": [
   {
-   "name": "UPA Vila Davi",
-   "address": "Rua Sebastião Cícero Franco, s/n",
-   "district": "Vila David",
-   "phone": "(11) 4031-6223",
+   "name": "UPA Bom Jesus",
+   "address": "Rua Santi Joanni Baptista, 200, Hípica Jaguari",
+   "phone": "(11) 4031-0900",
+   "whatsapp_only": false,
    "hours": "24 horas"
   },
   {
-   "name": "UPA Bom Jesus",
-   "address": "Rua Santi Joani Baptista, 200",
-   "district": "Hípica Jaguari",
-   "phone": "(11) 4035-1669",
+   "name": "UPA Vila Davi",
+   "address": "Rua Sebastião Cícero Franco, 321, Vila Davi",
+   "phone": "(11) 4882-9900",
+   "whatsapp_only": false,
    "hours": "24 horas"
   },
   {
    "name": "Santa Casa de Bragança Paulista",
-   "address": "Rua Coronel Assis Gonçalves, 700",
-   "district": "Centro",
-   "phone": "(11) 4481-8016",
+   "address": "Rua Coronel Assis Gonçalves, 700, Centro",
+   "phone": "(11) 4481-8000",
    "hours": "24 horas"
   },
   {
-   "name": "Hospital Universitário São Francisco",
-   "address": "São Francisco de Assis, 260",
-   "district": "",
-   "phone": "(11) 2490-1131",
+   "name": "Hospital Universitário São Francisco (HUSF)",
+   "address": "Avenida São Francisco de Assis, 260, Cidade Universitária",
+   "phone": "(11) 2490-1130",
    "hours": "24 horas"
   }
  ],
  "clinics": [
   {
-   "name": "Água Clara I",
-   "address": "Rua Antonio Pierotti, s/n",
-   "district": "Jardim Água Clara",
+   "name": "Água Clara I e II",
+   "address": "Avenida Antônio Pierotti, s/n, Jardim Água Clara",
    "phone": "(11) 4035-0955",
-   "hours": "manhã, tarde e noite"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 21h"
   },
   {
    "name": "Água Comprida",
-   "address": "Rodovia Padre Aldo Bolini, s/n",
-   "district": "Água Comprida",
+   "address": "Rodovia Padre Aldo Bolini, Km 70, s/n, Água Comprida",
    "phone": "(11) 4035-5065",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h às 16h"
   },
   {
-   "name": "Arara dos Mori",
-   "address": "Rodovia Capitão Barduino, s/n",
-   "district": "Arara dos Mori",
+   "name": "Araras dos Mori",
+   "address": "Rodovia Capitão Barduíno, Km 104,5, Araras dos Mori",
    "phone": "(11) 4031-4460",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h às 16h"
   },
   {
-   "name": "Birica do Valado",
-   "address": "Rodovia Alkindar Monteiro Junqueira, s/n",
-   "district": "Birica do Valado",
-   "phone": "(11) 4034-9004",
-   "hours": "manhã e tarde"
+   "name": "Biriça do Valado",
+   "address": "Estrada Antônia de Souza Moreno, s/n, Biriça do Valado",
+   "phone": "(11) 93239-9002",
+   "whatsapp_only": true,
+   "hours": "segunda a sexta, das 7h às 16h"
   },
   {
    "name": "Casa de Jesus",
-   "address": "Rua José Dominicci, 681",
-   "district": "Jardim do Cedro",
+   "address": "Rua José Dominici, 681, Jardim Morumbi",
    "phone": "(11) 4035-5041",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
-   "name": "Centro de Saúde Dr. Lourenço Quilicci",
-   "address": "Rua Dona Carolina, s/n",
-   "district": "Lavapes",
-   "phone": "(11) 4035-6550",
-   "hours": "manhã e tarde"
+   "name": "CDHU",
+   "address": "Rua Vereador Vicente Talamino, 27, Conjunto Habitacional Saada Nader Abi Chedid",
+   "phone": "(11) 4603-1008",
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
+  },
+  {
+   "name": "Centro de Saúde Lavapés",
+   "address": "Rua Dona Carolina, s/n, Lavapés",
+   "phone": "(11) 4034-6550",
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h às 19h"
   },
   {
    "name": "Cidade Jardim",
-   "address": "Rua Antonio Luppe, 209",
-   "district": "Jardim Iguatemi",
+   "address": "Rua Antônio Luppe, 209, Jardim Iguatemi",
    "phone": "(11) 4033-0982",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Henedina Rodrigues Cortez",
-   "address": "Alameda Wanderley Torricelli, 131",
-   "district": "",
+   "address": "Alameda Wanderley Torricelli, 131, Henedina Rodriguez Cortez",
    "phone": "(11) 4031-3421",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Hípica Jaguari",
-   "address": "Rua Santi Joanni Baptista, 200",
-   "district": "Residencial Hípica Jaguari",
+   "address": "Rua Santi Joanni Baptista, 200, Residencial Hípica Jaguari",
    "phone": "(11) 4031-0665",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
-   "name": "Madre Paulina Jardim Fraternidade",
-   "address": "Rua Francisco Lido Vito, 185",
-   "district": "",
+   "name": "Jardim da Fraternidade",
+   "address": "Rua Francisco Lido Vito, 185, Jardim da Fraternidade",
    "phone": "(11) 4031-5030",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Mãe dos Homens",
-   "address": "Rodovia Benevenuto Moreto, s/n",
-   "district": "Mãe dos Homens",
+   "address": "Rodovia Benevenuto Moreto, Km 8,5, Mãe dos Homens",
    "phone": "(11) 4032-4670",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h às 16h"
   },
   {
    "name": "Morro Grande da Boa Vista",
-   "address": "Estrada Liberato Fortini, s/n",
-   "district": "",
+   "address": "Estrada Liberato Fortini, s/n, Morro Grande da Boa Vista",
    "phone": "(11) 4035-0591",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h às 16h"
   },
   {
    "name": "Nilda Colli",
-   "address": "Rua Elias Berbari, s/n",
-   "district": "",
+   "address": "Rua Elias Berbari, s/n, Padre Aldo Bolini (em frente ao número 400)",
    "phone": "(11) 4034-5036",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Parque dos Estados I",
-   "address": "Rua Eriberto Cursi, s/n",
-   "district": "Parque dos Estados",
+   "address": "Rua Eriberto Curci, s/n, (esquina c/ Rua Amazonas, Parque dos Estados)",
    "phone": "(11) 4031-3894",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Parque dos Estados II",
-   "address": "Rua Eriberto Cursi Esquina Rua Amazonas, s/n",
-   "district": "Parque dos Estados",
+   "address": "Rua Eriberto Cursi, s/n, (esquina c/ Rua Amazonas, Parque dos Estados)",
    "phone": "(11) 4603-1536",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Pedro Megale",
-   "address": "Rua Senador Roberto Simonsen, 71",
-   "district": "Parque Brasil",
+   "address": "Rua Senador Roberto Simonsen, 71, Parque Brasil",
    "phone": "(11) 4034-5033",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "Penha",
-   "address": "Avenida Estêvão Diamant, 606",
-   "district": "Penha",
-   "phone": "",
-   "hours": "manhã e tarde"
+   "address": "Avenida Estevão Diamant, 606, Penha",
+   "phone": "(11) 4035-2596",
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
+  },
+  {
+   "name": "Planejada e Planejada II",
+   "address": "Rua Agostinho Rosa, 240, Planejada II",
+   "phone": "(11) 4031-5027",
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 21h"
   },
   {
    "name": "Planejada I",
-   "address": "Rua Pedro Cioban, 23",
-   "district": "Cidade Planejada I",
+   "address": "Rua Pedro Cioban, 23, Cidade Planejada I",
    "phone": "(11) 4031-4192",
-   "hours": "manhã, tarde e noite"
-  },
-  {
-   "name": "Planejada II",
-   "address": "Rua Agostinho Rosa, 260",
-   "district": "",
-   "phone": "(11) 4031-5027",
-   "hours": "manhã, tarde e noite"
-  },
-  {
-   "name": "Saada Nader Abi Chedid (CDHU)",
-   "address": "Rua Vereador Vicente Talamino, 27",
-   "district": "",
-   "phone": "(11) 4603-1008",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 21h"
   },
   {
    "name": "Santa Luzia",
-   "address": "Rua Julieta Leme Siqueira, 171",
-   "district": "Santa Luzia",
+   "address": "Rua Mary Siqueira, 171, Santa Luzia",
    "phone": "(11) 4034-5031",
-   "hours": "manhã, tarde e noite"
-  },
-  {
-   "name": "São Francisco de Assis",
-   "address": "Avenida João Rubens Valle, 648",
-   "district": "Jardim Águas Claras",
-   "phone": "",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 21h"
   },
   {
    "name": "São Lourenço",
-   "address": "Avenida São Lourenço, 970",
-   "district": "",
+   "address": "Avenida São Lourenço, 970, Jardim São Lourenço",
    "phone": "(11) 4033-8331",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "São Miguel",
-   "address": "Rua Máximo Bertolini, 75",
-   "district": "Jardim São Miguel",
+   "address": "Rua Máximo Bertolini, 75, Jardim São Miguel",
    "phone": "(11) 4034-5026",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
    "name": "São Vicente",
-   "address": "Avenida São Vicente de Paula, 265",
-   "district": "Jardim Recreio",
+   "address": "Avenida São Vicente de Paula, 265, Jardim Recreio",
    "phone": "(11) 4035-5032",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
-   "name": "Toro II",
-   "address": "Praça Pastor Izaías Teófilo Pereira, s/n",
-   "district": "Recanto Maranata",
+   "name": "Toró I e II",
+   "address": "Avenida Principal, s/n, Jardim Maranata",
    "phone": "(11) 4035-5034",
-   "hours": "manhã, tarde e noite"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
+  },
+  {
+   "name": "Unidade Escola São Francisco de Assis",
+   "address": "Avenida João Rubens Valle, 648, Jardim Água Clara",
+   "phone": "(11) 4033-0961",
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 8h às 17h"
   },
   {
    "name": "Vila Aparecida",
-   "address": "Avenida São Cristóvão, 365",
-   "district": "",
+   "address": "Avenida São Cristóvão, 365, Vila Aparecida",
    "phone": "(11) 4035-5025",
-   "hours": "manhã, tarde e noite"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 21h"
   },
   {
    "name": "Vila Bianchi",
-   "address": "Rua Alziro de Oliveira, 15",
-   "district": "Vila Bianchi",
+   "address": "Rua Alziro de Oliveira, 15, Vila Bianchi",
    "phone": "(11) 4035-4871",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   },
   {
-   "name": "Vila David I",
-   "address": "Rua Sebastião Cícero Franco, s/n",
-   "district": "Vila David",
+   "name": "Vila Davi I e II",
+   "address": "Rua Sebastião Cícero Franco, s/n, Vila Davi",
    "phone": "(11) 4034-1136",
-   "hours": "manhã, tarde e noite"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 21h"
   },
   {
    "name": "Vila Motta",
-   "address": "Rua Carvalho Motta, 540",
-   "district": "Vila Mota",
+   "address": "Rua Carvalho Motta, 540, Vila Motta",
    "phone": "(11) 4035-5397",
-   "hours": "manhã e tarde"
+   "whatsapp_only": false,
+   "hours": "segunda a sexta, das 7h30 às 17h"
   }
  ],
- "updated_at": "2026-12-18T10:59-03:00",
- "last_error": "2026-12-18T11:01-03:00: <urlopen error [Errno 111] Connection refused>"
+ "updated_at": "2026-12-18T11:13-03:00"
 }

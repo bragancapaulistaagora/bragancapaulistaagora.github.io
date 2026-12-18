@@ -18,7 +18,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 | Events and shows | [Sympla](https://www.sympla.com.br/eventos?city=braganca-paulista-sp) (paid events) and the [city hall events page](https://www.braganca.sp.gov.br/eventos) (free events; dates read from the text). When the city hall site refuses GitHub's servers (Cloudflare 403), new posts come from Google News instead, with only the title to read dates from | every 3 h |
 | Local news (politics filtered out) | Google News | every 30 min |
 | City hall job contests (concursos, processos seletivos): calls to take office, rankings, deadlines. Candidate names are never kept | Official gazette, read through [Querido Diário](https://queridodiario.ok.org.br/) (Open Knowledge Brasil) | every 3 h |
-| Public health units (SUS clinics, UPAs, 24-hour hospitals) | [CNES](https://cnes.datasus.gov.br/), through the Ministry of Health's open data API | weekly |
+| Public health units (clinics and UPAs) | The [city hall list](https://www.braganca.sp.gov.br/secretarias-municipais/saude/unidades-de-saude); the two hospitals are written in `scripts/collect.py` | weekly, when the city hall site accepts GitHub's servers (else the last good list stays) |
 | Live traffic | Waze | real time |
 | Holidays | [BrasilAPI](https://brasilapi.com.br/) | in the browser |
 
