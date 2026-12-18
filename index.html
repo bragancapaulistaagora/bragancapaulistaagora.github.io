@@ -115,7 +115,8 @@ main.wrap:focus{outline:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;grid-auto-flow:dense;align-items:start}
 /* City tab: cards of very different heights, so stack them in columns (no stretched cards, no gaps) */
 #tab-city .grid{display:block;columns:3 320px;column-gap:12px}
-#tab-city .grid>.card{break-inside:avoid;margin-bottom:12px}
+/* inline-block, not break-inside:avoid: with that, Safari counts the closed "Ver mais" lists and leaves a huge empty space */
+#tab-city .grid>.card{display:inline-block;width:100%;vertical-align:top;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);min-width:0}
 .card.wide{grid-column:1/-1}
 .card{scroll-margin-top:64px}
