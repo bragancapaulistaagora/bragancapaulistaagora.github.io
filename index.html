@@ -324,6 +324,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
   <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h10.5a2.5 2.5 0 1 0-2.4-3.2M3 13h15a2.5 2.5 0 1 1-2.4 3.2M3 17h7a2 2 0 1 1-1.9 2.6"/></symbol>
   <symbol id="i-health" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M3.5 10h17l-1.8 9.2a1 1 0 0 1-1 .8H6.3a1 1 0 0 1-1-.8zM7.5 10l3-6M16.5 10l-3-6M9.5 13.5v3M14.5 13.5v3"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="w-sun" viewBox="0 0 24 24"><g style="stroke:var(--sun,currentColor)"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
   <symbol id="w-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/></symbol>
@@ -383,6 +384,8 @@ footer .emergency a{color:var(--ink);font-weight:700}
         <!-- One short answer per line; everything else is one tap away, in the card each line opens -->
         <ul class="today" id="today-main">
           <li><a class="tile" href="#tempo" data-card="card-hours" data-count="atalho-chuva-hoje"><svg class="ic" aria-hidden="true"><use href="#w-rain"/></svg><div><span class="tile-label">Chuva hoje</span><div id="tile-rain"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+          <!-- Only on market days, until the last one closes -->
+          <li id="row-market" hidden><a class="tile" href="#cidade" data-card="card-markets" data-count="atalho-feira"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg><div><span class="tile-label">Feira hoje</span><div id="tile-market"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#transito" data-card="card-fuel" data-count="atalho-gasolina-mais-barata"><svg class="ic" aria-hidden="true"><use href="#i-pump"/></svg><div><span class="tile-label">Gasolina</span><div id="tile-fuel"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li id="row-gas" hidden><a class="tile" href="#transito" data-card="gas-card" data-count="atalho-gas"><svg class="ic" aria-hidden="true"><use href="#i-gas"/></svg><div><span class="tile-label">Gás de cozinha</span><div id="tile-gas"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#cidade" data-card="card-health" data-count="atalho-saude"><svg class="ic" aria-hidden="true"><use href="#i-health"/></svg><div><span class="tile-label">Saúde</span><div><b>Postos e telefones úteis</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
@@ -461,7 +464,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
 
   <!-- ===================== TRAFFIC & FUEL ===================== -->
   <section class="tab-panel tab cat-traffic" id="tab-traffic" aria-label="Preços e trânsito" hidden>
-    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-pump"/></svg>Preços e trânsito</h1><p>Gasolina, etanol, gás de cozinha e trânsito ao vivo</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-pump"/></svg>Preços e trânsito</h1><p>Gasolina, etanol, gás de cozinha, ônibus e trânsito ao vivo</p></div>
     <div class="grid">
       <section class="card wide" id="card-fuel">
         <h2>Combustível <span class="updated" id="updated-fuel"></span></h2>
@@ -470,6 +473,15 @@ footer .emergency a{color:var(--ink);font-weight:700}
       <section class="card wide" id="gas-card" hidden>
         <h2>Gás de cozinha (botijão de 13 kg) <span class="updated" id="updated-gas"></span></h2>
         <div id="gas"></div>
+      </section>
+      <section class="card wide" id="card-bus">
+        <h2>Ônibus circular</h2>
+        <p style="margin:0 0 12px">Veja os horários e acompanhe o ônibus chegando no <b>Cittamobi</b>, o aplicativo indicado pela empresa de ônibus da cidade.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=br.com.cittabus" target="_blank" rel="noopener">Baixar no Android</a>
+          <a class="btn" href="https://apps.apple.com/br/app/id875544889" target="_blank" rel="noopener">Baixar no iPhone</a>
+        </div>
+        <p style="margin:12px 0 0">Sem aplicativo: <a href="https://www.combraganca.grupojtp.com.br/horarios.pdf" target="_blank" rel="noopener">tabela de horários (PDF)</a> ou ligue <a href="tel:08005915067">0800 591 5067</a>.</p>
       </section>
       <section class="card wide" id="card-traffic">
         <h2>Trânsito agora na Fernão Dias e no centro <span class="updated">Waze</span></h2>
@@ -480,7 +492,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" aria-label="Cidade" hidden>
-    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Saúde, eventos, notícias, concursos, dengue e feriados</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Saúde, eventos, feiras, notícias, concursos, dengue e feriados</p></div>
     <div class="grid">
       <section class="card" id="card-health">
         <h2>Saúde e telefones úteis</h2>
@@ -515,6 +527,10 @@ footer .emergency a{color:var(--ink);font-weight:700}
         <ul class="list" id="contests"></ul>
         <details id="contests-more" hidden><summary></summary><ul class="list" id="contests-rest"></ul></details>
         <p class="small muted" style="margin:10px 0 0">Do Diário Oficial do município, lido pelo <a href="https://queridodiario.ok.org.br/" target="_blank" rel="noopener">Querido Diário</a>. Confira sempre o edital original.</p>
+      </section>
+      <section class="card" id="card-markets" hidden>
+        <h2>Feiras livres</h2>
+        <div id="markets"></div>
       </section>
       <section class="card" id="card-calendar">
         <h2>Calendário</h2>
@@ -1328,7 +1344,36 @@ async function loadContests(){
 let manual = {}, manualLoaded = Promise.resolve();
 async function loadManual(){
   try{ manual = await loadData("manual.json"); }catch(e){ return; }
-  loadCalendar();
+  loadCalendar(); renderMarkets();
+}
+
+/* ---------------- weekly street markets (data/manual.json) ---------------- */
+const WEEKDAYS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"];
+const hourText = (t) => t.replace(/^0/, "").replace(":00", "h").replace(":", "h");   // "06:00" -> "6h"
+const listText = (a) => a.join(", ").replace(/, ([^,]*)$/, " e $1");
+function renderMarkets(){
+  const all = (manual.markets || []).slice().sort((a, b) => a.open.localeCompare(b.open));
+  if(!all.length) return;
+  const today = noonOf(todayIso()).getDay();
+  const time = new Date().toLocaleTimeString("sv-SE", {hour:"2-digit", minute:"2-digit", timeZone:TZ});
+  const hours = (m) => `${hourText(m.open)} às ${hourText(m.close)}`;
+  // The week starting today; what already closed today goes to the end, as next week's
+  const days = [];
+  for(let i = 0; i <= 7; i++){
+    const items = all.filter(m => m.weekday === (today + i) % 7 && (i === 0 ? m.close > time : i < 7 || m.close <= time));
+    if(items.length) days.push({i, items});
+  }
+  const dayHtml = ({i, items}) => items.map(m => `<li><span class="when">${i === 0 ? (m.open <= time ? "Aberta agora" : "Hoje") : i === 1 ? "Amanhã" : WEEKDAYS[(today + i) % 7].replace(/^./, c => c.toUpperCase())}, ${i === 0 && m.open <= time ? "até " + hourText(m.close) : hours(m)}</span>
+    <b>${escapeHtml(m.place)}</b><div class="small muted">${escapeHtml(m.name)}: ${escapeHtml(m.sells)}${mapLink(m.place, m.address || m.place)}</div></li>`).join("");
+  draw("#markets", `<ul class="list">${days.slice(0, 2).map(dayHtml).join("")}</ul>
+    <details><summary>Ver a semana toda</summary><ul class="list">${days.slice(2).map(dayHtml).join("")}</ul></details>
+    <p class="small muted" style="margin:4px 0 0">Dias e horários informados pela prefeitura. Podem mudar em feriados.</p>`);
+  $("#card-markets").hidden = false;
+
+  const left = days[0].i === 0 ? days[0].items : [], places = [...new Set(left.map(m => m.place))];
+  $("#row-market").hidden = !left.length;
+  if(left.length) setTile("tile-market", places.length === 1 ? escapeHtml(places[0]) : `${places.length} lugares`,
+    places.length === 1 ? (left[0].open <= time ? `Aberta até ${hourText(left[0].close)}` : `Das ${listText(left.map(hours))}`) : escapeHtml(listText(places)));
 }
 
 /* ---------------- Google AdSense (only runs once it is configured) ---------------- */
@@ -1511,6 +1556,7 @@ const CLICKS = [
   ["#news a, #news-rest a, #tile-news a", "clique-noticia"],
   ["#contests a, #contests-rest a, #summary-contests a", "clique-concurso"],
   ["#card-health a[href^='tel:']", "clique-ligar"],
+  ["#card-bus a", "clique-onibus"],
   ["footer a[target]", "clique-fonte-dados"],
   [".tile", null],  // summary lines: named by their data-count
 ];
@@ -1527,7 +1573,7 @@ document.addEventListener("click", (ev) => {
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
   loadWeather().then(loadAirQuality);
-  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents(); loadContests(); loadHealth();
+  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents(); loadContests(); loadHealth(); renderMarkets();
 }
 setMoreLabel("#today-more", "Ver mais: ar, queimadas e feriado");
 manualLoaded = loadManual();

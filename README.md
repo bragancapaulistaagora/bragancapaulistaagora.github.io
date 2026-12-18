@@ -55,4 +55,4 @@ python -m http.server                # then open http://localhost:8000
 
 ## Editing content
 
-`data/manual.json` holds the content that can't be collected automatically (local dates) and events you want to add or feature by hand (they are shown with the collected ones; `"featured": true` puts them first). Empty lists hide their section. The site text is in Portuguese.
+`data/manual.json` holds the content that can't be collected automatically (local dates, weekly street markets) and events you want to add or feature by hand (they are shown with the collected ones; `"featured": true` puts them first). Empty lists hide their section. The site text is in Portuguese.

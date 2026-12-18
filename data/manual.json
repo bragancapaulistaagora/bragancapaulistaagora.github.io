@@ -1,10 +1,97 @@
 {
- "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese.",
+ "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese. markets: weekly street markets; weekday 0 = Sunday ... 6 = Saturday; address is optional, for the map link.",
  "events": [],
  "local_dates": [
   {
    "mmdd": "12-15",
    "name": "Aniversário de Bragança Paulista"
+  }
+ ],
+ "markets": [
+  {
+   "weekday": 0,
+   "name": "Feira da Amizade (Rolo)",
+   "place": "Posto de Monta",
+   "address": "Parque de Exposições Dr. Fernando Costa",
+   "open": "06:00",
+   "close": "13:00",
+   "sells": "comida, roupas e eletrônicos"
+  },
+  {
+   "weekday": 0,
+   "name": "Feira livre",
+   "place": "Jardim Aracati",
+   "open": "06:00",
+   "close": "12:00",
+   "sells": "frutas, verduras e comida"
+  },
+  {
+   "weekday": 0,
+   "name": "Feira livre",
+   "place": "Vila Bianchi",
+   "open": "06:00",
+   "close": "12:00",
+   "sells": "frutas, verduras e comida"
+  },
+  {
+   "weekday": 1,
+   "name": "Ceasinha",
+   "place": "Posto de Monta",
+   "address": "Parque de Exposições Dr. Fernando Costa",
+   "open": "06:00",
+   "close": "12:00",
+   "sells": "frutas e verduras, atacado e varejo"
+  },
+  {
+   "weekday": 2,
+   "name": "Feira do Produtor",
+   "place": "Lago do Taboão",
+   "open": "06:00",
+   "close": "12:00",
+   "sells": "frutas, verduras e flores"
+  },
+  {
+   "weekday": 3,
+   "name": "Feira livre",
+   "place": "Posto de Monta",
+   "address": "Parque de Exposições Dr. Fernando Costa",
+   "open": "06:00",
+   "close": "13:00",
+   "sells": "frutas, verduras, roupas e comida"
+  },
+  {
+   "weekday": 4,
+   "name": "Ceasinha",
+   "place": "Posto de Monta",
+   "address": "Parque de Exposições Dr. Fernando Costa",
+   "open": "06:00",
+   "close": "12:00",
+   "sells": "frutas e verduras, atacado e varejo"
+  },
+  {
+   "weekday": 4,
+   "name": "Feira Noturna",
+   "place": "Posto de Monta",
+   "address": "Parque de Exposições Dr. Fernando Costa",
+   "open": "16:00",
+   "close": "22:00",
+   "sells": "frutas, verduras, flores, comida e música"
+  },
+  {
+   "weekday": 6,
+   "name": "Feira do Produtor",
+   "place": "Lago do Taboão",
+   "open": "07:00",
+   "close": "12:00",
+   "sells": "frutas, verduras e mel"
+  },
+  {
+   "weekday": 6,
+   "name": "Feira livre",
+   "place": "Parque dos Estados",
+   "open": "06:00",
+   "close": "12:00",
+   "sells": "frutas, verduras e comida"
   }
  ],
  "_examples": {
