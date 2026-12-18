@@ -1,3 +1,246 @@
 {
+ "urgent": [
+  {
+   "name": "UPA Vila Davi",
+   "address": "Rua Sebastião Cícero Franco, s/n",
+   "district": "Vila David",
+   "phone": "(11) 4031-6223",
+   "hours": "24 horas"
+  },
+  {
+   "name": "UPA Bom Jesus",
+   "address": "Rua Santi Joani Baptista, 200",
+   "district": "Hípica Jaguari",
+   "phone": "(11) 4035-1669",
+   "hours": "24 horas"
+  },
+  {
+   "name": "Santa Casa de Bragança Paulista",
+   "address": "Rua Coronel Assis Gonçalves, 700",
+   "district": "Centro",
+   "phone": "(11) 4481-8016",
+   "hours": "24 horas"
+  },
+  {
+   "name": "Hospital Universitário São Francisco",
+   "address": "São Francisco de Assis, 260",
+   "district": "",
+   "phone": "(11) 2490-1131",
+   "hours": "24 horas"
+  }
+ ],
+ "clinics": [
+  {
+   "name": "Água Clara I",
+   "address": "Rua Antonio Pierotti, s/n",
+   "district": "Jardim Água Clara",
+   "phone": "(11) 4035-0955",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "Água Comprida",
+   "address": "Rodovia Padre Aldo Bolini, s/n",
+   "district": "Água Comprida",
+   "phone": "(11) 4035-5065",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Arara dos Mori",
+   "address": "Rodovia Capitão Barduino, s/n",
+   "district": "Arara dos Mori",
+   "phone": "(11) 4031-4460",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Birica do Valado",
+   "address": "Rodovia Alkindar Monteiro Junqueira, s/n",
+   "district": "Birica do Valado",
+   "phone": "(11) 4034-9004",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Casa de Jesus",
+   "address": "Rua José Dominicci, 681",
+   "district": "Jardim do Cedro",
+   "phone": "(11) 4035-5041",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Centro de Saúde Dr. Lourenço Quilicci",
+   "address": "Rua Dona Carolina, s/n",
+   "district": "Lavapes",
+   "phone": "(11) 4035-6550",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Cidade Jardim",
+   "address": "Rua Antonio Luppe, 209",
+   "district": "Jardim Iguatemi",
+   "phone": "(11) 4033-0982",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Henedina Rodrigues Cortez",
+   "address": "Alameda Wanderley Torricelli, 131",
+   "district": "",
+   "phone": "(11) 4031-3421",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Hípica Jaguari",
+   "address": "Rua Santi Joanni Baptista, 200",
+   "district": "Residencial Hípica Jaguari",
+   "phone": "(11) 4031-0665",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Madre Paulina Jardim Fraternidade",
+   "address": "Rua Francisco Lido Vito, 185",
+   "district": "",
+   "phone": "(11) 4031-5030",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Mãe dos Homens",
+   "address": "Rodovia Benevenuto Moreto, s/n",
+   "district": "Mãe dos Homens",
+   "phone": "(11) 4032-4670",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Morro Grande da Boa Vista",
+   "address": "Estrada Liberato Fortini, s/n",
+   "district": "",
+   "phone": "(11) 4035-0591",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Nilda Colli",
+   "address": "Rua Elias Berbari, s/n",
+   "district": "",
+   "phone": "(11) 4034-5036",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Parque dos Estados I",
+   "address": "Rua Eriberto Cursi, s/n",
+   "district": "Parque dos Estados",
+   "phone": "(11) 4031-3894",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Parque dos Estados II",
+   "address": "Rua Eriberto Cursi Esquina Rua Amazonas, s/n",
+   "district": "Parque dos Estados",
+   "phone": "(11) 4603-1536",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Pedro Megale",
+   "address": "Rua Senador Roberto Simonsen, 71",
+   "district": "Parque Brasil",
+   "phone": "(11) 4034-5033",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Penha",
+   "address": "Avenida Estêvão Diamant, 606",
+   "district": "Penha",
+   "phone": "",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Planejada I",
+   "address": "Rua Pedro Cioban, 23",
+   "district": "Cidade Planejada I",
+   "phone": "(11) 4031-4192",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "Planejada II",
+   "address": "Rua Agostinho Rosa, 260",
+   "district": "",
+   "phone": "(11) 4031-5027",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "Saada Nader Abi Chedid (CDHU)",
+   "address": "Rua Vereador Vicente Talamino, 27",
+   "district": "",
+   "phone": "(11) 4603-1008",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Santa Luzia",
+   "address": "Rua Julieta Leme Siqueira, 171",
+   "district": "Santa Luzia",
+   "phone": "(11) 4034-5031",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "São Francisco de Assis",
+   "address": "Avenida João Rubens Valle, 648",
+   "district": "Jardim Águas Claras",
+   "phone": "",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "São Lourenço",
+   "address": "Avenida São Lourenço, 970",
+   "district": "",
+   "phone": "(11) 4033-8331",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "São Miguel",
+   "address": "Rua Máximo Bertolini, 75",
+   "district": "Jardim São Miguel",
+   "phone": "(11) 4034-5026",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "São Vicente",
+   "address": "Avenida São Vicente de Paula, 265",
+   "district": "Jardim Recreio",
+   "phone": "(11) 4035-5032",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Toro II",
+   "address": "Praça Pastor Izaías Teófilo Pereira, s/n",
+   "district": "Recanto Maranata",
+   "phone": "(11) 4035-5034",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "Vila Aparecida",
+   "address": "Avenida São Cristóvão, 365",
+   "district": "",
+   "phone": "(11) 4035-5025",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "Vila Bianchi",
+   "address": "Rua Alziro de Oliveira, 15",
+   "district": "Vila Bianchi",
+   "phone": "(11) 4035-4871",
+   "hours": "manhã e tarde"
+  },
+  {
+   "name": "Vila David I",
+   "address": "Rua Sebastião Cícero Franco, s/n",
+   "district": "Vila David",
+   "phone": "(11) 4034-1136",
+   "hours": "manhã, tarde e noite"
+  },
+  {
+   "name": "Vila Motta",
+   "address": "Rua Carvalho Motta, 540",
+   "district": "Vila Mota",
+   "phone": "(11) 4035-5397",
+   "hours": "manhã e tarde"
+  }
+ ],
+ "updated_at": "2026-12-18T10:59-03:00",
  "last_error": "2026-12-18T11:01-03:00: <urlopen error [Errno 111] Connection refused>"
 }
