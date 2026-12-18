@@ -212,6 +212,17 @@ main.wrap:focus{outline:none}
 .bars span i{position:absolute;left:0;right:0;bottom:0;border-radius:3px 3px 0 0;background:inherit;filter:brightness(.8)}
 .bars span:has(i){opacity:1}
 
+/* ---------- health ---------- */
+.phones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr));gap:8px}
+.phones a{display:block;height:100%;padding:10px 12px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none}
+.phones b{display:block;font-size:1.5rem;line-height:1.2;color:var(--brand2)}
+.phones span{display:block;font-weight:600}
+.phones small{display:block;font-size:.875rem;color:var(--muted)}
+.card h3{font-size:1rem;margin:18px 0 2px}
+.call{display:inline-block;padding:8px 14px 8px 0;font-weight:600}
+.list a.call{color:var(--brand2)}
+.find{display:block;width:100%;margin:4px 0 6px;padding:12px 14px;border:1px solid var(--muted);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+
 /* ---------- fuel & traffic ---------- */
 table.fuel{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.fuel td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -312,6 +323,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
   <symbol id="i-bug" viewBox="0 0 24 24"><ellipse cx="12" cy="14.5" rx="4" ry="5.5"/><path d="M9.5 10a2.6 2.6 0 1 1 5 0M8.3 12.5 4.5 10M15.7 12.5l3.8-2.5M8 15.5H4M16 15.5h4M9 18.3 5.5 21M15 18.3l3.5 2.7"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
   <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h10.5a2.5 2.5 0 1 0-2.4-3.2M3 13h15a2.5 2.5 0 1 1-2.4 3.2M3 17h7a2 2 0 1 1-1.9 2.6"/></symbol>
+  <symbol id="i-health" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="w-sun" viewBox="0 0 24 24"><g style="stroke:var(--sun,currentColor)"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
   <symbol id="w-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/></symbol>
@@ -373,6 +385,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
           <li><a class="tile" href="#tempo" data-card="card-hours" data-count="atalho-chuva-hoje"><svg class="ic" aria-hidden="true"><use href="#w-rain"/></svg><div><span class="tile-label">Chuva hoje</span><div id="tile-rain"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#transito" data-card="card-fuel" data-count="atalho-gasolina-mais-barata"><svg class="ic" aria-hidden="true"><use href="#i-pump"/></svg><div><span class="tile-label">Gasolina</span><div id="tile-fuel"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li id="row-gas" hidden><a class="tile" href="#transito" data-card="gas-card" data-count="atalho-gas"><svg class="ic" aria-hidden="true"><use href="#i-gas"/></svg><div><span class="tile-label">Gás de cozinha</span><div id="tile-gas"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+          <li><a class="tile" href="#cidade" data-card="card-health" data-count="atalho-saude"><svg class="ic" aria-hidden="true"><use href="#i-health"/></svg><div><span class="tile-label">Saúde</span><div><b>Postos e telefones úteis</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#transito" data-card="card-traffic" data-count="atalho-transito"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><div><span class="tile-label">Trânsito</span><div id="tile-traffic"><b>Ver o mapa ao vivo</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#agua" data-card="card-reservoir" data-count="atalho-represa"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><div><span class="tile-label">Represa</span><div id="tile-reservoir"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#cidade" data-card="card-dengue" data-count="atalho-dengue"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><div><span class="tile-label">Dengue</span><div id="tile-dengue"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
@@ -391,13 +404,13 @@ footer .emergency a{color:var(--ink);font-weight:700}
           <h2>Próximos eventos <a class="more" href="#cidade" data-card="events-card">Ver agenda</a></h2>
           <ul class="list" id="summary-events"></ul>
         </section>
-        <section class="card" id="summary-contests-card" hidden>
-          <h2>Concursos da prefeitura <a class="more" href="#cidade" data-card="card-contests">Ver todos</a></h2>
-          <ul class="list" id="summary-contests"></ul>
-        </section>
         <section class="card">
           <h2>Últimas da cidade <a class="more" href="#cidade" data-card="card-news">Ver todas</a></h2>
           <ul class="list" id="tile-news"><li class="skeleton">Aguardando a primeira coleta…</li></ul>
+        </section>
+        <section class="card" id="summary-contests-card" hidden>
+          <h2>Concursos da prefeitura <a class="more" href="#cidade" data-card="card-contests">Ver todos</a></h2>
+          <ul class="list" id="summary-contests"></ul>
         </section>
       </div>
     </div>
@@ -467,8 +480,21 @@ footer .emergency a{color:var(--ink);font-weight:700}
 
   <!-- ===================== CITY ===================== -->
   <section class="tab-panel tab cat-city" id="tab-city" aria-label="Cidade" hidden>
-    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Eventos, notícias, concursos, dengue e feriados</p></div>
+    <div class="cat-head"><h1><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Cidade</h1><p>Saúde, eventos, notícias, concursos, dengue e feriados</p></div>
     <div class="grid">
+      <section class="card" id="card-health">
+        <h2>Saúde e telefones úteis</h2>
+        <!-- National numbers, written here so they work even when the data doesn't load -->
+        <ul class="phones" aria-label="Telefones de emergência: toque para ligar">
+          <li><a href="tel:192"><b>192</b><span>SAMU</span><small>ambulância</small></a></li>
+          <li><a href="tel:193"><b>193</b><span>Bombeiros</span><small>fogo e resgate</small></a></li>
+          <li><a href="tel:190"><b>190</b><span>Polícia</span><small>emergência</small></a></li>
+          <li><a href="tel:199"><b>199</b><span>Defesa Civil</span><small>chuva e risco</small></a></li>
+          <li><a href="tel:180"><b>180</b><span>Ligue 180</span><small>violência contra a mulher</small></a></li>
+          <li><a href="tel:188"><b>188</b><span>CVV</span><small>apoio emocional</small></a></li>
+        </ul>
+        <div id="health"></div>
+      </section>
       <section class="card" id="events-card" hidden>
         <h2>Eventos e shows <span class="updated" id="updated-events"></span></h2>
         <ul class="list" id="events"></ul>
@@ -537,6 +563,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
   <a href="https://terrabrasilis.dpi.inpe.br/queimadas/" target="_blank" rel="noopener">INPE</a>,
   <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>,
   <a href="https://info.dengue.mat.br/" target="_blank" rel="noopener">InfoDengue</a>,
+  <a href="https://cnes.datasus.gov.br/" target="_blank" rel="noopener">CNES</a> (Ministério da Saúde),
   Waze, Google Notícias e BrasilAPI.</p></details>
 </footer>
 
@@ -1145,6 +1172,38 @@ async function loadDengue(){
   }catch(e){}
 }
 
+/* ---------------- health units (CNES, collected by GitHub Actions) ---------------- */
+const plainText = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function healthItem(u){
+  const tel = u.phone ? `<a class="call" href="tel:+55${u.phone.replace(/\D/g, "")}">Ligar ${escapeHtml(u.phone)}</a>` : "";
+  return `<li data-find="${escapeHtml(plainText([u.name, u.address, u.district].join(" ")))}"><b>${escapeHtml(u.name)}</b>
+    <div class="small muted">${escapeHtml(u.address)}${u.district ? " – " + escapeHtml(u.district) : ""}${u.hours && u.hours !== "24 horas" ? `<br>Atende: ${escapeHtml(u.hours)}` : ""}</div>
+    ${tel}${mapLink(u.name, u.address, u.district)}</li>`;
+}
+async function loadHealth(){
+  try{
+    const h = await loadData("health.json");
+    if(!h.clinics?.length) throw 0;
+    draw("#health", `<h3>Urgência, aberto 24 horas</h3>
+      <ul class="list">${h.urgent.map(healthItem).join("")}</ul>
+      <h3>Postos de saúde</h3>
+      <p class="small muted" style="margin:0">Para consulta, vacina e receita. Ligue antes para confirmar o horário e se é o posto da sua rua.</p>
+      <details><summary>Ver os ${h.clinics.length} postos</summary>
+        <label for="find-clinic">Digite o bairro ou a rua</label>
+        <input class="find" id="find-clinic" type="search" autocomplete="off">
+        <p class="small" id="find-none" role="status"></p>
+        <ul class="list" id="clinics">${h.clinics.map(healthItem).join("")}</ul>
+        <p class="small muted">Do cadastro do Ministério da Saúde (CNES). Só unidades que atendem pelo SUS.</p></details>`);
+  }catch(e){}
+}
+document.addEventListener("input", (ev) => {
+  if(ev.target.id !== "find-clinic") return;
+  const words = plainText(ev.target.value).split(/\s+/).filter(Boolean);
+  let found = 0;
+  document.querySelectorAll("#clinics li").forEach(li => { li.hidden = !words.every(w => li.dataset.find.includes(w)); if(!li.hidden) found++; });
+  $("#find-none").textContent = !words.length ? "" : found ? `${found} ${found > 1 ? "postos encontrados" : "posto encontrado"}` : "Nenhum posto com esse nome. Tente um bairro vizinho.";
+});
+
 /* ---------------- events (Sympla + city hall, collected by GitHub Actions; plus manual.json) ---------------- */
 const dayMonth = (iso) => noonOf(iso).toLocaleDateString(LOCALE, {day:"numeric", month:"short"}).replace(".", "");
 function eventWhen(e, today){
@@ -1449,6 +1508,7 @@ const CLICKS = [
   ["#events a, #summary-events a", "clique-evento"],
   ["#news a, #news-rest a, #tile-news a", "clique-noticia"],
   ["#contests a, #contests-rest a, #summary-contests a", "clique-concurso"],
+  ["#card-health a[href^='tel:']", "clique-ligar"],
   ["footer a[target]", "clique-fonte-dados"],
   [".tile", null],  // summary lines: named by their data-count
 ];
@@ -1465,7 +1525,7 @@ document.addEventListener("click", (ev) => {
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
   loadWeather().then(loadAirQuality);
-  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents(); loadContests();
+  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents(); loadContests(); loadHealth();
 }
 setMoreLabel("#today-more", "Ver mais: ar, queimadas e feriado");
 manualLoaded = loadManual();

@@ -16,6 +16,7 @@ Sources:
   - Sympla ........ shows and paid events listed in the city
   - Prefeitura .... free events announced on the city hall website
   - Querido Diário  public job contests (concursos) in the city's official gazette
+  - CNES .......... public health units: clinics, UPAs and 24-hour hospitals (Ministry of Health)
   - Open-Meteo .... 7-day forecast, for the static previsao.html page
                     (the main page fetches the weather itself, in the browser)
 
@@ -935,6 +936,77 @@ def collect_contests():
             "gazettes_read": sorted(read)}
 
 
+# ---------------------------------------------------------------- health units (CNES)
+CNES_API = "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos"
+CNES_CLINIC, CNES_HOSPITAL, CNES_URGENT = 2, 5, 73   # type codes: UBS/ESF, general hospital, UPA
+CNES_PAGE = 20   # the most the API returns per call
+# The names people use, where the registry's official one is long or abbreviated
+HEALTH_NAMES = {
+    2688433: "Santa Casa de Bragança Paulista", 2704900: "Hospital Universitário São Francisco",
+    7463030: "UPA Vila Davi", 9439897: "UPA Bom Jesus", 2688301: "Centro de Saúde Dr. Lourenço Quilicci",
+    3403904: "Saada Nader Abi Chedid (CDHU)",
+}
+# The registry writes everything in capitals without accents
+ACCENTS = {"agua": "água", "aguas": "águas", "sao": "são", "joao": "João", "jose": "José", "mae": "mãe",
+           "nucleo": "núcleo", "hipica": "hípica", "padre": "padre", "praca": "praça", "capitao": "capitão",
+           "sebastiao": "Sebastião", "cicero": "Cícero", "estevao": "Estêvão", "maximo": "Máximo",
+           "lourenco": "Lourenço", "izaias": "Izaías", "teofilo": "Teófilo", "goncalves": "Gonçalves",
+           "universitaria": "universitária", "cristovao": "Cristóvão", "av": "avenida", "jd": "jardim",
+           "res": "residencial", "cel": "coronel", "s/n": "s/n", "i": "I", "ii": "II", "iii": "III"}
+
+
+def registry_case(s):
+    """'AV JOAO RUBENS VALLE' -> 'Avenida João Rubens Valle'."""
+    words = [ACCENTS.get(w, w) for w in normalize(s).split()]
+    return " ".join(w if (i and w in SMALL_WORDS) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+
+
+def registry_phone(raw):
+    """'11 24901131', '4035-1669' or '(11)40355040' -> '(11) 4035-5040'."""
+    d = re.sub(r"\D", "", raw or "")
+    d = "11" + d if len(d) in (8, 9) else d
+    return f"({d[:2]}) {d[2:-4]}-{d[-4:]}" if len(d) in (10, 11) else ""
+
+
+def cnes_units(kind):
+    """Active units of one type that serve the public system (SUS)."""
+    units, offset = [], 0
+    while True:
+        page = json.loads(fetch(f"{CNES_API}?codigo_municipio={IBGE_CODE[:6]}&status=1&limit={CNES_PAGE}"
+                                f"&offset={offset}&codigo_tipo_unidade={kind}"))["estabelecimentos"]
+        units += page
+        if len(page) < CNES_PAGE:
+            return [u for u in units if u.get("estabelecimento_faz_atendimento_ambulatorial_sus") == "SIM"]
+        offset += CNES_PAGE
+
+
+def health_unit(u):
+    shift = normalize(u.get("descricao_turno_atendimento"))
+    district = (u.get("bairro_estabelecimento") or "").strip()
+    number = (u.get("numero_estabelecimento") or "").strip()
+    name = re.sub(r"^(ESF|UBS)\s+", "", u["nome_fantasia"])
+    return {
+        "name": HEALTH_NAMES.get(u["codigo_cnes"]) or registry_case(name),
+        "address": registry_case(u["endereco_estabelecimento"])
+                   + (f", {number}" if number and normalize(number) != "s/n" else ", s/n"),
+        # The registry cuts districts at 20 characters: better none than "Jardim Comendador Ca"
+        "district": registry_case(district) if len(district) < 19 else "",
+        "phone": registry_phone(u.get("numero_telefone_estabelecimento")),
+        "hours": "24 horas" if "24 horas" in shift else "manhã, tarde e noite" if "noite" in shift
+                 else "manhã e tarde" if "tarde" in shift else "",
+    }
+
+
+def collect_health():
+    clinics = [health_unit(u) for u in cnes_units(CNES_CLINIC)]
+    urgent = [health_unit(u) for kind in (CNES_URGENT, CNES_HOSPITAL) for u in cnes_units(kind)]
+    urgent = [u for u in urgent if u["hours"] == "24 horas"]
+    if len(clinics) < 10 or not urgent:   # a partial answer must not replace the good list
+        raise RuntimeError(f"CNES returned only {len(clinics)} clinics and {len(urgent)} 24-hour units")
+    return {"urgent": urgent, "clinics": sorted(clinics, key=lambda u: normalize(u["name"]))}
+
+
+
 # ---------------------------------------------------------------- main
 COLLECTORS = {
     "reservoir": ("reservoir.json", collect_reservoir),
@@ -946,9 +1018,10 @@ COLLECTORS = {
     "events": ("events.json", collect_events),
     "forecast": ("forecast.json", collect_forecast),
     "contests": ("contests.json", collect_contests),
+    "health": ("health.json", collect_health),
 }
 # Slow-changing sources are downloaded only every few hours (keep these >= HEARTBEAT_HOURS)
-MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3, "contests": 3}
+MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3, "contests": 3, "health": 168}
 
 
 def updated_recently(filename, hours):
