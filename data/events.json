@@ -47,7 +47,7 @@
    "start": "2026-12-19",
    "end": "2026-12-20",
    "time": null,
-   "price": 88.0,
+   "price": 77.0,
    "free": false
   },
   {
@@ -77,7 +77,7 @@
    "start": "2026-12-20",
    "end": "2026-12-20",
    "time": "08:30",
-   "price": null,
+   "price": 33.99,
    "free": false
   },
   {
@@ -127,7 +127,7 @@
    "start": "2026-12-31",
    "end": "2027-01-01",
    "time": null,
-   "price": 550.0,
+   "price": 660.0,
    "free": false
   },
   {
@@ -244,5 +244,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-18T14:07-03:00"
+ "updated_at": "2026-12-18T17:07-03:00"
 }
