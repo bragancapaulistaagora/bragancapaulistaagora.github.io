@@ -213,6 +213,16 @@
   {
    "source": "prefeitura",
    "via": "google-news",
+   "name": "Parada de Natal 2026 promete encantar a população e movimentar as ruas de Bragança Paulista nesta quarta-feira (23)",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQdDBjNk10UXFsYVNmV1hGYXRtRlV6Nm50VkFtek5keGFNWlI2Szg0a3ZfMTNMcUlRaTJmNkNtMFQ0amNkMHRKM0NoSVRYYzJwZlBfLVFMNmNWUE9DMmJ5aFJrRWhQZHVzTkd4VUZYZFM2OVRyU21IaWo2V2hCNTlQMWk1T0tVbGdzcXFxNlhGRzJaaTJpSzI0bTZadWU3S29rSjE3WWxKelJLcGRoeFRDOXhmcXc5LWE5ZUdsVEdwRzVVMGtiZUhrVXVOYzdvTzUyX3VWU0dWNy1wTXlYMTdKb21kMmNwaDFqY0RWcWtDWE53bnc?oc=5",
+   "start": null,
+   "end": null,
+   "posted": "2026-12-18",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "via": "google-news",
    "name": "Final do Festival Batalha das Violas será realizada nesta quinta-feira na Feira Noturna",
    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQQW51cDlUOEY1N3JuMUtxbFBmSUJLUVBZLU0wSFZDMEtreVR3NmJ0N0s1eTlFUnZBdlhUMk1hbDRRRHBUR0hqM0YyeC1FcFRxSkVFM29KcFZGTDB6TlFBTDJHYkJuTld0SG5MOHV1Uk5oRUN4eGRUeDBGQXpSb3ZvaS1pa1lhUnhFMnNUbnZWRHpjMjNhWHV2Y3lrd0IyNnFVeF9RS1hoUndyUjVfTVVYUUMxT2g4T2xmM0R4X2wtak9ER242dFEzRjN4MlV0Q0VR?oc=5",
    "start": null,
@@ -244,5 +254,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-18T17:07-03:00"
+ "updated_at": "2026-12-18T20:07-03:00"
 }
