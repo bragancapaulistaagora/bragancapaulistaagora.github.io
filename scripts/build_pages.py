@@ -132,7 +132,7 @@ def fuel_page():
     if gas and ethanol:
         ratio = ethanol["avg"] / gas["avg"]
         lead.append(f"O etanol está a {num(ratio * 100, 0)}% do preço da gasolina: "
-                    f"{'compensa abastecer com etanol' if ratio <= 0.7 else 'a gasolina compensa mais'} (regra dos 70%). "
+                    f"{'na média, o etanol rende mais por real' if ratio <= 0.7 else 'na média, a gasolina rende mais por real'} (regra dos 70%). "
                     f"O etanol mais barato é {brl(ethanol['min'])}, no {e(ethanol['stations'][0]['name'])}.")
 
     summary = "".join(
@@ -148,6 +148,8 @@ def fuel_page():
         sections.append(f"<h2>{e(FUEL_NAMES.get(p['product'], p['product']))} em Bragança Paulista</h2>"
                         f"<table><tr><th class='r'>Preço</th><th>Posto</th><th>Endereço</th></tr>{rows}</table>")
     body = (f"<p class='lead'>{' '.join(lead)}</p>"
+            f"<p class='muted'><b>Não é recomendação.</b> Mostramos os preços da pesquisa da ANP, do menor para o maior, "
+            f"e não temos ligação com nenhum posto ou revenda.</p>"
             f"<p><a class='btn' href='./#transito'>Ver o painel ao vivo</a></p>"
             f"<h2>Resumo por combustível</h2><table><tr><th>Combustível</th><th class='r'>Menor</th><th class='r'>Média</th>"
             f"<th class='r'>Maior</th><th class='r'>Na semana</th></tr>{summary}</table>"

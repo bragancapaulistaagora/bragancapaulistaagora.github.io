@@ -216,6 +216,9 @@ table.fuel tr:last-child td{border-bottom:0}
 table.fuel td.r{text-align:right;white-space:nowrap}
 .cheapest{font-size:.75rem;color:var(--ok)}
 /* which fuel pays off: the answer people come for, so it opens the card */
+/* prices are survey data, not advice: said at the top of the fuel and cooking gas cards */
+.not-advice{margin:0 0 12px;font-size:.8125rem;color:var(--muted)}
+.not-advice b{color:var(--ink)}
 .verdict{border-left:3px solid var(--ok);padding:2px 0 2px 12px;margin:0 0 12px}
 .verdict b{display:block;font-size:1.25rem;font-weight:700;color:var(--ok)}
 details summary{cursor:pointer;color:var(--brand2);font-size:.8125rem;margin-top:8px}
@@ -359,6 +362,8 @@ footer .emergency a{color:var(--ink);font-weight:700}
           <li><a class="tile" href="#tempo" data-card="card-hours" data-count="atalho-chuva-hoje"><span class="tile-label">Chuva hoje</span><div id="tile-rain"><b>--</b></div></a></li>
           <li><a class="tile" href="#agua" data-card="card-reservoir" data-count="atalho-represa"><span class="tile-label">Represa</span><div id="tile-reservoir"><b>--</b><small>aguardando coleta</small></div></a></li>
           <li><a class="tile" href="#transito" data-card="card-fuel" data-count="atalho-gasolina-mais-barata"><span class="tile-label">Gasolina</span><div id="tile-fuel"><b>--</b><small>aguardando coleta</small></div></a></li>
+          <li id="row-gas" hidden><a class="tile" href="#cidade" data-card="gas-card" data-count="atalho-gas"><span class="tile-label">Gás</span><div id="tile-gas"><b>--</b></div></a></li>
+          <li id="row-air" hidden><a class="tile" href="#tempo" data-card="card-air" data-count="atalho-ar"><span class="tile-label">Ar</span><div id="tile-air"><b>--</b></div></a></li>
           <li><a class="tile" href="#agua" data-card="card-fires" data-count="atalho-queimadas-2-dias"><span class="tile-label">Queimadas</span><div id="tile-fires"><b>--</b><small>aguardando coleta</small></div></a></li>
           <li><a class="tile" href="#cidade" data-card="card-dengue" data-count="atalho-dengue"><span class="tile-label">Dengue</span><div id="tile-dengue"><b>--</b><small>aguardando coleta</small></div></a></li>
           <li><a class="tile" href="#cidade" data-card="card-calendar" data-count="atalho-próximo-feriado"><span class="tile-label">Feriado</span><div id="tile-holiday"><b>--</b></div></a></li>
@@ -369,6 +374,10 @@ footer .emergency a{color:var(--ink);font-weight:700}
         <section class="card" id="summary-events-card" hidden>
           <h2>Próximos eventos <a class="more" href="#cidade" data-card="events-card">Ver agenda</a></h2>
           <ul class="list" id="summary-events"></ul>
+        </section>
+        <section class="card" id="summary-contests-card" hidden>
+          <h2>Concursos da prefeitura <a class="more" href="#cidade" data-card="card-contests">Ver todos</a></h2>
+          <ul class="list" id="summary-contests"></ul>
         </section>
         <section class="card">
           <h2>Últimas da cidade <a class="more" href="#cidade" data-card="card-news">Ver todas</a></h2>
@@ -399,7 +408,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
         <div class="map" id="radar" role="region" aria-label="Mapa do radar de chuva"></div>
         <div class="radar-controls"><button class="btn ghost" id="radar-play" type="button">Animar</button><span class="muted" id="radar-time"></span></div>
       </section>
-      <section class="card">
+      <section class="card" id="card-air">
         <h2>Ar e sol <span class="updated">estimativa</span></h2>
         <div id="air"><span class="skeleton">Carregando…</span></div>
       </section>
@@ -501,6 +510,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
     <li><a href="sobre.html">Sobre</a></li>
     <li><a href="privacidade.html">Política de privacidade</a></li>
   </ul></nav>
+  <p>Postos, revendas de gás, eventos e outros nomes que aparecem aqui vêm de fontes públicas. Não são recomendação nem indicação do site.</p>
   <p>Site independente, sem vínculo com a prefeitura ou órgãos públicos. Dados de
   <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>,
   <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>,
@@ -755,6 +765,10 @@ async function loadAirQuality(){
       : aqi <= 150 ? ["Ruim p/ sensíveis", "#e67e22"]
       : aqi <= 200 ? ["Ruim", "var(--bad)"]
       : ["Muito ruim", "#7d3c98"];
+    if(aqi != null){
+      $("#row-air").hidden = false;
+      setTile("tile-air", label, `Qualidade do ar estimada, índice ${aqi} (quanto menor, melhor)`);
+    }
     const uv = d.current.uv_index ?? uvNow.current;
     $("#air").innerHTML = `<div class="two">
       <div class="mini"><span class="small muted">Qualidade do ar</span><b style="color:${color}">${label}</b><span class="small muted">índice ${aqi ?? "--"} (quanto menor, melhor)</span></div>
@@ -913,6 +927,7 @@ function sparkline(series){
 /* ---------------- fuel prices (ANP, collected by GitHub Actions) ---------------- */
 const FUEL_NAMES = {"GASOLINA":"Gasolina comum","GASOLINA ADITIVADA":"Gasolina aditivada","ETANOL":"Etanol","DIESEL S10":"Diesel S10","DIESEL S500":"Diesel S500","GNV":"GNV"};
 const COOKING_GAS = "GLP";   // ANP surveys cooking gas in the same sheet; it has its own card
+const notAdvice = (who) => `<p class="not-advice"><b>Não é recomendação.</b> Mostramos os preços da pesquisa da ANP, do menor para o maior, e não temos ligação com ${who}.</p>`;
 // Older collections may still use the raw ANP names
 const FUEL_ALIASES = {"GASOLINA COMUM":"GASOLINA", "DIESEL":"DIESEL S500"};
 const fuelName = (p) => escapeHtml(FUEL_NAMES[p] || p);
@@ -941,7 +956,7 @@ async function loadFuel(){
     const ratio = gas && ethanol ? ethanol.avg / gas.avg : null;
     const ethanolPays = ratio != null && ratio <= 0.7;   // the classic 70% rule
     const comparison = ratio == null ? "" :
-      `<div class="verdict"><b>${ethanolPays ? "Compensa abastecer com etanol" : "A gasolina compensa mais que o etanol"}</b>
+      `<div class="verdict"><b>${ethanolPays ? "Na média, o etanol rende mais por real" : "Na média, a gasolina rende mais por real"}</b>
         <span class="small muted">O etanol custa ${fmt(ratio * 100, 0)}% do preço da gasolina; ele vale a pena quando custa até 70%.</span></div>`;
 
     const best = [gas, ethanol].filter(Boolean).map(p => {
@@ -951,7 +966,7 @@ async function loadFuel(){
         ${saving >= 0.01 ? `<span class="small" style="color:var(--ok);display:block">${brl(saving)} abaixo da média da cidade</span>` : ""}
         <span class="small">${escapeHtml(s.name)}</span><span class="small muted" style="display:block">${escapeHtml(s.address)}${s.district ? " – " + escapeHtml(s.district) : ""}${mapLink(s.name, s.address, s.district)}</span></div>`;
     }).join("");
-    $("#fuel").innerHTML = comparison + (best ? `<div class="two" style="margin-bottom:10px">${best}</div>` : "") + `<table class="fuel">${f.products.map(p => `
+    $("#fuel").innerHTML = notAdvice("nenhum posto") + comparison + (best ? `<div class="two" style="margin-bottom:10px">${best}</div>` : "") + `<table class="fuel">${f.products.map(p => `
       <tr><td><b>${fuelName(p.product)}</b><div class="cheapest">mais barato: ${escapeHtml(p.stations[0].name)}, ${brl(p.min)}</div></td>
       <td class="r"><b>${brl(p.avg)}</b><div class="small muted">média de ${p.count} postos</div>${fuelChange(p)}</td></tr>`).join("")}</table>
       ${f.products.some(p => p.prev_avg != null) && f.prev_week ? `<p class="small muted" style="margin:6px 0 0">As setas mostram quanto a média subiu ou caiu desde a pesquisa de ${escapeHtml(f.prev_week)}.</p>` : ""}
@@ -964,7 +979,7 @@ async function loadFuel(){
     if(gas){
       const cheapest = gas.stations[0];
       setTile("tile-fuel", brl(gas.min),
-        `Mais barata em ${escapeHtml(cheapest.name)}, preço de ${escapeHtml(cheapest.date)}${ratio != null ? `<br>${ethanolPays ? "Etanol compensa mais" : "Gasolina compensa mais que etanol"}` : ""}${gas.prev_avg != null ? "<br>Média " + fuelChange(gas, true) : ""}`);
+        `Menor preço na pesquisa da ANP: ${escapeHtml(cheapest.name)}, em ${escapeHtml(cheapest.date)}${ratio != null ? `<br>${ethanolPays ? "Etanol rende mais por real" : "Gasolina rende mais por real"}` : ""}${gas.prev_avg != null ? "<br>Média " + fuelChange(gas, true) : ""}`);
     }
   }catch(e){}
 }
@@ -972,8 +987,10 @@ async function loadFuel(){
 function renderCookingGas(gas, survey){
   if(!gas) return;
   $("#gas-card").hidden = false;
+  $("#row-gas").hidden = false;
+  setTile("tile-gas", brl(gas.min), `Botijão de 13 kg, menor preço na pesquisa da ANP<br>Média da cidade: ${brl(gas.avg)}`);
   $("#updated-gas").textContent = survey.week ? `pesquisa ANP ${survey.week}` : "";
-  $("#gas").innerHTML = `<div class="two">
+  $("#gas").innerHTML = notAdvice("nenhuma revenda") + `<div class="two">
       <div class="mini"><span class="small muted">Mais barato</span><b>${brl(gas.min)}</b><span class="small muted">${escapeHtml(gas.stations[0].name)}</span></div>
       <div class="mini"><span class="small muted">Média</span><b>${brl(gas.avg)}</b><span class="small muted">${gas.count} revendas pesquisadas</span></div>
     </div>
@@ -1189,6 +1206,10 @@ async function loadContests(){
     $("#contests-more").hidden = !rest.length;
     setMoreLabel("#contests-more", `Ver mais ${rest.length} publicações`);
     $("#card-contests").hidden = false;
+    // Summary: only what still has time to act on; the card goes away when nothing is open
+    const current = all.filter(n => (!n.deadline || n.deadline >= today) && rank(n) < 2);
+    $("#summary-contests").innerHTML = current.slice(0, 3).map(n => contestItem(n, today)).join("");
+    $("#summary-contests-card").hidden = !current.length;
     setUpdated("updated-contests", timeAgo(d.updated_at), d.updated_at, 24);
   }catch(e){}
 }
@@ -1378,6 +1399,7 @@ const CLICKS = [
   ["#share", "clique-compartilhar"],
   ["#events a, #summary-events a", "clique-evento"],
   ["#news a, #tile-news a", "clique-noticia"],
+  ["#contests a, #contests-rest a, #summary-contests a", "clique-concurso"],
   ["footer a[target]", "clique-fonte-dados"],
   [".tile", null],  // summary lines: named by their data-count
 ];
