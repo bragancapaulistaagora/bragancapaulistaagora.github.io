@@ -21,26 +21,6 @@
    "free": true
   },
   {
-   "source": "prefeitura",
-   "name": "Exposição da Graphis Escola de Desenho celebra a arte, a criatividade e o talento no Centro Cultural Prefeito Jesus Adib Abi Chedid",
-   "summary": "Mostra reúne trabalhos dos alunos e apresenta uma homenagem especial à artista japonesa Yayoi Kusama. A visitação é gratuita e aberta à população, de 12 a 18 de dezembro, no Centro Cultural.",
-   "link": "https://www.braganca.sp.gov.br/eventos/cultural/exposicao-da-graphis-escola-de-desenho-celebra-a-arte-a-criatividade-e-o-talento-no-centro-cultural-prefeito-jesus-adib-abi-chedid",
-   "start": "2026-12-12",
-   "end": "2026-12-18",
-   "posted": "2026-12-04",
-   "free": true
-  },
-  {
-   "source": "prefeitura",
-   "name": "Mini Cidade do Trânsito terá programação especial de Natal no dia 18 de dezembro",
-   "summary": "Espaço estará aberto ao público das 15h às 21h; nos demais dias, funcionamento segue normalmente com as atividades educativas.",
-   "link": "https://www.braganca.sp.gov.br/eventos/cultural/mini-cidade-do-transito-tera-programacao-especial-de-natal-no-dia-18-de-dezembro",
-   "start": "2026-12-18",
-   "end": "2026-12-18",
-   "posted": "2026-12-11",
-   "free": true
-  },
-  {
    "source": "sympla",
    "name": "Baile do Busca especial de Natal",
    "link": "https://www.sympla.com.br/evento/baile-do-busca-especial-de-natal/3631713",
@@ -213,31 +193,11 @@
   {
    "source": "prefeitura",
    "via": "google-news",
-   "name": "Parada de Natal 2026 promete encantar a população e movimentar as ruas de Bragança Paulista nesta quarta-feira (23)",
-   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQdDBjNk10UXFsYVNmV1hGYXRtRlV6Nm50VkFtek5keGFNWlI2Szg0a3ZfMTNMcUlRaTJmNkNtMFQ0amNkMHRKM0NoSVRYYzJwZlBfLVFMNmNWUE9DMmJ5aFJrRWhQZHVzTkd4VUZYZFM2OVRyU21IaWo2V2hCNTlQMWk1T0tVbGdzcXFxNlhGRzJaaTJpSzI0bTZadWU3S29rSjE3WWxKelJLcGRoeFRDOXhmcXc5LWE5ZUdsVEdwRzVVMGtiZUhrVXVOYzdvTzUyX3VWU0dWNy1wTXlYMTdKb21kMmNwaDFqY0RWcWtDWE53bnc?oc=5",
-   "start": null,
-   "end": null,
-   "posted": "2026-12-18",
-   "free": true
-  },
-  {
-   "source": "prefeitura",
-   "via": "google-news",
    "name": "Final do Festival Batalha das Violas será realizada nesta quinta-feira na Feira Noturna",
    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQQW51cDlUOEY1N3JuMUtxbFBmSUJLUVBZLU0wSFZDMEtreVR3NmJ0N0s1eTlFUnZBdlhUMk1hbDRRRHBUR0hqM0YyeC1FcFRxSkVFM29KcFZGTDB6TlFBTDJHYkJuTld0SG5MOHV1Uk5oRUN4eGRUeDBGQXpSb3ZvaS1pa1lhUnhFMnNUbnZWRHpjMjNhWHV2Y3lrd0IyNnFVeF9RS1hoUndyUjVfTVVYUUMxT2g4T2xmM0R4X2wtak9ER242dFEzRjN4MlV0Q0VR?oc=5",
    "start": null,
    "end": null,
    "posted": "2026-12-16",
-   "free": true
-  },
-  {
-   "source": "prefeitura",
-   "via": "google-news",
-   "name": "Passeio Ciclístico Iluminado da Zona Norte terá novo local de concentração",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPY0ZobzRvUnowcHRkWXlQYXFiZDg5QTNVLTZMZEVBTUk1a2w1RHVKZE44dHBMQnFQZkRtazEyc1lKVmc5TE1CN0dIbi1WaDA1aVRseTRpV1BnVnljT1NaZG81OXpSMFVWMVpEZlJqN0YzTnBFR0JHajNTTWxCMlItLWFBRnRkOU5qQ3o1aWVTaWMxaUZscEZNbnVHTFRTMEZvWWQwR3BmMXAtS3VFNHJ5VmtaTUhlOXAxVjdhdFVVVXc?oc=5",
-   "start": null,
-   "end": null,
-   "posted": "2026-12-15",
    "free": true
   },
   {
@@ -254,5 +214,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-18T23:09-03:00"
+ "updated_at": "2026-12-19T02:37-03:00"
 }
