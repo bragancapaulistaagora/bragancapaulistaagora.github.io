@@ -199,20 +199,10 @@
    "end": null,
    "posted": "2026-12-16",
    "free": true
-  },
-  {
-   "source": "prefeitura",
-   "via": "google-news",
-   "name": "Bragança Paulista celebra 263 anos de história com grande festa, música e valorização da cultura, do turismo e do comércio local",
-   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQcmxCc0VOQnpPOXkwSUV3WjFtdHZPSEo1WkdTLTg3MWZwX2lfbUxhdWJSWDBJc3pvbG44U3hIZWFiajBqNGdGUVQwUEJkRmlnc2k2bjgwRF9fdDJkcVpaZmo4OVliUjlXMk9wYVRmQ0Rtak9ickc5WkV0Y3MxcW9jUFp3MHptLURDeTVtY3laYzZnNld1RUwtbl82VjlLQVhRaVBxTzBLVlZkNWxTemNzaTdGQl83YXpEWnZlLVROelNTSV80TkJVNDhENkNNSy1fdi16alRHeDFsR3g0SmlvLXZfWjhkVEtOMlVsN2EwZWlyMENtMWVUbzdVX1UzTDA4WlphNA?oc=5",
-   "start": null,
-   "end": null,
-   "posted": "2026-12-14",
-   "free": true
   }
  ],
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-19T11:39-03:00"
+ "updated_at": "2026-12-19T15:07-03:00"
 }
