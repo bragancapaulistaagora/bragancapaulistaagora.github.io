@@ -27,17 +27,7 @@
    "start": "2026-12-19",
    "end": "2026-12-20",
    "time": null,
-   "price": 77.0,
-   "free": false
-  },
-  {
-   "source": "sympla",
-   "name": "3º Espetáculo de Encerramento  Escola Fagundes",
-   "link": "https://www.sympla.com.br/evento/3o-espetaculo-de-encerramento-escola-fagundes/3630072",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "time": "10:00",
-   "price": 43.99,
+   "price": 88.0,
    "free": false
   },
   {
@@ -204,5 +194,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-19T15:07-03:00"
+ "updated_at": "2026-12-19T18:07-03:00"
 }
