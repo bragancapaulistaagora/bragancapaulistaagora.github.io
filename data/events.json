@@ -22,16 +22,6 @@
   },
   {
    "source": "sympla",
-   "name": "Baile do Busca especial de Natal",
-   "link": "https://www.sympla.com.br/evento/baile-do-busca-especial-de-natal/3631713",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "time": null,
-   "price": null,
-   "free": false
-  },
-  {
-   "source": "sympla",
    "name": "HIGGY EXPERIENCE - EDIÇÃO HYROX - Higgy Girls Club X FPS Centro de Treinamento Híbrido",
    "link": "https://www.sympla.com.br/evento/higgy-experience-edicao-hyrox-higgy-girls-club-x-fps-centro-de-treinamento-hibrido/3674773",
    "start": "2026-12-20",
@@ -194,5 +184,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-20T03:37-03:00"
+ "updated_at": "2026-12-20T06:37-03:00"
 }
