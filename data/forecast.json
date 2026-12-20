@@ -1,49 +1,37 @@
 {
  "days": [
   {
-   "date": "2026-12-19",
-   "code": 96,
-   "max": 28,
-   "min": 20,
-   "rain_mm": 14.8,
-   "rain_chance": 100,
-   "wind_kmh": 27,
-   "uv": 10,
-   "sunrise": "05:16",
-   "sunset": "18:49"
-  },
-  {
    "date": "2026-12-20",
    "code": 95,
-   "max": 29,
-   "min": 20,
-   "rain_mm": 5.8,
-   "rain_chance": 93,
-   "wind_kmh": 21,
+   "max": 28,
+   "min": 19,
+   "rain_mm": 10.1,
+   "rain_chance": 96,
+   "wind_kmh": 20,
    "uv": 9,
    "sunrise": "05:17",
    "sunset": "18:50"
   },
   {
    "date": "2026-12-21",
-   "code": 95,
+   "code": 51,
    "max": 30,
    "min": 19,
-   "rain_mm": 3.2,
+   "rain_mm": 0.8,
    "rain_chance": 73,
-   "wind_kmh": 9,
+   "wind_kmh": 10,
    "uv": 10,
    "sunrise": "05:17",
    "sunset": "18:50"
   },
   {
    "date": "2026-12-22",
-   "code": 96,
+   "code": 95,
    "max": 30,
    "min": 20,
-   "rain_mm": 3.9,
-   "rain_chance": 59,
-   "wind_kmh": 12,
+   "rain_mm": 1.4,
+   "rain_chance": 64,
+   "wind_kmh": 13,
    "uv": 10,
    "sunrise": "05:18",
    "sunset": "18:51"
@@ -53,9 +41,9 @@
    "code": 51,
    "max": 31,
    "min": 20,
-   "rain_mm": 0.3,
-   "rain_chance": 52,
-   "wind_kmh": 16,
+   "rain_mm": 0.9,
+   "rain_chance": 40,
+   "wind_kmh": 13,
    "uv": 10,
    "sunrise": "05:18",
    "sunset": "18:51"
@@ -63,11 +51,11 @@
   {
    "date": "2026-12-24",
    "code": 51,
-   "max": 31,
+   "max": 32,
    "min": 21,
-   "rain_mm": 3.3,
+   "rain_mm": 0.9,
    "rain_chance": 60,
-   "wind_kmh": 12,
+   "wind_kmh": 14,
    "uv": 10,
    "sunrise": "05:19",
    "sunset": "18:52"
@@ -76,14 +64,26 @@
    "date": "2026-12-25",
    "code": 95,
    "max": 32,
-   "min": 19,
-   "rain_mm": 3.6,
+   "min": 20,
+   "rain_mm": 3.3,
    "rain_chance": 42,
-   "wind_kmh": 9,
+   "wind_kmh": 14,
    "uv": 10,
    "sunrise": "05:19",
    "sunset": "18:52"
+  },
+  {
+   "date": "2026-12-26",
+   "code": 51,
+   "max": 32,
+   "min": 20,
+   "rain_mm": 1.8,
+   "rain_chance": 34,
+   "wind_kmh": 14,
+   "uv": 11,
+   "sunrise": "05:20",
+   "sunset": "18:52"
   }
  ],
- "updated_at": "2026-12-19T21:08-03:00"
+ "updated_at": "2026-12-20T00:09-03:00"
 }
