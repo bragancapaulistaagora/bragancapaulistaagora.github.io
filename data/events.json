@@ -37,7 +37,7 @@
    "start": "2026-12-19",
    "end": "2026-12-19",
    "time": "21:00",
-   "price": 70.0,
+   "price": 90.0,
    "free": false
   },
   {
@@ -183,6 +183,16 @@
   {
    "source": "prefeitura",
    "via": "google-news",
+   "name": "Natal In Concert promete emocionar o público com um grande espetáculo de música, dança, circo e tecnologia no Lago do Taboão",
+   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTFNReVdRa1hVVkhIUTdEZzMzV1ZKbHdtOHJYa3NqRnI4TUlVSHNNc0tRd1ExMmhaNmhvUVpiVXpNVTdZa2MtUnR4dzRXQWJlSFhCcTE5T3dZQjE5SU55UXNJdG9xUGNCakRDbVBVZ2Q0Y24tX3k5N0pfZHRaU0x0SU50Z1hza3Q5TTJWWFlxUDk0Z3YyVGlWNGZfWmtZdjBtM0UxcHEwU0lDV2JtN2hGOHdiSVhjU3hCVzRYRFVJWVRBSE9HTU1mRTBzRnVheE5LUmpIQm9xY3pVcm1qcDRWSDFsVmJESWx4UDhNUng2cDQ4WUY2NWYwVVB5R2tPeWhVc1E?oc=5",
+   "start": null,
+   "end": null,
+   "posted": "2026-12-19",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "via": "google-news",
    "name": "Final do Festival Batalha das Violas será realizada nesta quinta-feira na Feira Noturna",
    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQQW51cDlUOEY1N3JuMUtxbFBmSUJLUVBZLU0wSFZDMEtreVR3NmJ0N0s1eTlFUnZBdlhUMk1hbDRRRHBUR0hqM0YyeC1FcFRxSkVFM29KcFZGTDB6TlFBTDJHYkJuTld0SG5MOHV1Uk5oRUN4eGRUeDBGQXpSb3ZvaS1pa1lhUnhFMnNUbnZWRHpjMjNhWHV2Y3lrd0IyNnFVeF9RS1hoUndyUjVfTVVYUUMxT2g4T2xmM0R4X2wtak9ER242dFEzRjN4MlV0Q0VR?oc=5",
    "start": null,
@@ -194,5 +204,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-19T18:07-03:00"
+ "updated_at": "2026-12-19T21:08-03:00"
 }
