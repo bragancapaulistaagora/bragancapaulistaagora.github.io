@@ -149,20 +149,10 @@
    "end": null,
    "posted": "2026-12-19",
    "free": true
-  },
-  {
-   "source": "prefeitura",
-   "via": "google-news",
-   "name": "Final do Festival Batalha das Violas será realizada nesta quinta-feira na Feira Noturna",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQQW51cDlUOEY1N3JuMUtxbFBmSUJLUVBZLU0wSFZDMEtreVR3NmJ0N0s1eTlFUnZBdlhUMk1hbDRRRHBUR0hqM0YyeC1FcFRxSkVFM29KcFZGTDB6TlFBTDJHYkJuTld0SG5MOHV1Uk5oRUN4eGRUeDBGQXpSb3ZvaS1pa1lhUnhFMnNUbnZWRHpjMjNhWHV2Y3lrd0IyNnFVeF9RS1hoUndyUjVfTVVYUUMxT2g4T2xmM0R4X2wtak9ER242dFEzRjN4MlV0Q0VR?oc=5",
-   "start": null,
-   "end": null,
-   "posted": "2026-12-16",
-   "free": true
   }
  ],
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-20T13:07-03:00"
+ "updated_at": "2026-12-20T16:07-03:00"
 }
