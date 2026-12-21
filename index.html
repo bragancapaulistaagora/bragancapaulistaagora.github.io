@@ -1494,13 +1494,21 @@ $("#share").addEventListener("click", async () => {
     const addIco = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>`;
     const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\//.test(ua);   // in-app browsers can't add to the home screen
     const otherBrowser = /CriOS|FxiOS|EdgiOS/.test(ua);
+    // Safari 26 (iOS 26) hides Share inside the ☰ menu in the address bar.
+    // Its user agent keeps an old iOS number, so read the Safari "Version/".
+    const safariVer = parseInt((ua.match(/Version\/(\d+)/) || [])[1] || "0", 10);
+    const menuIco = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>`;
     const steps = [];
     if(inApp) steps.push(`Toque em <b>•••</b> no canto da tela e escolha <b>Abrir no navegador</b> (Safari).`);
     steps.push(otherBrowser
       ? `Toque no botão <b>Compartilhar</b> ${shareIco} ao lado do endereço do site, no alto da tela.`
-      : `Toque no botão <b>Compartilhar</b> ${shareIco} na barra do Safari. Se não aparecer, toque antes em <b>•••</b>.`);
+      : safariVer >= 26
+        ? `Toque no ícone ${menuIco} dentro da barra do endereço e depois em <b>Compartilhar</b> ${shareIco}.`
+        : `Toque no botão <b>Compartilhar</b> ${shareIco} na barra do Safari. Se não aparecer, toque no ícone ${menuIco} ou em <b>•••</b> ao lado do endereço.`);
     steps.push(`Desça a lista e toque em <b>Adicionar à Tela de Início</b> ${addIco}. Se não achar, toque em <b>Mais</b> ou <b>Editar Ações</b>.`);
-    steps.push(`Toque em <b>Adicionar</b>. Pronto: o ícone fica junto dos seus apps e abre direto, em tela cheia.`);
+    steps.push(safariVer >= 26 && !otherBrowser
+      ? `Deixe <b>Abrir como App Web</b> ligado e toque em <b>Adicionar</b>. Pronto: o ícone fica junto dos seus apps.`
+      : `Toque em <b>Adicionar</b>. Pronto: o ícone fica junto dos seus apps e abre direto, em tela cheia.`);
     const list = $("#ios-steps"), btn = $("#ios-howto");
     list.innerHTML = steps.map(t => `<li><span>${t}</span></li>`).join("");
     $("#install-title").textContent = "Coloque o site como app no seu iPhone";
