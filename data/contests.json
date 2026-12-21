@@ -345,67 +345,9 @@
    "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-27/9e2847284c1c70efed24c9d5aa842d688274e23e.pdf",
    "edition": "2381",
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-27/ed-2381-899810-a33dc1f00dbb.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 01)",
-   "kind": "posse",
-   "title": "Convocação para posse",
-   "roles": [
-    "Assistente Administrativo"
-   ],
-   "deadline": "2026-11-03",
-   "date": "2026-10-21",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
-   "edition": "2377",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 04)",
-   "kind": "recursos",
-   "title": "Resultado de recursos",
-   "roles": [],
-   "deadline": null,
-   "date": "2026-10-21",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
-   "edition": "2377",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 05)",
-   "kind": "recursos",
-   "title": "Resultado de recursos",
-   "roles": [],
-   "deadline": null,
-   "date": "2026-10-21",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
-   "edition": "2377",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 04)",
-   "kind": "preliminar",
-   "title": "Classificação preliminar",
-   "roles": [],
-   "deadline": null,
-   "date": "2026-10-21",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
-   "edition": "2377",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 05)",
-   "kind": "preliminar",
-   "title": "Classificação preliminar",
-   "roles": [],
-   "deadline": null,
-   "date": "2026-10-21",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.pdf",
-   "edition": "2377",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-21/ed-2377-897259-0a944f5d334e.pdf"
   }
  ],
  "gazettes_read": [
-  "https://data.queridodiario.ok.org.br/3507605/2026-10-21/5e22d4b214f908d893b0c5ff67c554c1a413694c.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-10-27/9e2847284c1c70efed24c9d5aa842d688274e23e.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-10-28/cb24391a01d03dd8c58662319e2f099d372cea1c.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.txt",
@@ -423,5 +365,5 @@
   "https://data.queridodiario.ok.org.br/3507605/2026-12-11/05b03c38a58577fd6d51448a7dfc5c61a2bd95cb.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.txt"
  ],
- "updated_at": "2026-12-20T20:41-03:00"
+ "updated_at": "2026-12-21T00:07-03:00"
 }
