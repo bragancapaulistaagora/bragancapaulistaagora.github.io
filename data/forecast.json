@@ -14,7 +14,7 @@
   },
   {
    "date": "2026-12-22",
-   "code": 95,
+   "code": 53,
    "max": 31,
    "min": 20,
    "rain_mm": 1.4,
@@ -26,9 +26,9 @@
   },
   {
    "date": "2026-12-23",
-   "code": 51,
+   "code": 95,
    "max": 31,
-   "min": 20,
+   "min": 21,
    "rain_mm": 0.2,
    "rain_chance": 24,
    "wind_kmh": 16,
@@ -80,10 +80,10 @@
    "rain_mm": 0.6,
    "rain_chance": 68,
    "wind_kmh": 16,
-   "uv": 9,
+   "uv": 10,
    "sunrise": "05:20",
    "sunset": "18:53"
   }
  ],
- "updated_at": "2026-12-21T14:07-03:00"
+ "updated_at": "2026-12-21T17:07-03:00"
 }
