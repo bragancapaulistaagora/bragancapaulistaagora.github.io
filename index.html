@@ -257,6 +257,10 @@ details > .list{border-top:1px solid var(--line);margin-top:8px}
 .ad-slot ins{min-height:100px}
 .tab-summary .ad-slot[data-ad="2"]{display:none}
 .install-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.ios-steps{flex-basis:100%;margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:10px}
+.ios-steps li{counter-increment:step;display:flex;gap:12px;align-items:flex-start;line-height:1.45}
+.ios-steps li::before{content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:700;display:grid;place-items:center}
+.ios-steps .ico{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em;margin:0 2px;color:var(--brand2)}
 footer{max-width:1120px;margin:0 auto;padding:10px 16px 40px;color:var(--muted);font-size:.9375rem}
 footer a{color:var(--muted)}
 footer p{margin:10px 0 0;max-width:72ch}
@@ -542,11 +546,13 @@ footer .emergency a{color:var(--ink);font-weight:700}
   <div class="ad-slot" data-ad="2" style="margin-top:12px"></div>
 
   <div class="install-box" id="install-box">
-    <div><b>Use como app no celular</b><br><span class="muted small" id="install-help">No navegador do celular, abra o menu e toque em "Adicionar à tela inicial".</span></div>
+    <div><b id="install-title">Use como app no celular</b><br><span class="muted small" id="install-help">No navegador do celular, abra o menu e toque em "Adicionar à tela inicial".</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn" id="install" type="button" hidden>Instalar app</button>
+      <button class="btn" id="ios-howto" type="button" aria-expanded="false" aria-controls="ios-steps" hidden>Ver como fazer</button>
       <button class="btn ghost" id="share" type="button">Compartilhar com amigos</button>
     </div>
+    <ol class="ios-steps" id="ios-steps" hidden></ol>
   </div>
 </main>
 
@@ -1470,15 +1476,43 @@ $("#share").addEventListener("click", async () => {
 (function setupInstall(){
   const ua = navigator.userAgent;
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if(standalone){ $("#install-box").hidden = true; return; }   // already opened as the app
+  // Already opened as the app: no install steps, but keep the share button
+  const appMode = () => {
+    $("#install-title").textContent = "Gostou? Mande para os amigos";
+    $("#install-help").textContent = "Compartilhe pelo WhatsApp ou outro app para quem também mora em Bragança.";
+    $("#install").hidden = true;
+    $("#ios-howto").hidden = true; $("#ios-steps").hidden = true;
+  };
+  if(standalone){ appMode(); return; }
   const android = /Android/.test(ua);
   // iPadOS reports itself as a Mac; touch support tells them apart
   const ios = !android && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
   const help = $("#install-help");
   if(ios){
-    help.innerHTML = /CriOS|FxiOS|EdgiOS/.test(ua)
-      ? `No iPhone: toque em <b>Compartilhar</b> <span aria-hidden="true">⬆️</span> (na barra de endereço), depois em <b>Adicionar à Tela de Início</b>.`
-      : `No iPhone: toque em <b>Compartilhar</b> <span aria-hidden="true">⬆️</span> na barra do Safari, role e toque em <b>Adicionar à Tela de Início</b>.`;
+    // Step by step, with the same icons the person will see on the screen
+    const shareIco = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 10H5v11h14V10h-2"/></svg>`;
+    const addIco = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>`;
+    const inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\//.test(ua);   // in-app browsers can't add to the home screen
+    const otherBrowser = /CriOS|FxiOS|EdgiOS/.test(ua);
+    const steps = [];
+    if(inApp) steps.push(`Toque em <b>•••</b> no canto da tela e escolha <b>Abrir no navegador</b> (Safari).`);
+    steps.push(otherBrowser
+      ? `Toque no botão <b>Compartilhar</b> ${shareIco} ao lado do endereço do site, no alto da tela.`
+      : `Toque no botão <b>Compartilhar</b> ${shareIco} na barra do Safari. Se não aparecer, toque antes em <b>•••</b>.`);
+    steps.push(`Desça a lista e toque em <b>Adicionar à Tela de Início</b> ${addIco}. Se não achar, toque em <b>Mais</b> ou <b>Editar Ações</b>.`);
+    steps.push(`Toque em <b>Adicionar</b>. Pronto: o ícone fica junto dos seus apps e abre direto, em tela cheia.`);
+    const list = $("#ios-steps"), btn = $("#ios-howto");
+    list.innerHTML = steps.map(t => `<li><span>${t}</span></li>`).join("");
+    $("#install-title").textContent = "Coloque o site como app no seu iPhone";
+    help.textContent = "Leva menos de 1 minuto: são só " + steps.length + " toques.";
+    btn.hidden = false;
+    btn.addEventListener("click", () => {
+      const open = list.hidden;
+      list.hidden = !open;
+      btn.setAttribute("aria-expanded", open);
+      btn.textContent = open ? "Fechar" : "Ver como fazer";
+      if(open) countEvent("ver-como-instalar-iphone");
+    });
   }else if(android){
     help.innerHTML = `No Android: toque no menu <b>⋮</b> do navegador e em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.`;
   }
@@ -1495,7 +1529,7 @@ $("#share").addEventListener("click", async () => {
     countEvent(choice && choice.outcome === "accepted" ? "instalou-app" : "instalar-app-cancelado");
     prompt = null; $("#install").hidden = true;
   });
-  window.addEventListener("appinstalled", () => { $("#install-box").hidden = true; });
+  window.addEventListener("appinstalled", appMode);
 })();
 
 /* ---------------- tabs (URL hash → tab) ---------------- */
