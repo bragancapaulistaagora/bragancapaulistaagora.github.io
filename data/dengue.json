@@ -2,15 +2,6 @@
  "disease": "dengue",
  "weeks": [
   {
-   "week": 202634,
-   "start": "2026-08-23",
-   "cases": 9,
-   "estimated": 9,
-   "level": 1,
-   "per_100k": 5.0,
-   "rt": 0.93
-  },
-  {
    "week": 202635,
    "start": "2026-08-30",
    "cases": 12,
@@ -144,12 +135,21 @@
    "level": 1,
    "per_100k": 13.2,
    "rt": 0.98
+  },
+  {
+   "week": 202650,
+   "start": "2026-12-13",
+   "cases": 1,
+   "estimated": 23,
+   "level": 1,
+   "per_100k": 12.7,
+   "rt": 0.87
   }
  ],
  "year": 2026,
- "year_total": 4217,
+ "year_total": 4218,
  "population": 181556,
  "climate_favorable": false,
  "transmission": false,
- "updated_at": "2026-12-22T03:07-03:00"
+ "updated_at": "2026-12-22T09:08-03:00"
 }
