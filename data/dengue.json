@@ -95,46 +95,46 @@
    "week": 202645,
    "start": "2026-11-08",
    "cases": 11,
-   "estimated": 12,
+   "estimated": 11,
    "level": 1,
-   "per_100k": 6.6,
-   "rt": 1.37
+   "per_100k": 6.1,
+   "rt": 1.26
   },
   {
    "week": 202646,
    "start": "2026-11-15",
    "cases": 18,
-   "estimated": 21,
+   "estimated": 19,
    "level": 1,
-   "per_100k": 11.6,
-   "rt": 2.03
+   "per_100k": 10.5,
+   "rt": 1.9
   },
   {
    "week": 202647,
    "start": "2026-11-22",
-   "cases": 18,
-   "estimated": 24,
+   "cases": 19,
+   "estimated": 22,
    "level": 1,
-   "per_100k": 13.2,
-   "rt": 1.71
+   "per_100k": 12.1,
+   "rt": 1.69
   },
   {
    "week": 202648,
    "start": "2026-11-29",
-   "cases": 19,
-   "estimated": 32,
+   "cases": 24,
+   "estimated": 30,
    "level": 1,
-   "per_100k": 17.6,
-   "rt": 1.65
+   "per_100k": 16.5,
+   "rt": 1.69
   },
   {
    "week": 202649,
    "start": "2026-12-06",
-   "cases": 3,
-   "estimated": 24,
+   "cases": 15,
+   "estimated": 28,
    "level": 1,
-   "per_100k": 13.2,
-   "rt": 0.98
+   "per_100k": 15.4,
+   "rt": 1.23
   },
   {
    "week": 202650,
@@ -147,9 +147,9 @@
   }
  ],
  "year": 2026,
- "year_total": 4218,
+ "year_total": 4236,
  "population": 181556,
  "climate_favorable": false,
  "transmission": false,
- "updated_at": "2026-12-23T09:37-03:00"
+ "updated_at": "2026-12-23T15:38-03:00"
 }
