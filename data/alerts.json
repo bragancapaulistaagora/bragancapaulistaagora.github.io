@@ -7,7 +7,7 @@
    "end": "2026-12-28 23:59:00.0",
    "description": "INMET publica aviso iniciando em: 23/12/2026 09:00. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
    "level": "severe",
-   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56816"
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56827"
   },
   {
    "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -19,5 +19,5 @@
    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56825"
   }
  ],
- "updated_at": "2026-12-23T10:37-03:00"
+ "updated_at": "2026-12-23T12:37-03:00"
 }
