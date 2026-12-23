@@ -132,6 +132,16 @@
   },
   {
    "source": "sympla",
+   "name": "Groove Disco Flashback Party 1 ano!",
+   "link": "https://www.sympla.com.br/evento/groove-disco-flashback-party-1-ano/3689207",
+   "start": "2027-03-13",
+   "end": "2027-03-14",
+   "time": null,
+   "price": 33.99,
+   "free": false
+  },
+  {
+   "source": "sympla",
    "name": "Patrulha Canina - A Grande Aventura em Bragança Paulista/SP",
    "link": "https://bileto.sympla.com.br/event/131116",
    "start": "2027-03-13",
@@ -174,5 +184,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-23T08:37-03:00"
+ "updated_at": "2026-12-23T11:37-03:00"
 }
