@@ -22,16 +22,6 @@
   },
   {
    "source": "sympla",
-   "name": "Formatura Ballet e Confraternização do Studio Aline Lencini",
-   "link": "https://www.sympla.com.br/evento/formatura-ballet-e-confraternizacao-do-studio-aline-lencini/3646305",
-   "start": "2026-12-22",
-   "end": "2026-12-23",
-   "time": null,
-   "price": 44.0,
-   "free": false
-  },
-  {
-   "source": "sympla",
    "name": "Natal 2026 • Noite do Tim com banda Monallizza",
    "link": "https://www.sympla.com.br/evento/natal-2026-noite-do-tim-com-banda-monallizza/3558805",
    "start": "2026-12-24",
@@ -184,5 +174,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-22T23:08-03:00"
+ "updated_at": "2026-12-23T02:37-03:00"
 }
