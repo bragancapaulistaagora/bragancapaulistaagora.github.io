@@ -170,12 +170,22 @@ main.wrap:focus{outline:none}
 #alerts:empty{display:none}
 .alert{border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;color:#fff;box-shadow:var(--shadow)}
 .alert.potential{background:#f0bf2c;color:#1d1600}.alert.danger{background:#f08a2c;color:#1d1000}.alert.severe{background:#b3261e}
-.alert-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
-.alert-head b{font-size:1rem}
-.alert-head span{font-weight:700;font-size:.875rem}
-.alert p{margin:4px 0 0}
-.alert details summary{color:inherit;font-weight:700;text-decoration:underline;padding-bottom:2px}
-.alert details p{font-size:.9375rem}
+/* the whole box is the "Ver detalhes" button: two short lines, easy to hit with a thumb */
+details.alert{padding:0}
+.alert summary{display:block;list-style:none;color:inherit;font-weight:400;padding:10px 14px}
+.alert summary::-webkit-details-marker{display:none}
+.alert-head,.alert-line{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+.alert-line{align-items:flex-end;font-size:.9375rem;margin-top:2px}
+.alert-text{flex:1 1 11rem;min-width:0}
+.alert-until,.alert-more{font-weight:700;font-size:.875rem;white-space:nowrap}
+.alert-more u{text-underline-offset:2px}
+.alert-more::before{content:"";display:inline-block;margin-right:.4rem;border:.3rem solid transparent;border-left:.45rem solid;border-right:0}
+.alert[open] .alert-more::before{transform:rotate(90deg)}
+.alert-also{display:block}.alert-also .nowrap{white-space:nowrap}
+.alert-dot{display:inline-block;width:.625rem;height:.625rem;border-radius:50%;margin-right:.5rem;box-shadow:0 0 0 1.5px currentColor}
+.alert-dot.potential{background:#f0bf2c}.alert-dot.danger{background:#f08a2c}
+.alert-body{padding:0 14px 12px;font-size:.9375rem}
+.alert-body p{margin:6px 0 0}
 .alert a{color:inherit}
 
 /* ---------- weather ---------- */
@@ -292,6 +302,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
   /* an active alert sits right under the header, edge to edge */
   #alerts:not(:empty){margin:-14px -14px 12px}
   #alerts .alert{border-radius:0;margin-bottom:0;box-shadow:none}
+  #alerts .alert + .alert{border-top:1px solid rgba(0,0,0,.3)}
   .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:space-around;border-top:1px solid var(--line);border-bottom:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));gap:0;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
   /* labels in px: the bar has a fixed width, so the A+ size must not push "Cidade" off screen */
   .tabs a{flex-direction:column;gap:2px;padding:5px 2px;border-radius:12px;font-size:13px;flex:1 1 0;min-width:0;max-width:84px}
@@ -1092,13 +1103,14 @@ async function loadAlerts(){
     const group = (x) => { const k = (x.event || x.title || "").toLowerCase(); return /tempestade|chuva|granizo|vendaval/.test(k) ? "tempestade" : k; };
     const alerts = [...(a.alerts || [])].sort((x, y) => (rank[x.level] ?? 3) - (rank[y.level] ?? 3))
       .filter(x => { const k = group(x); if(seen.has(k)) return false; seen.add(k); return true; });
-    const html = staleNote + alerts.map(alertHtml).join("");
+    // One box for the most serious warning, with the milder ones as a line inside it.
+    // Warnings of the same grade keep a box each: neither should look less important
+    const top = alerts.filter(x => x.level === alerts[0].level), milder = alerts.slice(top.length);
+    const html = staleNote + top.map((x, i) => alertHtml(x, i === top.length - 1 ? milder : [])).join("");
     if($("#alerts").dataset.html !== html){ $("#alerts").innerHTML = html; $("#alerts").dataset.html = html; }
   }catch(e){}
 }
 
-// INMET writes "Aviso de Tempestade. Severidade Grau: Perigo Potencial" and a long text:
-// show the title, how serious it is and until when; the full text stays behind "Ver detalhes"
 // What to expect, in everyday words, taken from what the INMET text itself mentions
 function plainAlert(text){
   const found = [[/chuva/i, "chuva forte"], [/vento|vendaval/i, "vento forte"], [/granizo/i, "granizo"], [/geada/i, "geada"],
@@ -1106,19 +1118,34 @@ function plainAlert(text){
     .filter(([re]) => re.test(text)).map(([, word]) => word);
   return found.length ? `Pode ter ${found.join(", ").replace(/, ([^,]*)$/, " e $1")}.` : "";
 }
-function alertHtml(x){
-  const [title, grade] = String(x.title || "").split(/\.\s*Severidade Grau:\s*/i);
-  const until = x.end ? `Até ${x.end.slice(0, 10) === todayIso() ? "hoje" : x.end.slice(8, 10) + "/" + x.end.slice(5, 7)}, ${x.end.slice(11, 13)}h${x.end.slice(14, 16)}` : "";
+// INMET writes "Aviso de Tempestade. Severidade Grau: Perigo Potencial" and a long text: split it into
+// the name, how serious it is, until when and the official text
+function alertParts(x){
+  const [title, grade = ""] = String(x.title || "").split(/\.\s*Severidade Grau:\s*/i);
+  const name = (x.event || title.replace(/^Aviso de\s+/i, "")).trim().toLowerCase().replace(/^./, c => c.toUpperCase());
+  const end = String(x.end || ""), hour = `, ${end.slice(11, 13)}h${end.slice(14, 16)}`;
+  const day = end.slice(0, 10) === todayIso() ? "hoje" : `${end.slice(8, 10)}/${end.slice(5, 7)}`;
   const text = String(x.description || "").replace(/^INMET publica aviso iniciando em:[^.]*\d\.\s*/i, "");
-  const [first, ...more] = text.split(/(?<=\.)\s+/);
-  // Title and how long it lasts first; the INMET grade opens the sentence ("Perigo potencial: chuva entre...")
-  const gradeText = grade ? grade.trim().toLowerCase().replace(/^./, c => c.toUpperCase()) + ": " : "";
-  const official = gradeText + (gradeText ? first.replace(/^./, c => c.toLowerCase()) : first);
-  const plain = plainAlert(`${title}. ${first}`);
-  return `<div class="alert ${escapeHtml(x.level)}"><div class="alert-head"><b>${escapeHtml(title)}</b>${until ? `<span>${until}</span>` : ""}</div>
-    <p>${plain ? `${gradeText ? `<b>${escapeHtml(gradeText.slice(0, -2))}.</b> ` : ""}${escapeHtml(plain)}` : escapeHtml(official)}</p>
-    <details><summary>Ver detalhes</summary>${plain ? `<p>${escapeHtml(official)}</p>` : ""}${more.length ? `<p>${escapeHtml(more.join(" "))}</p>` : ""}
-      <p>Em emergência ligue <a href="tel:199">199</a> (Defesa Civil) ou <a href="tel:193">193</a> (Bombeiros). Fonte: <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>.</p></details></div>`;
+  return {
+    name: name + (grade ? `: ${grade.trim().toLowerCase()}` : ""), event: name, text,
+    // 23h59 only means "the whole day": the short version leaves it out
+    until: end ? `até ${day}${day !== "hoje" && hour === ", 23h59" ? "" : hour}` : "",
+    untilFull: end ? `até ${day}${hour}` : "",
+    plain: plainAlert(`${title}. ${text.split(/(?<=\.)\s+/)[0]}`),
+  };
+}
+// Closed: the most serious warning and until when, then the milder ones (or what to expect, when it is alone)
+function alertHtml(x, milder){
+  const main = alertParts(x), others = milder.map(alertParts);
+  const line = others.length
+    ? others.map((o, i) => `<span class="alert-also"><span class="alert-dot ${escapeHtml(milder[i].level)}"></span><span class="sr-only">Também: </span><b>${escapeHtml(o.event)}</b> <span class="nowrap">${o.until}</span></span>`).join("")
+    : escapeHtml(main.plain || main.text.split(/(?<=\.)\s+/)[0]);
+  const details = [main, ...others].map(p => `<p><b>${escapeHtml(p.name)}${p.untilFull ? `, ${p.untilFull}` : ""}.</b> ${escapeHtml(`${others.length ? p.plain : ""} ${p.text}`.trim())}</p>`).join("");
+  return `<details class="alert ${escapeHtml(x.level)}"><summary>
+      <span class="alert-head"><b>${escapeHtml(main.name)}</b>${main.until ? `<span class="alert-until">${main.until.replace("a", "A")}</span>` : ""}</span>
+      <span class="alert-line"><span class="alert-text">${line}</span><span class="alert-more"><u>Ver detalhes</u></span></span></summary>
+    <div class="alert-body">${details}
+      <p>Em emergência ligue <a href="tel:199">199</a> (Defesa Civil) ou <a href="tel:193">193</a> (Bombeiros). Fonte: <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>.</p></div></details>`;
 }
 
 /* ---------------- wildfires (INPE) ---------------- */
