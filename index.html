@@ -1422,28 +1422,46 @@ const WEEKDAYS = ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "q
 const hourText = (t) => t.replace(/^0/, "").replace(":00", "h").replace(":", "h");   // "06:00" -> "6h"
 const listText = (a) => a.join(", ").replace(/, ([^,]*)$/, " e $1");
 function renderMarkets(){
-  const all = (manual.markets || []).slice().sort((a, b) => a.open.localeCompare(b.open));
+  const all = manual.markets || [];
   if(!all.length) return;
   const today = noonOf(todayIso()).getDay();
   const time = new Date().toLocaleTimeString("sv-SE", {hour:"2-digit", minute:"2-digit", timeZone:TZ});
-  const hours = (m) => `${hourText(m.open)} às ${hourText(m.close)}`;
+  const hours = (m) => m.time_note ? escapeHtml(m.time_note) : `${hourText(m.open)} às ${hourText(m.close)}`;
+  const openNow = (m) => m.open <= time && !m.time_note;
+  // The markets of a day, i days from now, with the changes for that date (holidays) applied
+  const marketsOn = (i) => {
+    const day = noonOf(todayIso()); day.setDate(day.getDate() + i);
+    const {cancel = [], add = []} = (manual.market_changes || []).find(c => c.date === day.toLocaleDateString("sv-SE")) || {};
+    const usual = all.filter(m => m.weekday === day.getDay()), date = day.toLocaleDateString(LOCALE, {day:"2-digit", month:"2-digit"});
+    return {cancelled: usual.filter(m => cancel.includes(m.name)),
+      open: usual.filter(m => !cancel.includes(m.name)).concat(add.map(m => ({...m, date}))).sort((a, b) => a.open.localeCompare(b.open))};
+  };
+  const {open:openToday, cancelled} = marketsOn(0), left = openToday.filter(m => m.close > time);
   // The week starting today; what already closed today goes to the end, as next week's
   const days = [];
   for(let i = 0; i <= 7; i++){
-    const items = all.filter(m => m.weekday === (today + i) % 7 && (i === 0 ? m.close > time : i < 7 || m.close <= time));
+    const items = i === 0 ? left : marketsOn(i).open.filter(m => i < 7 || !left.includes(m));
     if(items.length) days.push({i, items});
   }
-  const dayHtml = ({i, items}) => items.map(m => `<li><span class="when">${i === 0 ? (m.open <= time ? "Aberta agora" : "Hoje") : i === 1 ? "Amanhã" : WEEKDAYS[(today + i) % 7].replace(/^./, c => c.toUpperCase())}, ${i === 0 && m.open <= time ? "até " + hourText(m.close) : hours(m)}</span>
+  const dayHtml = ({i, items}) => items.map(m => `<li><span class="when">${i === 0 ? (openNow(m) ? "Aberta agora" : "Hoje") : i === 1 ? "Amanhã" : WEEKDAYS[(today + i) % 7].replace(/^./, c => c.toUpperCase()) + (m.date ? ` (${m.date})` : "")}, ${i === 0 && openNow(m) ? "até " + hourText(m.close) : hours(m)}</span>
     <b>${escapeHtml(m.place)}</b><div class="small muted">${escapeHtml(m.name)}: ${escapeHtml(m.sells)}${mapLink(m.place, m.address || m.place)}</div></li>`).join("");
-  draw("#markets", `<ul class="list">${days.slice(0, 2).map(dayHtml).join("")}</ul>
+  const n = manual.market_notice, notice = !n || todayIso() > n.until ? ""
+    : `<div class="alert stale-note small"><b>${escapeHtml(n.title)}</b> ${escapeHtml(n.text)} <a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">Ver o aviso da prefeitura</a></div>`;
+  draw("#markets", `${notice}<ul class="list">${days.slice(0, 2).map(dayHtml).join("")}</ul>
     <details><summary>Ver a semana toda</summary><ul class="list">${days.slice(2).map(dayHtml).join("")}</ul></details>
     <p class="small muted" style="margin:4px 0 0">Dias e horários informados pela prefeitura. Podem mudar em feriados.</p>`);
   $("#card-markets").hidden = false;
 
-  const left = days[0].i === 0 ? days[0].items : [], places = [...new Set(left.map(m => m.place))];
-  $("#row-market").hidden = !left.length;
-  if(left.length) setTile("tile-market", places.length === 1 ? escapeHtml(places[0]) : `${places.length} lugares`,
-    places.length === 1 ? (left[0].open <= time ? `Aberta até ${hourText(left[0].close)}` : `Das ${listText(left.map(hours))}`) : escapeHtml(listText(places)));
+  const places = [...new Set(left.map(m => m.place))];
+  // Markets people would expect today but that were called off, until the hour they would have closed
+  const off = cancelled.filter(m => m.close > time).map(m => m.name);
+  const offText = escapeHtml(`${listText(off)} não ${off.length > 1 ? "abrem" : "abre"} hoje`);
+  $("#row-market").hidden = !left.length && !off.length;
+  if(!left.length) setTile("tile-market", "Feira cancelada", offText);
+  else setTile("tile-market", places.length === 1 ? escapeHtml(places[0]) : `${places.length} lugares`, off.length ? offText
+    : places.length > 1 ? escapeHtml(listText(places))
+    : openNow(left[0]) ? `Aberta até ${hourText(left[0].close)}`
+    : left[0].time_note ? hours(left[0]).replace(/^./, c => c.toUpperCase()) : `Das ${listText(left.map(hours))}`);
 }
 
 /* ---------------- Google AdSense (only runs once it is configured) ---------------- */
