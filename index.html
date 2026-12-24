@@ -594,7 +594,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
   <a href="https://mananciais.sabesp.com.br/" target="_blank" rel="noopener">Sabesp</a>,
   <a href="https://www.gov.br/anp/" target="_blank" rel="noopener">ANP</a>,
   <a href="https://terrabrasilis.dpi.inpe.br/queimadas/" target="_blank" rel="noopener">INPE</a>,
-  <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>,
+  <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>,
   <a href="https://info.dengue.mat.br/" target="_blank" rel="noopener">InfoDengue</a>,
   <a href="https://www.braganca.sp.gov.br/" target="_blank" rel="noopener">Prefeitura</a>,
   Waze, Google Notícias e BrasilAPI.</p></details>
@@ -1130,7 +1130,7 @@ async function loadAlerts(){
   try{
     const a = await loadData("alerts.json");
     const staleNote = isStale(a.updated_at, 6) && !a.checking
-      ? `<div class="alert stale-note small">⚠ Não conseguimos consultar os alertas do INMET ${timeAgo(a.updated_at) || "recentemente"}. Confira em <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">alertas2.inmet.gov.br</a>.</div>` : "";
+      ? `<div class="alert stale-note small">⚠ Não conseguimos consultar os alertas do INMET ${timeAgo(a.updated_at) || "recentemente"}. Confira em <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">avisos.inmet.gov.br</a>.</div>` : "";
     // Only redraw when something changed: keeps "Ver detalhes" open and avoids repeating it to screen readers
     // One warning per event: when INMET publishes the same storm at two grades, or "Chuvas Intensas"
     // next to a "Tempestade" (same weather), show the most serious (the collector does this too)
@@ -1181,7 +1181,7 @@ function alertHtml(x, milder){
       <span class="alert-head"><b>${escapeHtml(main.name)}</b>${main.until ? `<span class="alert-until">${main.until.replace("a", "A")}</span>` : ""}</span>
       <span class="alert-line"><span class="alert-text">${line}</span><span class="alert-more"><u>Ver detalhes</u></span></span></summary>
     <div class="alert-body">${details}
-      <p>Em emergência ligue <a href="tel:199">199</a> (Defesa Civil) ou <a href="tel:193">193</a> (Bombeiros). Fonte: <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>.</p></div></details>`;
+      <p>Em emergência ligue <a href="tel:199">199</a> (Defesa Civil) ou <a href="tel:193">193</a> (Bombeiros). Fonte: <a href="https://avisos.inmet.gov.br/" target="_blank" rel="noopener">INMET</a>.</p></div></details>`;
 }
 
 /* ---------------- wildfires (INPE) ---------------- */
