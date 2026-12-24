@@ -615,6 +615,7 @@ const brl = (v) => v == null ? "--" : "R$ " + fmt(v, 2);
 const timeOf = (iso) => iso ? new Date(iso).toLocaleTimeString(LOCALE, {hour:"2-digit", minute:"2-digit", timeZone:TZ}) : "--";
 const localTime = (s) => s ? s.slice(11, 16) : "--";   // Open-Meteo already returns local time
 const todayIso = () => new Date().toLocaleDateString("sv-SE", {timeZone:TZ});   // YYYY-MM-DD
+const nowLocal = () => new Date().toLocaleString("sv-SE", {timeZone:TZ}).slice(0, 16).replace(" ", "T");   // YYYY-MM-DDTHH:MM
 const noonOf = (isoDate) => new Date(isoDate + "T12:00");
 
 function timeAgo(iso){
@@ -630,12 +631,25 @@ function daysUntil(isoDate){
   const n = Math.round((noonOf(isoDate) - noonOf(todayIso())) / 86400000);
   return n === 0 ? "hoje" : n === 1 ? "amanhã" : `em ${n} dias`;
 }
-async function getJSON(url, bustCache = false){
-  const r = await fetch(url + (bustCache ? (url.includes("?") ? "&" : "?") + "t=" + Date.now() : ""), {cache:"no-store"});
+// The service worker (sw.js) answers with the copy saved on the phone and looks for a newer one behind it.
+// Data that came that way gets .saved, and .checking while the newer one is still on its way.
+const SAVED_COPIES = "bragancapaulistaagora-v2";   // same name in sw.js
+const canSave = "serviceWorker" in navigator && location.protocol === "https:";
+const finishedChecks = new Set();
+async function getJSON(url, save = true){
+  const r = await fetch(url, {cache:"no-cache"});   // asks the server every time, but unchanged files aren't downloaded again
   if(!r.ok) throw new Error(r.status);
-  return r.json();
+  const check = r.headers.get("X-Saved");
+  // Save new data from here too: on the first visit the service worker isn't running yet
+  if(save && canSave && !check){
+    const copy = r.clone();
+    caches.open(SAVED_COPIES).then(c => c.put(url, copy)).catch(() => {});
+  }
+  const data = await r.json();
+  if(check){ data.saved = true; data.checking = check !== "failed" && !finishedChecks.has(check); }
+  return data;
 }
-const loadData = (name) => getJSON("data/" + name, true);
+const loadData = (name) => getJSON("data/" + name);
 // Coloured label with whichever text colour (white or near-black) reads better on it
 function textOn(hex){
   const c = hex.replace("#", "").match(/../g).map(x => { const v = parseInt(x, 16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
@@ -677,10 +691,11 @@ function sinceText(iso){
     ? d.toLocaleTimeString(LOCALE, {hour:"2-digit", timeZone:TZ}).replace(/\D/g, "") + "h"
     : d.toLocaleDateString(LOCALE, {day:"2-digit", month:"2-digit", timeZone:TZ});
 }
-function setUpdated(id, text, iso, maxHours){
+function setUpdated(id, text, iso, maxHours, checking){
   const el = document.getElementById(id);
   if(!el) return;
-  if(isStale(iso, maxHours)){
+  if(isStale(iso, maxHours) && checking) el.textContent = "atualizando…";   // old saved copy: the newer one may be on its way
+  else if(isStale(iso, maxHours)){
     el.innerHTML = `<span class="stale" title="A fonte não atualiza desde ${escapeHtml(iso ? new Date(iso).toLocaleString(LOCALE, {timeZone:TZ}) : "--")}. Mostrando o último dado disponível.">⚠ sem dados novos${iso ? " desde " + sinceText(iso) : ""}</span>`;
   }else el.textContent = /^(há|agora)/.test(text) ? "atualizado " + text : text;
 }
@@ -789,8 +804,17 @@ async function loadWeather(){
       `&hourly=temperature_2m,precipitation_probability,weather_code,is_day` +
       `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max` +
       `&timezone=${encodeURIComponent(TZ)}&forecast_days=7`;
-    const d = await getJSON(url);
-    const cur = d.current, daily = d.daily, hourly = d.hourly;
+    const d = await getJSON(url), daily = d.daily, hourly = d.hourly;
+    let cur = d.current;
+    const measured = cur.time, now = d.saved ? nowLocal() : measured;
+    // A saved copy can be hours or days old: drop the days that are over and, after an hour,
+    // take the weather "now" from its hourly forecast
+    const firstDay = daily.time.indexOf(now.slice(0, 10)), old = (new Date(now) - new Date(measured)) / MINUTE > 60;
+    if(firstDay < 0){ if(d.checking) return; throw 0; }
+    Object.keys(daily).forEach(k => { daily[k] = daily[k].slice(firstDay); });
+    const start = Math.max(0, hourly.time.findIndex(t => t >= now.slice(0, 13)));
+    if(old) cur = {time:now, temperature_2m:hourly.temperature_2m[start], weather_code:hourly.weather_code[start], is_day:hourly.is_day[start]};
+    const savedAt = measured.slice(0, 10) === now.slice(0, 10) ? `às ${localTime(measured)}` : `em ${measured.slice(8, 10)}/${measured.slice(5, 7)}`;
     const [text, icon] = describeWeather(cur.weather_code, cur.is_day);
     const rainChance = daily.precipitation_probability_max[0] ?? 0;
     const uvMax = daily.uv_index_max[0];
@@ -801,17 +825,17 @@ async function loadWeather(){
     applySky();
     $("#hero-temp").textContent = Math.round(cur.temperature_2m) + "°";
     $("#hero-desc").textContent = text;
-    $("#hero-feels").innerHTML = `<span>Máxima ${Math.round(daily.temperature_2m_max[0])}°, mínima ${Math.round(daily.temperature_2m_min[0])}°</span>`;
+    $("#hero-feels").innerHTML = `<span>Máxima ${Math.round(daily.temperature_2m_max[0])}°, mínima ${Math.round(daily.temperature_2m_min[0])}°</span>`
+      + (old && !d.checking ? ` <span>Previsão salva ${savedAt}</span>` : "");
     // Shown only on the weather tab: the home page keeps just the temperature
-    $("#hero-chips").innerHTML = [
+    $("#hero-chips").innerHTML = [...(old ? [] : [
       `Sensação de ${Math.round(cur.apparent_temperature)}°`,
       `Umidade ${cur.relative_humidity_2m}%`,
-      `Vento ${Math.round(cur.wind_speed_10m)} km/h` + (cur.wind_gusts_10m > 30 ? `, rajadas de ${Math.round(cur.wind_gusts_10m)}` : ""),
+      `Vento ${Math.round(cur.wind_speed_10m)} km/h` + (cur.wind_gusts_10m > 30 ? `, rajadas de ${Math.round(cur.wind_gusts_10m)}` : "")]),
       `Sol (UV) ${uvLabel(uvMax)} hoje`
     ].map(x => `<span class="chip">${x}</span>`).join("");
 
     // next 24 hours
-    const start = Math.max(0, hourly.time.findIndex(t => t >= cur.time.slice(0, 13)));
     $("#hourly").innerHTML = hourly.time.slice(start, start + 24).map((t, i) => {
       const k = start + i, [, e] = describeWeather(hourly.weather_code[k], hourly.is_day[k]), p = hourly.precipitation_probability[k];
       return `<div class="hour"><div class="h">${i === 0 ? "agora" : t.slice(11, 13) + "h"}</div><div class="e">${weatherIcon(e)}</div><div class="t">${Math.round(hourly.temperature_2m[k])}°</div><div class="p">${p >= 10 ? p + "%" : "&nbsp;"}</div></div>`;
@@ -832,7 +856,7 @@ async function loadWeather(){
         <b class="small">${Math.round(hi)}°</b></div>
         <span class="rain">${pp >= 20 ? `${pp}%` : ""}${mm >= 1 ? `<br>${fmt(mm, 0)} mm` : ""}</span></div>`;
     }).join("");
-    $("#updated-weather").textContent = "atualizado " + timeOf(new Date().toISOString());
+    $("#updated-weather").textContent = old && d.checking ? "atualizando…" : "atualizado " + (d.saved ? savedAt : timeOf(new Date().toISOString()));
 
     // summary tiles
     uvNow.current = cur.uv_index; uvNow.max = uvMax;
@@ -851,6 +875,8 @@ async function loadWeather(){
 async function loadAirQuality(){
   try{
     const d = await getJSON(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${LAT}&longitude=${LON}&current=us_aqi,pm2_5,pm10,ozone,uv_index&timezone=${encodeURIComponent(TZ)}`);
+    // Air and UV change through the day: a saved copy only counts for 3 hours
+    if(d.saved && new Date(nowLocal()) - new Date(d.current.time) > 3 * HOUR){ if(d.checking) return; throw 0; }
     const aqi = d.current.us_aqi;
     const [label, color] = aqi == null ? ["--", "var(--muted)"]
       : aqi <= 50 ? ["Boa", "var(--ok)"]
@@ -878,7 +904,7 @@ async function loadAirQuality(){
 /* ---------------- rain radar (RainViewer + Leaflet) ---------------- */
 const BASEMAP = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const BASEMAP_CREDIT = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-const radar = {map: null, layers: [], frames: [], index: 0, timer: null};
+const radar = {map: null, host: "", layers: [], frames: [], index: 0, timer: null};
 // Leaflet (maps) is only downloaded when a map is about to be shown
 let leafletPromise = null;
 function loadLeaflet(){
@@ -905,16 +931,12 @@ async function loadRadar(){
     L.circleMarker([LAT, LON], {radius:6, color:"#0c5b57", fillColor:"#12807a", fillOpacity:1}).addTo(radar.map).bindTooltip("Bragança Paulista");
   }
   try{
-    const m = await getJSON("https://api.rainviewer.com/public/weather-maps.json");
+    const m = await getJSON("https://api.rainviewer.com/public/weather-maps.json", false);
     radar.layers.forEach(l => radar.map.removeLayer(l));
-    radar.layers = [];
+    radar.layers = []; radar.host = m.host;
     const past = m.radar?.past || [];
     radar.frames = past.concat(m.radar?.nowcast || []);
-    radar.frames.forEach(f => {
-      const layer = L.tileLayer(`${m.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, {opacity:0, maxNativeZoom:7, maxZoom:12, attribution:"Radar © RainViewer"});
-      layer.addTo(radar.map);
-      radar.layers.push(layer);
-    });
+    if(radar.timer) loadAllFrames();
     radar.index = Math.max(0, past.length - 1);
     showRadarFrame(radar.index);
     $("#updated-radar").textContent = "ao vivo";
@@ -922,10 +944,18 @@ async function loadRadar(){
     $("#radar-time").textContent = "Radar indisponível no momento.";
   }
 }
+// An image is only downloaded when it is about to be shown; the animation asks for all of them
+function radarLayer(i){
+  return radar.layers[i] ||= L.tileLayer(`${radar.host}${radar.frames[i].path}/256/{z}/{x}/{y}/2/1_1.png`,
+    {opacity:0, maxNativeZoom:7, maxZoom:12, attribution:"Radar © RainViewer"}).addTo(radar.map);
+}
+const loadAllFrames = () => radar.frames.forEach((f, i) => radarLayer(i));
 function showRadarFrame(i){
-  radar.layers.forEach((l, k) => l.setOpacity(k === i ? 0.75 : 0));
   const f = radar.frames[i];
-  if(f) $("#radar-time").textContent = "Imagem das " + timeOf(new Date(f.time * 1000).toISOString());
+  if(!f) return;
+  radarLayer(i);
+  radar.layers.forEach((l, k) => l.setOpacity(k === i ? 0.75 : 0));
+  $("#radar-time").textContent = "Imagem das " + timeOf(new Date(f.time * 1000).toISOString());
 }
 $("#radar-play").addEventListener("click", () => {
   if(radar.timer){
@@ -935,7 +965,12 @@ $("#radar-play").addEventListener("click", () => {
     return;
   }
   $("#radar-play").textContent = "Parar";
-  radar.timer = setInterval(() => { radar.index = (radar.index + 1) % radar.frames.length; showRadarFrame(radar.index); }, 700);
+  loadAllFrames();
+  radar.timer = setInterval(() => {
+    const next = (radar.index + 1) % radar.frames.length;
+    if(!radar.frames[next] || radarLayer(next).isLoading()) return;   // wait for the image instead of blinking
+    radar.index = next; showRadarFrame(next);
+  }, 700);
 });
 
 /* ---------------- reservoir (Sabesp, collected by GitHub Actions) ---------------- */
@@ -996,7 +1031,7 @@ async function loadReservoir(){
       ${series.length > 2 ? sparkline(series) : ""}
       <p class="small muted" style="margin:6px 0 0">Sistema Cantareira (Jaguari/Jacareí e demais represas). Dado de ${noonOf(r.reference_date).toLocaleDateString(LOCALE)}. A faixa colorida no desenho mostra os níveis oficiais (normal, atenção, alerta, restrição e crítico), definidos pela ANA, a agência nacional de águas.</p></details>`);
     // Sabesp publishes once a day: stale when the collector stopped or the reference date is old
-    setUpdated("updated-reservoir", timeAgo(r.updated_at), isStale(r.reference_date + "T12:00-03:00", 72) ? null : r.updated_at, 12);
+    setUpdated("updated-reservoir", timeAgo(r.updated_at), isStale(r.reference_date + "T12:00-03:00", 72) ? null : r.updated_at, 12, r.checking);
     setTile("tile-reservoir", `${fmt(v, 0)}% cheia`, `Nível ${band[1].toLowerCase()}`, band[2]);
   }catch(e){}
 }
@@ -1068,7 +1103,7 @@ async function loadFuel(){
       <p class="small muted" style="margin:8px 0 0">Pesquisa semanal da ANP ${f.week ? `(${escapeHtml(f.week)})` : ""}. O preço na bomba pode ter mudado. <a href="combustivel.html">Página com todos os postos</a></p></details>`);
     // Show when ANP surveyed the price, not when we downloaded it
     // ANP surveys weekly; a survey that ended more than 2 weeks ago means the collector is stuck
-    setUpdated("updated-fuel", f.week ? `pesquisa ANP ${f.week}` : timeAgo(f.updated_at), weekEnd(f.week) && isStale(weekEnd(f.week), 24 * 16) ? null : f.updated_at, 48);
+    setUpdated("updated-fuel", f.week ? `pesquisa ANP ${f.week}` : timeAgo(f.updated_at), weekEnd(f.week) && isStale(weekEnd(f.week), 24 * 16) ? null : f.updated_at, 48, f.checking);
     if(gas){
       setTile("tile-fuel", brl(gas.min), `Menor preço, em ${escapeHtml(gas.stations[0].date)}`);
     }
@@ -1094,14 +1129,15 @@ function renderCookingGas(gas, survey){
 async function loadAlerts(){
   try{
     const a = await loadData("alerts.json");
-    const staleNote = isStale(a.updated_at, 6)
+    const staleNote = isStale(a.updated_at, 6) && !a.checking
       ? `<div class="alert stale-note small">⚠ Não conseguimos consultar os alertas do INMET ${timeAgo(a.updated_at) || "recentemente"}. Confira em <a href="https://alertas2.inmet.gov.br/" target="_blank" rel="noopener">alertas2.inmet.gov.br</a>.</div>` : "";
     // Only redraw when something changed: keeps "Ver detalhes" open and avoids repeating it to screen readers
     // One warning per event: when INMET publishes the same storm at two grades, or "Chuvas Intensas"
     // next to a "Tempestade" (same weather), show the most serious (the collector does this too)
     const rank = {severe:0, danger:1, potential:2}, seen = new Set();
     const group = (x) => { const k = (x.event || x.title || "").toLowerCase(); return /tempestade|chuva|granizo|vendaval/.test(k) ? "tempestade" : k; };
-    const alerts = [...(a.alerts || [])].sort((x, y) => (rank[x.level] ?? 3) - (rank[y.level] ?? 3))
+    const now = nowLocal().replace("T", " ");
+    const alerts = (a.alerts || []).filter(x => !x.end || String(x.end) > now).sort((x, y) => (rank[x.level] ?? 3) - (rank[y.level] ?? 3))
       .filter(x => { const k = group(x); if(seen.has(k)) return false; seen.add(k); return true; });
     // One box for the most serious warning, with the milder ones as a line inside it.
     // Warnings of the same grade keep a box each: neither should look less important
@@ -1160,17 +1196,18 @@ async function loadFires(){
     const q = await loadData("fires.json");
     if(q.total == null) throw 0;
     const plural = q.total > 1 ? "s" : "";
-    setUpdated("updated-fires", timeAgo(q.updated_at), q.updated_at, 8);
+    setUpdated("updated-fires", timeAgo(q.updated_at), q.updated_at, 8, q.checking);
     setTile("tile-fires", q.total ? `${q.total} foco${plural} de fogo` : "Nenhuma perto",
       q.total ? `O mais perto a ${fmt(q.fires[0].km, 0)} km da cidade` : "Nos últimos 2 dias", q.total ? "var(--warn)" : GREEN);
     promote("row-fires", q.total > 0);
     if(!q.total){
-      $("#fires").innerHTML = `<div class="kpi" style="color:var(--ok)">0<small> focos</small></div><p class="small muted">Os satélites não viram nenhum foco de fogo até ${q.radius_km} km da cidade nos últimos 2 dias.</p>`;
+      draw("#fires", `<div class="kpi" style="color:var(--ok)">0<small> focos</small></div><p class="small muted">Os satélites não viram nenhum foco de fogo até ${q.radius_km} km da cidade nos últimos 2 dias.</p>`);
       return;
     }
-    $("#fires").innerHTML = `<div class="kpi" style="color:var(--bad)">${q.total}<small> foco${plural} de fogo até ${q.radius_km} km, nos últimos 2 dias</small></div>
+    const redrawn = draw("#fires", `<div class="kpi" style="color:var(--bad)">${q.total}<small> foco${plural} de fogo até ${q.radius_km} km, nos últimos 2 dias</small></div>
       <div class="map short" id="fire-map" style="margin-top:8px"></div>
-      <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>${escapeHtml(f.city || "—")}, a ${fmt(f.km)} km <span class="muted">${escapeHtml(localFromUtc(f.detected_utc))}</span></li>`).join("")}</ul>`;
+      <ul class="list small">${q.fires.slice(0, 5).map(f => `<li>${escapeHtml(f.city || "—")}, a ${fmt(f.km)} km <span class="muted">${escapeHtml(localFromUtc(f.detected_utc))}</span></li>`).join("")}</ul>`);
+    if(!redrawn && fireMap) return;   // same fires: keep the map that is already there
     if(await loadLeaflet()){
       fireMap = L.map("fire-map", {scrollWheelZoom:false}).setView([LAT, LON], 9);
       L.tileLayer(BASEMAP, {maxZoom:13, attribution:BASEMAP_CREDIT}).addTo(fireMap);
@@ -1216,7 +1253,7 @@ async function loadDengue(){
         <div class="mini"><span class="small muted">Notificados em ${d.year}</span><b>${d.year_total.toLocaleString(LOCALE)}</b></div>
         <div class="mini"><span class="small muted">Casos a cada 100 mil moradores (semana)</span><b>${fmt(last.per_100k)}</b></div></div>
       <p class="small muted" style="margin:8px 0 0">Dados do InfoDengue (Fiocruz e FGV), semana de ${noonOf(last.start).toLocaleDateString(LOCALE)}. Os casos demoram a ser registrados, por isso mostramos uma estimativa.</p></details>`);
-    setUpdated("updated-dengue", `semana de ${shortDate(last.start)}`, isStale(last.start + "T12:00-03:00", 24 * 21) ? null : d.updated_at, 48);
+    setUpdated("updated-dengue", `semana de ${shortDate(last.start)}`, isStale(last.start + "T12:00-03:00", 24 * 21) ? null : d.updated_at, 48, d.checking);
     setTile("tile-dengue", ({1:"Situação tranquila", 2:"Atenção", 3:"Está se espalhando", 4:"Epidemia"})[last.level] || levelName, `Alerta ${levelName.toLowerCase()}`, levelColor);
   }catch(e){}
 }
@@ -1282,8 +1319,8 @@ function eventItem(e, today, brief = false){
 async function loadEvents(){
   await manualLoaded;
   const today = todayIso();
-  let collected = [], updated = "";
-  try{ const d = await loadData("events.json"); collected = d.events || []; updated = d.updated_at; }catch(e){}
+  let collected = [], updated = "", checking = false;
+  try{ const d = await loadData("events.json"); collected = d.events || []; updated = d.updated_at; checking = d.checking; }catch(e){}
   // manual.json events: same shape, featured ones first
   const handPicked = (manual.events || []).map(e => ({...e, start:e.date, end:e.date, free:e.free, source:"manual"}));
   // Order: featured, then dated events by day, then long-running ones already open ("até 31 dez"), then undated posts
@@ -1300,16 +1337,16 @@ async function loadEvents(){
   const runningHead = `<li class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:14px">Em cartaz e outros anúncios</li>`;
   const items = dated.map(e => eventItem(e, today)).concat(running.length ? [runningHead, ...running.map(e => eventItem(e, today))] : []);
   const shown = items.slice(0, items[VISIBLE - 1] === runningHead ? VISIBLE - 1 : VISIBLE), rest = items.slice(shown.length);
-  $("#events").innerHTML = shown.join("");
-  $("#events-rest").innerHTML = rest.join("");
+  draw("#events", shown.join(""));
+  draw("#events-rest", rest.join(""));
   $("#events-more").hidden = !rest.length;
   setMoreLabel("#events-more", `Ver mais ${rest.filter(x => x !== runningHead).length} eventos`);
-  if(updated) setUpdated("updated-events", timeAgo(updated), updated, 24);
+  if(updated) setUpdated("updated-events", timeAgo(updated), updated, 24, checking);
   // Summary: what's coming up next (skip long-running ones that already started)
   const next = all.filter(e => rank(e) <= 1).slice(0, 3);
   if(next.length){
     $("#summary-events-card").hidden = false;
-    $("#summary-events").innerHTML = next.map(e => eventItem(e, today, true)).join("");
+    draw("#summary-events", next.map(e => eventItem(e, today, true)).join(""));
   }
 }
 
@@ -1319,12 +1356,12 @@ async function loadNews(){
     const n = await loadData("news.json");
     if(!n.news?.length) throw 0;
     const rest = n.news.slice(5, 12);
-    $("#news").innerHTML = n.news.slice(0, 5).map(newsItem).join("");
-    $("#news-rest").innerHTML = rest.map(newsItem).join("");
+    draw("#news", n.news.slice(0, 5).map(newsItem).join(""));
+    draw("#news-rest", rest.map(newsItem).join(""));
     $("#news-more").hidden = !rest.length;
     setMoreLabel("#news-more", `Ver mais ${rest.length} notícias`);
-    $("#tile-news").innerHTML = n.news.slice(0, 3).map(newsItem).join("");
-    setUpdated("updated-news", timeAgo(n.updated_at), n.updated_at, 12);
+    draw("#tile-news", n.news.slice(0, 3).map(newsItem).join(""));
+    setUpdated("updated-news", timeAgo(n.updated_at), n.updated_at, 12, n.checking);
   }catch(e){}
 }
 
@@ -1359,17 +1396,17 @@ async function loadContests(){
     const all = (d.notices || []).slice().sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date));
     if(!all.length) return;
     const VISIBLE = 3;
-    $("#contests").innerHTML = all.slice(0, VISIBLE).map(n => contestItem(n, today)).join("");
+    draw("#contests", all.slice(0, VISIBLE).map(n => contestItem(n, today)).join(""));
     const rest = all.slice(VISIBLE, 20);
-    $("#contests-rest").innerHTML = rest.map(n => contestItem(n, today)).join("");
+    draw("#contests-rest", rest.map(n => contestItem(n, today)).join(""));
     $("#contests-more").hidden = !rest.length;
     setMoreLabel("#contests-more", `Ver mais ${rest.length} publicações`);
     $("#card-contests").hidden = false;
     // Summary: only what still has time to act on; the card goes away when nothing is open
     const current = all.filter(n => (!n.deadline || n.deadline >= today) && rank(n) < 2);
-    $("#summary-contests").innerHTML = current.slice(0, 2).map(n => contestItem(n, today, true)).join("");
+    draw("#summary-contests", current.slice(0, 2).map(n => contestItem(n, today, true)).join(""));
     $("#summary-contests-card").hidden = !current.length;
-    setUpdated("updated-contests", timeAgo(d.updated_at), d.updated_at, 24);
+    setUpdated("updated-contests", timeAgo(d.updated_at), d.updated_at, 24, d.checking);
   }catch(e){}
 }
 
@@ -1641,16 +1678,30 @@ document.addEventListener("click", (ev) => {
 
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
-  loadWeather().then(loadAirQuality);
-  loadReservoir(); loadFuel(); loadAlerts(); loadFires(); loadNews(); loadDengue(); loadEvents(); loadContests(); loadHealth(); renderMarkets();
+  renderMarkets();
+  const weather = loadWeather();
+  weather.then(loadAirQuality);
+  return Promise.allSettled([weather, loadReservoir(), loadFuel(), loadAlerts(), loadFires(), loadNews(),
+    loadDengue(), loadEvents(), loadContests(), loadHealth()]);
 }
 setMoreLabel("#today-more", "Ver mais: ar, queimadas e feriado");
 manualLoaded = loadManual();
-refreshAll(); loadAds();
+// The service worker is installed after the data arrives, so it doesn't compete for a slow connection
+refreshAll().then(() => { if(canSave) navigator.serviceWorker.register("sw.js").catch(() => {}); });
+loadAds();
 setInterval(refreshAll, 10 * MINUTE);
+// The service worker finished looking for newer data: draw that card again with what it found
+const RELOAD = {"/data/reservoir":loadReservoir, "/data/fuel.json":loadFuel, "/data/alerts.json":loadAlerts, "/data/fires.json":loadFires,
+  "/data/news.json":loadNews, "/data/dengue.json":loadDengue, "/data/events.json":loadEvents, "/data/contests.json":loadContests,
+  "/data/health.json":loadHealth, "/data/manual.json":() => { manualLoaded = loadManual(); loadEvents(); },
+  "//api.open-meteo.com/":loadWeather, "//air-quality-api.open-meteo.com/":loadAirQuality, "//brasilapi.com.br/":loadCalendar};
+if(canSave) navigator.serviceWorker.addEventListener("message", (ev) => {
+  if(!ev.data?.checked) return;
+  finishedChecks.add(ev.data.id);
+  Object.keys(RELOAD).filter(part => ev.data.checked.includes(part)).forEach(part => RELOAD[part]());
+});
 setInterval(() => { if(radar.map) loadRadar(); }, 10 * MINUTE);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) refreshAll(); });
-if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
 <script data-goatcounter="https://bragancapaulistaagora.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
