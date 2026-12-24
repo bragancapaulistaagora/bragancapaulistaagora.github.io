@@ -1,5 +1,5 @@
 {
- "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese. markets: weekly street markets; weekday 0 = Sunday ... 6 = Saturday; address is optional, for the map link. market_changes: what is different on a given date (cancel: names of that day's markets that will not open; add: extra ones, same shape as markets; time_note replaces the hours on screen when they are not confirmed, open/close still say when to stop showing it). market_notice: text above the list, shown up to and including the date in until.",
+ "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese. markets: weekly street markets; weekday 0 = Sunday ... 6 = Saturday; address is optional, for the map link. market_changes: what is different on a given date (cancel: names of that day's markets that will not open; add: extra ones, same shape as markets; time_note replaces the hours on screen when they are not confirmed, open/close still say when to stop showing it). market_notice and health_notice: text above the street markets / health units, shown up to and including the date in until. clinics_closed: weekdays when the clinics (postos) do not open; the home page says so on those days.",
  "events": [],
  "local_dates": [
   {
@@ -98,7 +98,8 @@
   "until": "2027-01-06",
   "title": "Feiras no fim de ano:",
   "text": "a Feira Noturna não abre em 24 e 31/12 e volta em 7/1. A Ceasinha não abre em 24, 28 e 31/12; a de segunda (28) passa para terça (29). O Parque dos Estados tem feira extra em 24 e 31/12. As feiras de sábado seguem normais.",
-  "link": "https://www.braganca.sp.gov.br/assuntos/desenvolvimento-dos-agronegocios/ceasa-e-feiras-terao-alteracoes-no-funcionamento-durante-as-festas-de-fim-de-ano"
+  "link": "https://www.braganca.sp.gov.br/assuntos/desenvolvimento-dos-agronegocios/ceasa-e-feiras-terao-alteracoes-no-funcionamento-durante-as-festas-de-fim-de-ano",
+  "link_text": "Ver o aviso da prefeitura"
  },
  "market_changes": [
   {"date": "2026-12-24", "cancel": ["Ceasinha", "Feira Noturna"], "add": [{"name": "Feira livre, edição extra", "place": "Parque dos Estados", "open": "06:00", "close": "13:00", "time_note": "horário a confirmar", "sells": "frutas, verduras e comida. Aos sábados, vai das 6h às 12h"}]},
@@ -106,6 +107,14 @@
   {"date": "2026-12-29", "add": [{"name": "Ceasinha", "place": "Posto de Monta", "address": "Parque de Exposições Dr. Fernando Costa", "open": "06:00", "close": "12:00", "sells": "frutas e verduras, atacado e varejo. No lugar de segunda-feira"}]},
   {"date": "2026-12-31", "cancel": ["Ceasinha", "Feira Noturna"], "add": [{"name": "Feira livre, edição extra", "place": "Parque dos Estados", "open": "06:00", "close": "13:00", "time_note": "horário a confirmar", "sells": "frutas, verduras e comida. Aos sábados, vai das 6h às 12h"}]}
  ],
+ "health_notice": {
+  "until": "2027-01-03",
+  "title": "Postos no fim de ano:",
+  "text": "os postos de saúde não abrem em 24, 25 e 31/12 e em 1º/1. De 28 a 30/12 atendem normalmente, e depois voltam em 4/1. Para urgência, as UPAs Bom Jesus e Vila Davi e o pronto-socorro da Santa Casa funcionam todos os dias.",
+  "link": "https://www.atibaia.com.br/noticia/o-que-abre-e-fecha-no-natal-e-ano-novo-em-braganca-paulista",
+  "link_text": "Ver a notícia no Atibaia.com.br"
+ },
+ "clinics_closed": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
  "_examples": {
   "events": [
    {

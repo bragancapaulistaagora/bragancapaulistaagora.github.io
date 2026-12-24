@@ -126,6 +126,7 @@ main.wrap:focus{outline:none}
 .card h2 .updated{font-size:.875rem;font-weight:400;color:var(--muted);text-align:right}
 .stale{color:var(--warn);font-weight:700}
 .alert.stale-note{background:var(--card);color:var(--ink);border:1px solid var(--warn)}
+#health-notice .alert{margin-top:14px}
 .muted{color:var(--muted)} .small{font-size:.9375rem}
 .skeleton{color:var(--muted);font-size:.8125rem}
 .kpi{font-size:2.75rem;font-weight:300;letter-spacing:-1px;line-height:1.05}
@@ -403,7 +404,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
           <li id="row-market" hidden><a class="tile" href="#cidade" data-card="card-markets" data-count="atalho-feira"><svg class="ic" aria-hidden="true"><use href="#i-basket"/></svg><div><span class="tile-label">Feira hoje</span><div id="tile-market"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#transito" data-card="card-fuel" data-count="atalho-gasolina-mais-barata"><svg class="ic" aria-hidden="true"><use href="#i-pump"/></svg><div><span class="tile-label">Gasolina</span><div id="tile-fuel"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li id="row-gas" hidden><a class="tile" href="#transito" data-card="gas-card" data-count="atalho-gas"><svg class="ic" aria-hidden="true"><use href="#i-gas"/></svg><div><span class="tile-label">Gás de cozinha</span><div id="tile-gas"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
-          <li><a class="tile" href="#cidade" data-card="card-health" data-count="atalho-saude"><svg class="ic" aria-hidden="true"><use href="#i-health"/></svg><div><span class="tile-label">Saúde</span><div><b>Postos e telefones úteis</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
+          <li><a class="tile" href="#cidade" data-card="card-health" data-count="atalho-saude"><svg class="ic" aria-hidden="true"><use href="#i-health"/></svg><div><span class="tile-label">Saúde</span><div id="tile-health"><b>Postos e telefones úteis</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#transito" data-card="card-traffic" data-count="atalho-transito"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><div><span class="tile-label">Trânsito</span><div id="tile-traffic"><b>Ver o mapa ao vivo</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#agua" data-card="card-reservoir" data-count="atalho-represa"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><div><span class="tile-label">Represa</span><div id="tile-reservoir"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
           <li><a class="tile" href="#cidade" data-card="card-dengue" data-count="atalho-dengue"><svg class="ic" aria-hidden="true"><use href="#i-bug"/></svg><div><span class="tile-label">Dengue</span><div id="tile-dengue"><b>--</b></div></div><svg class="ic go" aria-hidden="true"><use href="#i-next"/></svg></a></li>
@@ -520,6 +521,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
           <li><a href="tel:180"><b>180</b><span>Ligue 180</span><small>violência contra a mulher</small></a></li>
           <li><a href="tel:188"><b>188</b><span>CVV</span><small>apoio emocional</small></a></li>
         </ul>
+        <div id="health-notice"></div>
         <div id="health"></div>
       </section>
       <section class="card" id="events-card" hidden>
@@ -1414,7 +1416,14 @@ async function loadContests(){
 let manual = {}, manualLoaded = Promise.resolve();
 async function loadManual(){
   try{ manual = await loadData("manual.json"); }catch(e){ return; }
-  loadCalendar(); renderMarkets();
+  loadCalendar(); renderMarkets(); renderHealthNotice();
+}
+// Holiday notice written by hand: goes away by itself after its "until" date
+const noticeHtml = (n) => !n || todayIso() > n.until ? ""
+  : `<div class="alert stale-note small"><b>${escapeHtml(n.title)}</b> ${escapeHtml(n.text)} <a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">${escapeHtml(n.link_text || "Saiba mais")}</a></div>`;
+function renderHealthNotice(){
+  draw("#health-notice", noticeHtml(manual.health_notice));
+  setTile("tile-health", "Postos e telefones úteis", (manual.clinics_closed || []).includes(todayIso()) ? "Postos fechados hoje, UPAs abertas" : "");
 }
 
 /* ---------------- weekly street markets (data/manual.json) ---------------- */
@@ -1445,9 +1454,7 @@ function renderMarkets(){
   }
   const dayHtml = ({i, items}) => items.map(m => `<li><span class="when">${i === 0 ? (openNow(m) ? "Aberta agora" : "Hoje") : i === 1 ? "Amanhã" : WEEKDAYS[(today + i) % 7].replace(/^./, c => c.toUpperCase()) + (m.date ? ` (${m.date})` : "")}, ${i === 0 && openNow(m) ? "até " + hourText(m.close) : hours(m)}</span>
     <b>${escapeHtml(m.place)}</b><div class="small muted">${escapeHtml(m.name)}: ${escapeHtml(m.sells)}${mapLink(m.place, m.address || m.place)}</div></li>`).join("");
-  const n = manual.market_notice, notice = !n || todayIso() > n.until ? ""
-    : `<div class="alert stale-note small"><b>${escapeHtml(n.title)}</b> ${escapeHtml(n.text)} <a href="${escapeHtml(n.link)}" target="_blank" rel="noopener">Ver o aviso da prefeitura</a></div>`;
-  draw("#markets", `${notice}<ul class="list">${days.slice(0, 2).map(dayHtml).join("")}</ul>
+  draw("#markets", `${noticeHtml(manual.market_notice)}<ul class="list">${days.slice(0, 2).map(dayHtml).join("")}</ul>
     <details><summary>Ver a semana toda</summary><ul class="list">${days.slice(2).map(dayHtml).join("")}</ul></details>
     <p class="small muted" style="margin:4px 0 0">Dias e horários informados pela prefeitura. Podem mudar em feriados.</p>`);
   $("#card-markets").hidden = false;
@@ -1696,7 +1703,7 @@ document.addEventListener("click", (ev) => {
 
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
-  renderMarkets();
+  renderMarkets(); renderHealthNotice();
   const weather = loadWeather();
   weather.then(loadAirQuality);
   return Promise.allSettled([weather, loadReservoir(), loadFuel(), loadAlerts(), loadFires(), loadNews(),
