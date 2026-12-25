@@ -12,13 +12,12 @@
   {
    "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
    "event": "Tempestade",
-   "start": "2026-12-23 00:00:00.0",
-   "end": "2026-12-24 23:59:00.0",
-   "description": "INMET publica aviso iniciando em: 23/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
+   "start": "2026-12-25 00:00:00.0",
+   "end": "2026-12-25 23:59:00.0",
+   "description": "INMET publica aviso iniciando em: 25/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
    "level": "potential",
-   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56825"
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56838"
   }
  ],
- "updated_at": "2026-12-24T21:07-03:00",
- "last_error": "2026-12-24T23:38-03:00: <urlopen error timed out>"
+ "updated_at": "2026-12-25T01:07-03:00"
 }
