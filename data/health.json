@@ -239,5 +239,6 @@
    "hours": "segunda a sexta, das 7h30 às 17h"
   }
  ],
- "updated_at": "2026-12-18T11:13-03:00"
+ "updated_at": "2026-12-18T11:13-03:00",
+ "last_error": "2026-12-25T11:37-03:00: HTTP Error 403: Forbidden"
 }
