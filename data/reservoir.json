@@ -1,7 +1,7 @@
 {
  "reference_date": "2026-12-25",
  "volume_pct": 75.9,
- "change": 0.35445,
+ "change": 0.35483,
  "rain_day_mm": 0.0,
  "rain_month_mm": 275.775,
  "rain_month_avg_mm": 209.34239,
@@ -12,15 +12,15 @@
   "nivel": null,
   "vazaoNoPonto": null,
   "volume": null,
-  "volumeUtilArmazenadoPorcentagem": 75.86294,
-  "volumeUtilArmazenadoHm3": 745.02865,
-  "volumeTotalArmazenado": 1256.43732,
+  "volumeUtilArmazenadoPorcentagem": 75.86332,
+  "volumeUtilArmazenadoHm3": 745.03239,
+  "volumeTotalArmazenado": 1256.44106,
   "vazaoCaptada": 30.7178,
   "vazaoProduzida": 30.68,
   "vazaoJusante": 8.19,
   "vazaoNatural": 81.845,
   "vazaoAfluente": 81.845,
-  "variacaoVolumeUtil": 0.35445,
+  "variacaoVolumeUtil": 0.35483,
   "chuvaAcumuladaNoMes": 275.775,
   "chuvaMediaHistorica": 209.34239,
   "vazaoJusanteNoMes": 2.6156,
@@ -30,5 +30,5 @@
   "vazaoProduzidaNoMes": 30.3324,
   "vazaoRetiradaNoMes": 30.3608
  },
- "updated_at": "2026-12-25T07:37-03:00"
+ "updated_at": "2026-12-25T08:37-03:00"
 }
