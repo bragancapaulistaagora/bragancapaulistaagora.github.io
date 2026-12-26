@@ -8,7 +8,7 @@ Real-time dashboard for Bragança Paulista (SP, Brazil): weather, rain radar, re
 
 | Section | Source | Updated |
 |---|---|---|
-| Current weather, hourly and 7-day forecast, UV, air quality | [Open-Meteo](https://open-meteo.com/) | in the browser, every 10 min (the static forecast page: every 3 h) |
+| Current weather, hourly and 7-day forecast, UV, air quality | [Open-Meteo](https://open-meteo.com/) | in the browser, every 10 min (the static forecast page: every 3 h, and so is `data/weather.json`, the copy shown when Open-Meteo refuses a visitor for asking too much) |
 | Rain radar | [RainViewer](https://www.rainviewer.com/) | in the browser, every 10 min |
 | Cantareira reservoir level and history | [Sabesp](https://mananciais.sabesp.com.br/) | every 30 min |
 | Fuel prices per gas station | [ANP](https://www.gov.br/anp/) weekly survey | weekly |

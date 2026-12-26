@@ -17,7 +17,8 @@ Sources:
   - Prefeitura .... free events announced on the city hall website
   - Querido Diário  public job contests (concursos) in the city's official gazette
   - Prefeitura .... public health units: clinics and UPAs, with phones and opening hours
-  - Open-Meteo .... 7-day forecast, for the static previsao.html page
+  - Open-Meteo .... 7-day forecast, for the static previsao.html page, and the full forecast
+                    (weather.json), used by index.html when Open-Meteo refuses the visitor
                     (the main page fetches the weather itself, in the browser)
 
 Usage:
@@ -760,6 +761,19 @@ def collect_forecast():
     return {"days": days}
 
 
+def collect_weather():
+    """The same answer the browser asks for in loadWeather() (index.html): keep both field lists equal."""
+    url = (f"https://api.open-meteo.com/v1/forecast?latitude={LAT}&longitude={LON}"
+           "&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,"
+           "wind_speed_10m,wind_gusts_10m,is_day,uv_index"
+           "&hourly=temperature_2m,precipitation_probability,weather_code,is_day"
+           "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,"
+           "precipitation_probability_max,sunrise,sunset,uv_index_max"
+           "&timezone=America%2FSao_Paulo&forecast_days=7")
+    d = json.loads(fetch(url))
+    return {key: d[key] for key in ("current", "hourly", "daily")}
+
+
 # ---------------------------------------------------------------- Diário Oficial: concursos (Querido Diário)
 QD_API = "https://api.queridodiario.org.br"
 # The city's own gazette platform: its PDFs open in the browser (Querido Diário's download instead)
@@ -999,11 +1013,12 @@ COLLECTORS = {
     "dengue": ("dengue.json", collect_dengue),
     "events": ("events.json", collect_events),
     "forecast": ("forecast.json", collect_forecast),
+    "weather": ("weather.json", collect_weather),
     "contests": ("contests.json", collect_contests),
     "health": ("health.json", collect_health),
 }
 # Slow-changing sources are downloaded only every few hours (keep these >= HEARTBEAT_HOURS)
-MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3, "contests": 3, "health": 168}
+MIN_INTERVAL_HOURS = {"fuel": 12, "dengue": 6, "events": 3, "forecast": 3, "weather": 3, "contests": 3, "health": 168}
 
 
 def updated_recently(filename, hours):
