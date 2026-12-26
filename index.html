@@ -800,6 +800,16 @@ function applySky(){
   document.querySelector('meta[name="theme-color"]').content = top;   // phone status bar matches the sky
 }
 
+// Open-Meteo refuses a connection that asked too much that day (mobile carriers share one address among many
+// phones). Then use the copy our collector takes every 3 hours, unless the one saved on the phone is newer.
+async function getForecast(url){
+  const own = await getJSON(url).catch(() => null);
+  if(own && (!own.saved || own.checking || new Date(nowLocal()) - new Date(own.current.time) < HOUR)) return own;
+  const backup = await loadData("weather.json").catch(() => null);
+  if(!backup?.current || own?.current.time >= backup.current.time){ if(own) return own; throw 0; }
+  backup.saved = true;
+  return backup;
+}
 async function loadWeather(){
   try{
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}` +
@@ -807,7 +817,7 @@ async function loadWeather(){
       `&hourly=temperature_2m,precipitation_probability,weather_code,is_day` +
       `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,sunrise,sunset,uv_index_max` +
       `&timezone=${encodeURIComponent(TZ)}&forecast_days=7`;
-    const d = await getJSON(url), daily = d.daily, hourly = d.hourly;
+    const d = await getForecast(url), daily = d.daily, hourly = d.hourly;
     let cur = d.current;
     const measured = cur.time, now = d.saved ? nowLocal() : measured;
     // A saved copy can be hours or days old: drop the days that are over and, after an hour,
@@ -1027,6 +1037,7 @@ async function loadReservoir(){
           ${yearAgo}
         </div>
       </div>
+      ${v >= RESERVOIR_BANDS[0][0] ? `<p class="small muted" style="margin:12px 0 0">Represa cheia não impede falta de água em dias muito quentes: a rede tem um limite de quanto consegue entregar.</p>` : ""}
       <details><summary>Ver mais detalhes</summary>
       ${r.rain_month_mm != null ? `<div class="two" style="margin-top:10px">
         <div class="mini"><span class="small muted">Chuva no mês</span><b>${fmt(r.rain_month_mm, 0)} mm</b></div>
@@ -1727,7 +1738,7 @@ setInterval(refreshAll, 10 * MINUTE);
 const RELOAD = {"/data/reservoir":loadReservoir, "/data/fuel.json":loadFuel, "/data/alerts.json":loadAlerts, "/data/fires.json":loadFires,
   "/data/news.json":loadNews, "/data/dengue.json":loadDengue, "/data/events.json":loadEvents, "/data/contests.json":loadContests,
   "/data/health.json":loadHealth, "/data/manual.json":() => { manualLoaded = loadManual(); loadEvents(); },
-  "//api.open-meteo.com/":loadWeather, "//air-quality-api.open-meteo.com/":loadAirQuality, "//brasilapi.com.br/":loadCalendar};
+  "//api.open-meteo.com/":loadWeather, "/data/weather.json":loadWeather, "//air-quality-api.open-meteo.com/":loadAirQuality, "//brasilapi.com.br/":loadCalendar};
 if(canSave) navigator.serviceWorker.addEventListener("message", (ev) => {
   if(!ev.data?.checked) return;
   finishedChecks.add(ev.data.id);
