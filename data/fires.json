@@ -1,23 +1,6 @@
 {
  "radius_km": 40,
- "total": 2,
- "fires": [
-  {
-   "lat": -22.97666,
-   "lon": -46.71896,
-   "km": 18.3,
-   "city": "Itatiba",
-   "detected_utc": "2026-12-24 17:32:00",
-   "satellite": "NOAA-20"
-  },
-  {
-   "lat": -23.2418,
-   "lon": -46.76188,
-   "km": 39.2,
-   "city": "Campo Limpo Paulista",
-   "detected_utc": "2026-12-24 17:32:00",
-   "satellite": "NOAA-20"
-  }
- ],
- "updated_at": "2026-12-25T19:07-03:00"
+ "total": 0,
+ "fires": [],
+ "updated_at": "2026-12-25T21:07-03:00"
 }
