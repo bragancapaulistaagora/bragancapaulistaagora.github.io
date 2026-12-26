@@ -15,8 +15,8 @@
   "volumeUtilArmazenadoPorcentagem": 76.03434,
   "volumeUtilArmazenadoHm3": 746.71193,
   "volumeTotalArmazenado": 1258.1206,
-  "vazaoCaptada": 30.2348,
-  "vazaoProduzida": 30.19,
+  "vazaoCaptada": 29.7011,
+  "vazaoProduzida": 29.64,
   "vazaoJusante": 8.77,
   "vazaoNatural": 59.944,
   "vazaoAfluente": 59.944,
@@ -27,8 +27,8 @@
   "vazaoJusanteMediaHistorica": 8.95016,
   "vazaoNaturalNoMes": 99.993,
   "vazaoNaturalMediaHistorica": 50.0,
-  "vazaoProduzidaNoMes": 30.28923,
-  "vazaoRetiradaNoMes": 30.3188
+  "vazaoProduzidaNoMes": 30.24692,
+  "vazaoRetiradaNoMes": 30.27775
  },
- "updated_at": "2026-12-26T07:37-03:00"
+ "updated_at": "2026-12-26T09:37-03:00"
 }
