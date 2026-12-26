@@ -19,5 +19,6 @@
    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56815"
   }
  ],
- "updated_at": "2026-12-26T03:07-03:00"
+ "updated_at": "2026-12-26T03:07-03:00",
+ "last_error": "2026-12-26T05:38-03:00: <urlopen error timed out>"
 }
