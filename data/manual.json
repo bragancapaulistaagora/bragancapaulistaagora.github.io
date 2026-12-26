@@ -1,5 +1,5 @@
 {
- "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese. markets: weekly street markets; weekday 0 = Sunday ... 6 = Saturday; address is optional, for the map link. market_changes: what is different on a given date (cancel: names of that day's markets that will not open; add: extra ones, same shape as markets; time_note replaces the hours on screen when they are not confirmed, open/close still say when to stop showing it). market_notice and health_notice: text above the street markets / health units, shown up to and including the date in until. clinics_closed: weekdays when the clinics (postos) do not open; the home page says so on those days.",
+ "_help": "The only file edited by hand (optional). Empty lists [] hide their section on the site. Dates use YYYY-MM-DD; texts are shown to visitors, so write them in Portuguese. markets: weekly street markets; weekday 0 = Sunday ... 6 = Saturday; address is optional, for the map link. market_changes: what is different on a given date (cancel: names of that day's markets that will not open; add: extra ones, same shape as markets; time_note replaces the hours on screen when they are not confirmed, open/close still say when to stop showing it). market_notice and health_notice: text above the street markets / health units, shown up to and including the date in until. clinics_closed: weekdays when the clinics (postos) do not open; the home page says so on those days. fuel_notice: same, above the fuel prices; it also goes away as soon as a survey other than the one in week arrives.",
  "events": [],
  "local_dates": [
   {
@@ -115,6 +115,14 @@
   "link_text": "Ver a notícia no Atibaia.com.br"
  },
  "clinics_closed": ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"],
+ "fuel_notice": {
+  "week": "13/12 a 19/12/2026",
+  "until": "2026-12-30",
+  "title": "Próxima pesquisa em 29/12:",
+  "text": "por causa do Natal, a ANP não divulgou preços novos na sexta (25). Eles saem na terça (29) e podem aparecer aqui só no dia seguinte.",
+  "link": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
+  "link_text": "Ver o aviso da ANP"
+ },
  "_examples": {
   "events": [
    {
