@@ -484,6 +484,7 @@ footer .emergency a{color:var(--ink);font-weight:700}
     <div class="grid">
       <section class="card wide" id="card-fuel">
         <h2>Combustível <span class="updated" id="updated-fuel"></span></h2>
+        <div id="fuel-notice"></div>
         <div id="fuel"><span class="skeleton">Aguardando a primeira coleta…</span></div>
       </section>
       <section class="card wide" id="gas-card" hidden>
@@ -1072,10 +1073,17 @@ function fuelChange(p, withText = false){
   return `<span class="small" style="color:${up ? "var(--bad)" : "var(--ok)"}">${up ? "▲" : "▼"} ${brl(Math.abs(diff))}${withText ? " na semana" : ""}</span>`;
 }
 
+// Only while the survey on screen is the one the notice talks about: new prices make it go away
+let fuelWeek = "";
+function renderFuelNotice(){
+  const n = manual.fuel_notice;
+  draw("#fuel-notice", n && n.week === fuelWeek ? noticeHtml(n) : "");
+}
 async function loadFuel(){
   try{
     const f = await loadData("fuel.json");
     if(!f.products?.length) throw 0;
+    fuelWeek = f.week; renderFuelNotice();
     f.products.forEach(p => { p.product = FUEL_ALIASES[p.product] || p.product; });
     renderCookingGas(f.products.find(p => p.product === COOKING_GAS), f);
     f.products = f.products.filter(p => p.product !== COOKING_GAS);
@@ -1416,7 +1424,7 @@ async function loadContests(){
 let manual = {}, manualLoaded = Promise.resolve();
 async function loadManual(){
   try{ manual = await loadData("manual.json"); }catch(e){ return; }
-  loadCalendar(); renderMarkets(); renderHealthNotice();
+  loadCalendar(); renderMarkets(); renderHealthNotice(); renderFuelNotice();
 }
 // Holiday notice written by hand: goes away by itself after its "until" date
 const noticeHtml = (n) => !n || todayIso() > n.until ? ""
@@ -1703,7 +1711,7 @@ document.addEventListener("click", (ev) => {
 
 /* ---------------- start & auto-refresh ---------------- */
 function refreshAll(){
-  renderMarkets(); renderHealthNotice();
+  renderMarkets(); renderHealthNotice(); renderFuelNotice();
   const weather = loadWeather();
   weather.then(loadAirQuality);
   return Promise.allSettled([weather, loadReservoir(), loadFuel(), loadAlerts(), loadFires(), loadNews(),
