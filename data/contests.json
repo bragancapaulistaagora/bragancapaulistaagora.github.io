@@ -332,23 +332,9 @@
    "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-28/cb24391a01d03dd8c58662319e2f099d372cea1c.pdf",
    "edition": "2382",
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-28/ed-2382-900398-17900e008314.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 01)",
-   "kind": "posse",
-   "title": "Convocação para posse",
-   "roles": [
-    "Operador de Monitoramento"
-   ],
-   "deadline": "2026-11-05",
-   "date": "2026-10-27",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-27/9e2847284c1c70efed24c9d5aa842d688274e23e.pdf",
-   "edition": "2381",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-27/ed-2381-899810-a33dc1f00dbb.pdf"
   }
  ],
  "gazettes_read": [
-  "https://data.queridodiario.ok.org.br/3507605/2026-10-27/9e2847284c1c70efed24c9d5aa842d688274e23e.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-10-28/cb24391a01d03dd8c58662319e2f099d372cea1c.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-11-03/bc25aa395fc8414d0da6a46407d9b17aa8b8fc9c.txt",
@@ -366,5 +352,5 @@
   "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-12-23/ad61b683d1796148017f45d0047723cfada81a71.txt"
  ],
- "updated_at": "2026-12-26T21:37-03:00"
+ "updated_at": "2026-12-27T00:38-03:00"
 }
