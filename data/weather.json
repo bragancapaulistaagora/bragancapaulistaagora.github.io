@@ -1,14 +1,14 @@
 {
  "current": {
-  "time": "2026-12-27T01:00",
+  "time": "2026-12-27T04:30",
   "interval": 900,
-  "temperature_2m": 21.4,
-  "relative_humidity_2m": 84,
-  "apparent_temperature": 23.9,
+  "temperature_2m": 20.8,
+  "relative_humidity_2m": 80,
+  "apparent_temperature": 22.5,
   "precipitation": 0.0,
   "weather_code": 0,
-  "wind_speed_10m": 4.3,
-  "wind_gusts_10m": 11.5,
+  "wind_speed_10m": 5.6,
+  "wind_gusts_10m": 12.6,
   "is_day": 0,
   "uv_index": 0.0
  },
@@ -940,12 +940,12 @@
   "uv_index_max": [
    9.85,
    9.8,
+   9.75,
    9.8,
    9.8,
-   9.8,
-   8.8,
-   8.45
+   9.45,
+   8.95
   ]
  },
- "updated_at": "2026-12-27T01:08-03:00"
+ "updated_at": "2026-12-27T04:37-03:00"
 }
