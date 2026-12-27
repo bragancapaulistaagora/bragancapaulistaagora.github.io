@@ -3,11 +3,11 @@
   {
    "title": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
    "event": "Onda de Calor",
-   "start": "2026-12-23 12:25:00.0",
-   "end": "2026-12-28 18:00:00.0",
-   "description": "INMET publica aviso iniciando em: 23/12/2026 12:25. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
+   "start": "2026-12-27 08:45:00.0",
+   "end": "2026-12-29 23:59:00.0",
+   "description": "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
    "level": "severe",
-   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56875"
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56876"
   },
   {
    "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -16,8 +16,8 @@
    "end": "2026-12-27 23:59:00.0",
    "description": "INMET publica aviso iniciando em: 27/12/2026 00:00. Chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (40-60 km/h), e queda de granizo. Baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e de alagamentos.",
    "level": "potential",
-   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56864"
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56877"
   }
  ],
- "updated_at": "2026-12-27T08:37-03:00"
+ "updated_at": "2026-12-27T09:08-03:00"
 }
