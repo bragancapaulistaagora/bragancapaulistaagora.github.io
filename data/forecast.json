@@ -14,10 +14,10 @@
   },
   {
    "date": "2026-12-27",
-   "code": 80,
+   "code": 53,
    "max": 33,
    "min": 20,
-   "rain_mm": 3.4,
+   "rain_mm": 1.5,
    "rain_chance": 99,
    "wind_kmh": 15,
    "uv": 10,
@@ -29,9 +29,9 @@
    "code": 51,
    "max": 33,
    "min": 22,
-   "rain_mm": 0.6,
+   "rain_mm": 0.3,
    "rain_chance": 37,
-   "wind_kmh": 24,
+   "wind_kmh": 21,
    "uv": 10,
    "sunrise": "05:21",
    "sunset": "18:53"
@@ -39,11 +39,11 @@
   {
    "date": "2026-12-29",
    "code": 51,
-   "max": 34,
+   "max": 33,
    "min": 22,
-   "rain_mm": 0.2,
+   "rain_mm": 0.3,
    "rain_chance": 16,
-   "wind_kmh": 15,
+   "wind_kmh": 14,
    "uv": 10,
    "sunrise": "05:22",
    "sunset": "18:53"
@@ -55,29 +55,29 @@
    "min": 22,
    "rain_mm": 0.0,
    "rain_chance": 12,
-   "wind_kmh": 10,
+   "wind_kmh": 12,
    "uv": 10,
    "sunrise": "05:22",
    "sunset": "18:54"
   },
   {
    "date": "2026-12-31",
-   "code": 2,
+   "code": 1,
    "max": 34,
-   "min": 22,
+   "min": 23,
    "rain_mm": 0.0,
    "rain_chance": 10,
-   "wind_kmh": 12,
+   "wind_kmh": 13,
    "uv": 10,
    "sunrise": "05:23",
    "sunset": "18:54"
   },
   {
    "date": "2027-01-01",
-   "code": 45,
+   "code": 51,
    "max": 34,
    "min": 21,
-   "rain_mm": 0.0,
+   "rain_mm": 0.3,
    "rain_chance": 15,
    "wind_kmh": 18,
    "uv": 9,
@@ -85,5 +85,5 @@
    "sunset": "18:54"
   }
  ],
- "updated_at": "2026-12-26T20:07-03:00"
+ "updated_at": "2026-12-26T23:07-03:00"
 }
