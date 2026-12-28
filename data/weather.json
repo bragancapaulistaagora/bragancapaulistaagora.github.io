@@ -1,16 +1,16 @@
 {
  "current": {
-  "time": "2026-12-28T16:30",
+  "time": "2026-12-28T19:30",
   "interval": 900,
-  "temperature_2m": 27.4,
-  "relative_humidity_2m": 62,
-  "apparent_temperature": 29.1,
-  "precipitation": 0.03,
-  "weather_code": 51,
-  "wind_speed_10m": 13.1,
-  "wind_gusts_10m": 34.6,
-  "is_day": 1,
-  "uv_index": 3.75
+  "temperature_2m": 23.3,
+  "relative_humidity_2m": 87,
+  "apparent_temperature": 25.9,
+  "precipitation": 0.0,
+  "weather_code": 0,
+  "wind_speed_10m": 12.9,
+  "wind_gusts_10m": 24.1,
+  "is_day": 0,
+  "uv_index": 0.0
  },
  "hourly": {
   "time": [
@@ -947,5 +947,5 @@
    7.85
   ]
  },
- "updated_at": "2026-12-28T16:37-03:00"
+ "updated_at": "2026-12-28T19:37-03:00"
 }
