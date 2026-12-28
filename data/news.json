@@ -1,16 +1,16 @@
 {
  "news": [
   {
-   "title": "CANIL apreende motos no Parque Brasil apos tentativa de roubo",
-   "source": "Policial Padrão",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSktOdlkwWGJaZm9feWJ4b3BEOTVoY3hRcG90LWhFRlRXdFFNd1pxUmE0dVJwYklNbGFtLVRsTFltdkhDZ1lxd1R4aVJhOW1Nb1p4VGx1ektNbDVwaGxhRWJkMGdoRHVQQnBJQ21wcHdaQXhweWxfYTFsWTEyZU9xekc2M3VqalFNdFpEUU5BOUw0OHAtWWZfNXk0MHM5TEZyaVJHZGpaOA?oc=5",
-   "date": "2026-12-28T15:34:31-03:00"
-  },
-  {
    "title": "Defesa Civil atende ocorrência de queda de telhado em Bragança Paulista",
    "source": "Jornal Bragança Em Pauta",
    "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5aTTU1djFqSktEMzU2U1AwT3JvMlk3R3pIR0pvR21XdEFyM2NpTmM3cDQ1VlBCdVJwNlpLRjNiMTFVaDJmeVFyTmhtOFJwN2pjOWNHOGJ4Z3NiVnczTnI0UUdKWG9rTHBpUjRBWlNuYmlCNW9GNl9lQk1EalFvdw?oc=5",
    "date": "2026-12-28T15:01:55-03:00"
+  },
+  {
+   "title": "CANIL apreende motos no Parque Brasil apos tentativa de roubo",
+   "source": "Policial Padrão",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSktOdlkwWGJaZm9feWJ4b3BEOTVoY3hRcG90LWhFRlRXdFFNd1pxUmE0dVJwYklNbGFtLVRsTFltdkhDZ1lxd1R4aVJhOW1Nb1p4VGx1ektNbDVwaGxhRWJkMGdoRHVQQnBJQ21wcHdaQXhweWxfYTFsWTEyZU9xekc2M3VqalFNdFpEUU5BOUw0OHAtWWZfNXk0MHM5TEZyaVJHZGpaOA?oc=5",
+   "date": "2026-12-28T14:54:45-03:00"
   },
   {
    "title": "Parte de telhado cai em Bragança Paulista após chuva e ventos",
@@ -91,6 +91,5 @@
    "date": "2026-12-27T18:11:44-03:00"
   }
  ],
- "updated_at": "2026-12-28T15:37-03:00",
- "last_error": "2026-12-28T16:07-03:00: HTTP Error 503: Service Unavailable"
+ "updated_at": "2026-12-28T16:37-03:00"
 }
