@@ -1,15 +1,6 @@
 {
  "radius_km": 40,
- "total": 1,
- "fires": [
-  {
-   "lat": -23.03296,
-   "lon": -46.70189,
-   "km": 18.7,
-   "city": "Jarinu",
-   "detected_utc": "2026-12-26 17:36:00",
-   "satellite": "NOAA-21"
-  }
- ],
- "updated_at": "2026-12-27T18:07-03:00"
+ "total": 0,
+ "fires": [],
+ "updated_at": "2026-12-27T21:07-03:00"
 }
