@@ -326,9 +326,9 @@ def events_page():
 
     def item(x):
         price = "grátis" if x.get("free") else (f"a partir de {brl(x['price'])}" if x.get("price") is not None else "")
-        source = {"sympla": "Sympla", "prefeitura": "Prefeitura"}.get(x.get("source"), "")
+        source = {"sympla": "Sympla", "ingressomaster": "IngressoMaster", "prefeitura": "Prefeitura"}.get(x.get("source"), "")
         name = f"<a href='{e(x['link'])}' rel='noopener'>{e(x['name'])}</a>" if x.get("link") else f"<b>{e(x['name'])}</b>"
-        meta = " · ".join(p for p in (when(x), price, source) if p)
+        meta = " · ".join(p for p in (when(x), x.get("place"), price, source) if p)
         summary = f"<br>{e(x['summary'])}" if x.get("summary") else ""
         return f"<li>{name}<br><span class='muted'>{e(meta)}</span>{summary}</li>"
 
@@ -344,7 +344,7 @@ def events_page():
             + (f"<h2>Neste fim de semana</h2><ul>{''.join(item(x) for x in weekend)}</ul>" if weekend else "")
             + (f"<h2>Próximos eventos</h2><ul>{''.join(item(x) for x in dated if x not in weekend)}</ul>" if len(dated) > len(weekend) else "")
             + (f"<h2>Em cartaz e outros anúncios</h2><ul>{''.join(item(x) for x in running)}</ul>" if running else "")
-            + "<p class='muted'>Fontes: eventos pagos do Sympla e eventos gratuitos divulgados no site da Prefeitura. "
+            + "<p class='muted'>Fontes: eventos pagos do Sympla e do IngressoMaster e eventos gratuitos divulgados no site da Prefeitura. "
               "Confira data, horário e preço na página original antes de ir. Atualizado automaticamente várias vezes ao dia.</p>")
     return page("eventos.html",
                 "Eventos e shows em Bragança Paulista · agenda e o que fazer no fim de semana",

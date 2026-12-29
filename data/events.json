@@ -2,22 +2,22 @@
  "events": [
   {
    "source": "prefeitura",
-   "name": "Natal de Luzes e Encantos 2026 leva decoração, cultura e atrações a diversos pontos de Bragança Paulista",
-   "summary": "Programação reúne atividades para toda a família, decoração especial em 15 pontos da cidade, apresentações culturais, feiras natalinas, projeções mapeadas e encontros com o Papai Noel.",
-   "link": "https://www.braganca.sp.gov.br/eventos/cultural/natal-de-luzes-e-encantos-2026-leva-decoracao-cultura-e-atracoes-a-diversos-pontos-de-braganca-paulista",
-   "start": "2026-11-14",
-   "end": "2026-12-31",
-   "posted": "2026-12-11",
-   "free": true
-  },
-  {
-   "source": "prefeitura",
    "name": "Exposição apresenta a arte e o processo criativo de Domingos Vicchiatti no Centro Cultural Prefeito Jesus Adib Abi Chedid",
    "summary": "Mostra reúne peças do acervo municipal Oswaldo Russomano e convida o público a conhecer diferentes etapas da criação artística.",
    "link": "https://www.braganca.sp.gov.br/eventos/cultural/exposicao-apresenta-a-arte-e-o-processo-criativo-de-domingos-vicchiatti-no-centro-cultural-prefeito-jesus-adib-abi-chedid",
    "start": "2026-12-11",
    "end": "2027-02-28",
    "posted": "2026-12-11",
+   "free": true
+  },
+  {
+   "source": "prefeitura",
+   "name": "Reta final do Natal de Luzes e Encantos 2026 leva magia, cultura e Show da Virada a diversos pontos da cidade",
+   "summary": "",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/reta-final-do-natal-de-luzes-e-encantos-2026-leva-magia-cultura-e-show-da-virada-a-diversos-pontos-da-cidade",
+   "start": "2026-12-22",
+   "end": "2026-12-31",
+   "posted": "2026-12-22",
    "free": true
   },
   {
@@ -39,6 +39,16 @@
    "time": null,
    "price": null,
    "free": false
+  },
+  {
+   "source": "prefeitura",
+   "name": "Bragança Paulista se prepara para celebrar a chegada de 2027 com grande festa de Réveillon na Arena do Lago do Taboão",
+   "summary": "Evento promovido pela Prefeitura acontece no dia 31 de dezembro, a partir das 20h, com grandes nomes do pagode, DJs e atrações artísticas para celebrar a chegada do Ano-Novo.",
+   "link": "https://www.braganca.sp.gov.br/eventos/cultural/braganca-paulista-se-prepara-para-celebrar-a-chegada-de-2027-com-grande-festa-de-reveillon-na-arena-do-lago-do-taboao",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "posted": "2026-12-17",
+   "free": true
   },
   {
    "source": "sympla",
@@ -81,6 +91,28 @@
    "free": false
   },
   {
+   "source": "ingressomaster",
+   "name": "Disney Magic Show",
+   "link": "https://ingressomaster.com/132/disney-magic-show/",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "time": "15:00",
+   "place": "Casa de Cultura de Bragança Paulista",
+   "price": null,
+   "free": false
+  },
+  {
+   "source": "ingressomaster",
+   "name": "Carol Delgado - Energia Feminina",
+   "link": "https://ingressomaster.com/137/carol-delgado-energia-feminina/",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "time": "19:00",
+   "place": "Casa de Cultura de Bragança Paulista",
+   "price": null,
+   "free": false
+  },
+  {
    "source": "sympla",
    "name": "Red Flag",
    "link": "https://www.sympla.com.br/evento/red-flag/3688063",
@@ -97,6 +129,28 @@
    "start": "2027-01-30",
    "end": "2027-01-31",
    "time": null,
+   "price": null,
+   "free": false
+  },
+  {
+   "source": "ingressomaster",
+   "name": "Cia. Filarmônica - Concerto à Luz de Velas: A Música do Cinema",
+   "link": "https://ingressomaster.com/129/cia-filarmonica-concerto-a-luz-de-velas-a-musica-do-cinema/",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "time": "18:00",
+   "place": "Casa de Cultura de Bragança Paulista",
+   "price": null,
+   "free": false
+  },
+  {
+   "source": "ingressomaster",
+   "name": "Cia. Filarmônica - Concerto à Luz de Velas: Queen, Beatles e Coldplay",
+   "link": "https://ingressomaster.com/130/cia-filarmonica-concerto-a-luz-de-velas-queen-beatles-e-coldplay/",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "time": "21:00",
+   "place": "Casa de Cultura de Bragança Paulista",
    "price": null,
    "free": false
   },
@@ -151,6 +205,28 @@
    "free": false
   },
   {
+   "source": "ingressomaster",
+   "name": "As Destemidas Guerreiras do K-Pop - O Show no Teatro",
+   "link": "https://ingressomaster.com/134/as-destemidas-guerreiras-do-k-pop-o-show-no-teatro/",
+   "start": "2027-03-14",
+   "end": "2027-03-14",
+   "time": "14:30",
+   "place": "Casa de Cultura de Bragança Paulista",
+   "price": null,
+   "free": false
+  },
+  {
+   "source": "ingressomaster",
+   "name": "Tango E Paixão",
+   "link": "https://ingressomaster.com/133/tango-e-paixao/",
+   "start": "2027-03-14",
+   "end": "2027-03-14",
+   "time": "20:00",
+   "place": "Casa de Cultura de Bragança Paulista",
+   "price": null,
+   "free": false
+  },
+  {
    "source": "sympla",
    "name": "PAULINHO GOGÓ | Quem me Conhece, Sabe! | Bragança Paulista, SP",
    "link": "https://bileto.sympla.com.br/event/131740",
@@ -169,20 +245,7 @@
    "time": null,
    "price": null,
    "free": false
-  },
-  {
-   "source": "prefeitura",
-   "via": "google-news",
-   "name": "Natal In Concert promete emocionar o público com um grande espetáculo de música, dança, circo e tecnologia no Lago do Taboão",
-   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPTFNReVdRa1hVVkhIUTdEZzMzV1ZKbHdtOHJYa3NqRnI4TUlVSHNNc0tRd1ExMmhaNmhvUVpiVXpNVTdZa2MtUnR4dzRXQWJlSFhCcTE5T3dZQjE5SU55UXNJdG9xUGNCakRDbVBVZ2Q0Y24tX3k5N0pfZHRaU0x0SU50Z1hza3Q5TTJWWFlxUDk0Z3YyVGlWNGZfWmtZdjBtM0UxcHEwU0lDV2JtN2hGOHdiSVhjU3hCVzRYRFVJWVRBSE9HTU1mRTBzRnVheE5LUmpIQm9xY3pVcm1qcDRWSDFsVmJESWx4UDhNUng2cDQ4WUY2NWYwVVB5R2tPeWhVc1E?oc=5",
-   "start": null,
-   "end": null,
-   "posted": "2026-12-19",
-   "free": true
   }
  ],
- "source_errors": [
-  "prefeitura: HTTP Error 403: Forbidden"
- ],
- "updated_at": "2026-12-29T11:07-03:00"
+ "updated_at": "2026-12-29T11:42-03:00"
 }

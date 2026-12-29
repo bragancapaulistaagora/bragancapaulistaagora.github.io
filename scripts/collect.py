@@ -14,6 +14,7 @@ Sources:
   - Google News ... local headlines (with a politics filter)
   - InfoDengue .... weekly dengue alert level and cases (Fiocruz/FGV)
   - Sympla ........ shows and paid events listed in the city
+  - IngressoMaster  shows and paid events in the city (mostly at the Casa de Cultura)
   - Prefeitura .... free events announced on the city hall website
   - Querido Diário  public job contests (concursos) in the city's official gazette
   - Prefeitura .... public health units: clinics and UPAs, with phones and opening hours
@@ -59,10 +60,11 @@ def now():
     return datetime.now(TZ)
 
 
-def fetch(url, timeout=60):
+def fetch(url, timeout=60, limit=None):
+    """Download a page; with a limit, only its first bytes."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        return r.read(limit)
 
 
 def normalize(s):
@@ -505,7 +507,7 @@ def collect_dengue():
     }
 
 
-# ---------------------------------------------------------------- events (Sympla + Prefeitura)
+# ---------------------------------------------------------------- events (Sympla + IngressoMaster + Prefeitura)
 SYMPLA_URL = "https://www.sympla.com.br/eventos?city=braganca-paulista-sp"
 PREFEITURA = "https://www.braganca.sp.gov.br"
 PREFEITURA_TAGS = {"cultural", "esportivo"}  # skip education and health posts (mostly services)
@@ -573,6 +575,63 @@ def collect_sympla(today):
             "price": to_number(price.group(1).replace(".", "")) if price else None,
             "free": "gratis" in normalize(rest),
         })
+    return events
+
+
+INGRESSOMASTER = "https://ingressomaster.com"
+INGRESSOMASTER_HEAD = 150_000  # bytes: the event data sits near the top of a page of over 1 MB
+
+
+def event_data(page):
+    """The schema.org Event block of a page, or None."""
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        if isinstance(data, dict) and data.get("@type") == "Event":
+            return data
+    return None
+
+
+def collect_ingressomaster(today):
+    """The site has no list by city: read each event page in its sitemap and keep the ones here."""
+    sitemap = fetch(INGRESSOMASTER + "/sitemap.xml").decode("utf-8", "ignore")
+    links = sorted(set(re.findall(r"<loc>\s*(" + re.escape(INGRESSOMASTER) + r"/\d+/[^<\s]*)", sitemap)))
+    if not links:
+        raise RuntimeError("no events in the IngressoMaster sitemap")
+    previous = {ev.get("link"): ev for ev in (read_json("events.json", {}) or {}).get("events", [])}
+    events, read, failed = [], 0, 0
+    for link in links:
+        try:
+            data = event_data(fetch(link, timeout=20, limit=INGRESSOMASTER_HEAD).decode("utf-8", "ignore"))
+            if not data:
+                continue
+            read += 1
+            place = data.get("location") or {}
+            if (normalize((place.get("address") or {}).get("addressLocality")) != normalize(CITY)
+                    or "Cancelled" in (data.get("eventStatus") or "")):
+                continue
+            start = datetime.fromisoformat(data["startDate"])
+            events.append({
+                "source": "ingressomaster",
+                "name": html.unescape(data["name"]).strip(),
+                "link": link,
+                "start": start.date().isoformat(),
+                "end": max(start.date().isoformat(), (data.get("endDate") or "")[:10]),
+                "time": start.strftime("%H:%M") if "T" in data["startDate"] else None,
+                "place": html.unescape(place.get("name") or "").strip(),
+                "price": None,  # the one in the page data is not always the lowest
+                "free": False,
+            })
+        except Exception as e:  # one bad page: keep what we knew about that event
+            failed += 1
+            if failed == 5:  # the site is down or refusing us: don't wait for every page
+                raise RuntimeError(f"IngressoMaster pages keep failing: {e}")
+            if link in previous:
+                events.append(previous[link])
+    if not read:
+        raise RuntimeError("no event data on the IngressoMaster pages")
     return events
 
 
@@ -717,14 +776,16 @@ def collect_events():
     today = now().date()
     previous = (read_json("events.json", {}) or {}).get("events", [])
     events, errors = [], []
-    for source, collector in (("sympla", collect_sympla), ("prefeitura", collect_prefeitura)):
+    sources = (("sympla", collect_sympla), ("ingressomaster", collect_ingressomaster),
+               ("prefeitura", collect_prefeitura))
+    for source, collector in sources:
         try:
             events += collector(today)
         except Exception as e:  # keep this source's last good events
             errors.append(f"{source}: {e}")
             events += (prefeitura_fallback(today, previous) if source == "prefeitura"
                        else [ev for ev in previous if ev.get("source") == source])
-    if len(errors) == 2:
+    if len(errors) == len(sources):
         raise RuntimeError("; ".join(errors))
 
     # Keep what hasn't ended; posts without a date only while they are recent

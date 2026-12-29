@@ -1313,7 +1313,7 @@ document.addEventListener("input", (ev) => {
   $("#find-none").textContent = !words.length ? "" : found ? `${found} ${found > 1 ? "postos encontrados" : "posto encontrado"}` : "Nenhum posto com esse nome. Tente um bairro vizinho.";
 });
 
-/* ---------------- events (Sympla + city hall, collected by GitHub Actions; plus manual.json) ---------------- */
+/* ---------------- events (Sympla + IngressoMaster + city hall, collected by GitHub Actions; plus manual.json) ---------------- */
 const dayMonth = (iso) => noonOf(iso).toLocaleDateString(LOCALE, {day:"numeric", month:"short"}).replace(".", "");
 function eventWhen(e, today){
   if(!e.start) return e.posted ? `anunciado em ${shortDate(e.posted)}` : "";
@@ -1330,7 +1330,7 @@ function eventWhen(e, today){
 function eventItem(e, today, brief = false){
   const price = e.free ? tag("Grátis", GREEN)
     : e.price != null ? `, a partir de <b style="color:var(--ink)">${brl(e.price)}</b>` : "";
-  const source = {sympla:"Sympla", prefeitura:"Prefeitura"}[e.source] || "";
+  const source = {sympla:"Sympla", ingressomaster:"IngressoMaster", prefeitura:"Prefeitura"}[e.source] || "";
   const name = e.link ? `<a class="clamp" href="${escapeHtml(e.link)}" target="_blank" rel="noopener" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</a>` : `<b class="clamp">${escapeHtml(e.name)}</b>`;
   const when = eventWhen(e, today);
   if(brief) return `<li><span class="when">${when.charAt(0).toUpperCase() + when.slice(1)}${e.free ? " · Grátis" : ""}</span>${name}</li>`;
@@ -1352,7 +1352,7 @@ async function loadEvents(){
       || (a.start || "").localeCompare(b.start || "") || (a.time || "").localeCompare(b.time || ""));
   if(!all.length) return;
   $("#events-card").hidden = false;
-  const dated = all.filter(e => rank(e) <= 1).slice(0, 15), running = all.filter(e => rank(e) >= 2).slice(0, 8);
+  const dated = all.filter(e => rank(e) <= 1).slice(0, 25), running = all.filter(e => rank(e) >= 2).slice(0, 8);
   // Show the next few; the rest goes behind "Ver mais" so the card doesn't tower over the others
   const VISIBLE = 5;
   const runningHead = `<li class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding-top:14px">Em cartaz e outros anúncios</li>`;
