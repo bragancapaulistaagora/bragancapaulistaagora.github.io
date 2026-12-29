@@ -27,7 +27,7 @@
    "start": "2026-12-31",
    "end": "2027-01-03",
    "time": null,
-   "price": null,
+   "price": 1756.7,
    "free": false
   },
   {
@@ -57,7 +57,7 @@
    "start": "2027-01-15",
    "end": "2027-01-17",
    "time": null,
-   "price": null,
+   "price": 2385.6,
    "free": false
   },
   {
@@ -67,7 +67,7 @@
    "start": "2027-01-16",
    "end": "2027-01-17",
    "time": null,
-   "price": null,
+   "price": 44.0,
    "free": false
   },
   {
@@ -77,7 +77,7 @@
    "start": "2027-01-23",
    "end": "2027-01-24",
    "time": null,
-   "price": null,
+   "price": 44.0,
    "free": false
   },
   {
@@ -87,7 +87,7 @@
    "start": "2027-01-24",
    "end": "2027-01-24",
    "time": "11:00",
-   "price": null,
+   "price": 33.99,
    "free": false
   },
   {
@@ -129,7 +129,7 @@
    "start": "2027-01-30",
    "end": "2027-01-31",
    "time": null,
-   "price": null,
+   "price": 38.99,
    "free": false
   },
   {
@@ -161,7 +161,7 @@
    "start": "2027-02-05",
    "end": "2027-02-09",
    "time": null,
-   "price": null,
+   "price": 1646.7,
    "free": false
   },
   {
@@ -243,12 +243,12 @@
    "start": "2027-09-20",
    "end": "2027-09-26",
    "time": null,
-   "price": null,
+   "price": 659.89,
    "free": false
   }
  ],
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-29T15:07-03:00"
+ "updated_at": "2026-12-29T18:07-03:00"
 }
