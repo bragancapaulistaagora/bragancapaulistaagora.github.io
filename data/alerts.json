@@ -4,11 +4,11 @@
    "title": "Aviso de Onda de Calor. Severidade Grau: Grande Perigo",
    "event": "Onda de Calor",
    "start": "2026-12-27 08:45:00.0",
-   "end": "2026-12-29 23:59:00.0",
+   "end": "2026-12-30 23:59:00.0",
    "description": "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
    "level": "severe",
-   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56876"
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56912"
   }
  ],
- "updated_at": "2026-12-29T06:07-03:00"
+ "updated_at": "2026-12-29T09:07-03:00"
 }
