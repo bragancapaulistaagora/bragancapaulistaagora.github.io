@@ -273,56 +273,9 @@
    "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.pdf",
    "edition": "2385",
    "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-11-04/ed-2385-902712-cae637afbbb0.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 03)",
-   "kind": "recursos",
-   "title": "Resultado de recursos",
-   "roles": [],
-   "deadline": null,
-   "date": "2026-10-29",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.pdf",
-   "edition": "2383",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-29/ed-2383-901233-318ecb52c451.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 03)",
-   "kind": "retificacao",
-   "title": "Retificação do edital",
-   "roles": [],
-   "deadline": null,
-   "date": "2026-10-29",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.pdf",
-   "edition": "2383",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-29/ed-2383-901233-318ecb52c451.pdf"
-  },
-  {
-   "contest": "Concurso de 2026 (edital 03)",
-   "kind": "preliminar",
-   "title": "Classificação preliminar",
-   "roles": [
-    "Analista de Tecnologia da Informação",
-    "Assistente Social Júnior",
-    "Auditor Fiscal de Tributos Imobiliários Júnior",
-    "Auditor Fiscal de Tributos Mobiliários Júnior",
-    "Contador Júnior",
-    "Dentista Júnior",
-    "Enfermeiro Júnior",
-    "Farmacêutico",
-    "Fisioterapeuta Júnior",
-    "Fonoaudiólogo Júnior",
-    "Médico Veterinário",
-    "Museólogo Júnior"
-   ],
-   "deadline": null,
-   "date": "2026-10-29",
-   "gazette": "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.pdf",
-   "edition": "2383",
-   "link": "https://dosp.com.br/diario/sp/braganca-paulista/2026-10-29/ed-2383-901233-318ecb52c451.pdf"
   }
  ],
  "gazettes_read": [
-  "https://data.queridodiario.ok.org.br/3507605/2026-10-29/a45a64c8e3ed95a9bab6ad994cf2058eeb1970d9.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-11-03/bc25aa395fc8414d0da6a46407d9b17aa8b8fc9c.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-11-04/93ccd9180b83eb5bb63c5cdb319c18ac993515e1.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-11-06/6a7d76d9e32191dac473f44e81ecfaa84681a126.txt",
@@ -338,6 +291,5 @@
   "https://data.queridodiario.ok.org.br/3507605/2026-12-15/a82db729c4db89ed13ec330b9576cf70e1ff1073.txt",
   "https://data.queridodiario.ok.org.br/3507605/2026-12-23/ad61b683d1796148017f45d0047723cfada81a71.txt"
  ],
- "updated_at": "2026-12-28T21:38-03:00",
- "last_error": "2026-12-29T01:10-03:00: The read operation timed out"
+ "updated_at": "2026-12-29T02:09-03:00"
 }
