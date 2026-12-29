@@ -247,5 +247,8 @@
    "free": false
   }
  ],
- "updated_at": "2026-12-29T11:42-03:00"
+ "source_errors": [
+  "prefeitura: HTTP Error 403: Forbidden"
+ ],
+ "updated_at": "2026-12-29T15:07-03:00"
 }
