@@ -8,7 +8,16 @@
    "description": "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
    "level": "severe",
    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56934"
+  },
+  {
+   "title": "Aviso de Baixa Umidade. Severidade Grau: Perigo Potencial",
+   "event": "Baixa Umidade",
+   "start": "2026-12-30 10:00:00.0",
+   "end": "2026-12-30 21:00:00.0",
+   "description": "INMET publica aviso iniciando em: 30/12/2026 10:00. Umidade relativa do ar variando entre 30% e 20%. Baixo risco de incêndios florestais e à saúde.",
+   "level": "potential",
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56917"
   }
  ],
- "updated_at": "2026-12-30T09:37-03:00"
+ "updated_at": "2026-12-30T10:07-03:00"
 }
