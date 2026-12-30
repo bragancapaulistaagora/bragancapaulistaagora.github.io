@@ -292,5 +292,5 @@
   "https://data.queridodiario.ok.org.br/3507605/2026-12-23/ad61b683d1796148017f45d0047723cfada81a71.txt"
  ],
  "updated_at": "2026-12-29T16:38-03:00",
- "last_error": "2026-12-29T20:08-03:00: HTTP Error 503: Service Unavailable"
+ "last_error": "2026-12-29T21:10-03:00: The read operation timed out"
 }
