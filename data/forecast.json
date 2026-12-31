@@ -44,7 +44,7 @@
    "rain_mm": 3.6,
    "rain_chance": 90,
    "wind_kmh": 19,
-   "uv": 8,
+   "uv": 9,
    "sunrise": "05:25",
    "sunset": "18:55"
   },
@@ -68,7 +68,7 @@
    "rain_mm": 16.1,
    "rain_chance": 96,
    "wind_kmh": 15,
-   "uv": 8,
+   "uv": 10,
    "sunrise": "05:26",
    "sunset": "18:55"
   },
@@ -85,5 +85,5 @@
    "sunset": "18:56"
   }
  ],
- "updated_at": "2026-12-31T12:07-03:00"
+ "updated_at": "2026-12-31T15:07-03:00"
 }
