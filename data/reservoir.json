@@ -18,17 +18,17 @@
   "vazaoCaptada": 31.463,
   "vazaoProduzida": 31.42,
   "vazaoJusante": 5.35,
-  "vazaoNatural": 44.459,
-  "vazaoAfluente": 44.459,
+  "vazaoNatural": 42.959,
+  "vazaoAfluente": 42.959,
   "variacaoVolumeUtil": 0.04972,
   "chuvaAcumuladaNoMes": 0.0,
   "chuvaMediaHistorica": 259.94477,
   "vazaoJusanteNoMes": 5.35,
   "vazaoJusanteMediaHistorica": 13.82264,
-  "vazaoNaturalNoMes": 44.459,
+  "vazaoNaturalNoMes": 42.959,
   "vazaoNaturalMediaHistorica": 66.9,
   "vazaoProduzidaNoMes": 31.42,
   "vazaoRetiradaNoMes": 31.463
  },
- "updated_at": "2027-01-01T08:07-03:00"
+ "updated_at": "2027-01-01T09:07-03:00"
 }
