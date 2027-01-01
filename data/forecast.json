@@ -20,7 +20,7 @@
    "rain_mm": 6.7,
    "rain_chance": 90,
    "wind_kmh": 16,
-   "uv": 9,
+   "uv": 8,
    "sunrise": "05:24",
    "sunset": "18:55"
   },
@@ -32,7 +32,7 @@
    "rain_mm": 3.4,
    "rain_chance": 99,
    "wind_kmh": 15,
-   "uv": 8,
+   "uv": 9,
    "sunrise": "05:25",
    "sunset": "18:55"
   },
@@ -68,7 +68,7 @@
    "rain_mm": 20.1,
    "rain_chance": 100,
    "wind_kmh": 20,
-   "uv": 5,
+   "uv": 7,
    "sunrise": "05:27",
    "sunset": "18:56"
   },
@@ -85,5 +85,5 @@
    "sunset": "18:56"
   }
  ],
- "updated_at": "2027-01-01T12:07-03:00"
+ "updated_at": "2027-01-01T15:07-03:00"
 }
