@@ -22,16 +22,6 @@
   },
   {
    "source": "sympla",
-   "name": "ANO NOVO - DONA IGNÁCIA",
-   "link": "https://www.sympla.com.br/evento/ano-novo-dona-ignacia/3565818",
-   "start": "2026-12-31",
-   "end": "2027-01-01",
-   "time": null,
-   "price": null,
-   "free": false
-  },
-  {
-   "source": "sympla",
    "name": "Acampamento Horsemanship e Arquearia",
    "link": "https://www.sympla.com.br/evento/acampamento-horsemanship-e-arquearia/3677829",
    "start": "2027-01-15",
@@ -230,5 +220,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2027-01-01T00:07-03:00"
+ "updated_at": "2027-01-01T03:07-03:00"
 }
