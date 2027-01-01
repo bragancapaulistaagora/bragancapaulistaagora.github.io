@@ -1,7 +1,15 @@
 {
  "radius_km": 40,
- "total": 1,
+ "total": 2,
  "fires": [
+  {
+   "lat": -22.95751,
+   "lon": -46.80623,
+   "km": 27.1,
+   "city": "Itatiba",
+   "detected_utc": "2027-01-01 04:12:00",
+   "satellite": "NOAA-20"
+  },
   {
    "lat": -22.80291,
    "lon": -46.26734,
@@ -11,5 +19,5 @@
    "satellite": "NOAA-20"
   }
  ],
- "updated_at": "2027-01-01T09:07-03:00"
+ "updated_at": "2027-01-01T11:07-03:00"
 }
