@@ -11,16 +11,6 @@
    "free": true
   },
   {
-   "source": "prefeitura",
-   "name": "Reta final do Natal de Luzes e Encantos 2026 leva magia, cultura e Show da Virada a diversos pontos da cidade",
-   "summary": "",
-   "link": "https://www.braganca.sp.gov.br/eventos/cultural/reta-final-do-natal-de-luzes-e-encantos-2026-leva-magia-cultura-e-show-da-virada-a-diversos-pontos-da-cidade",
-   "start": "2026-12-22",
-   "end": "2026-12-31",
-   "posted": "2026-12-22",
-   "free": true
-  },
-  {
    "source": "sympla",
    "name": "RETIRO ESTELAR REVEILLON SHAMBALLA 2027",
    "link": "https://www.sympla.com.br/evento/retiro-estelar-reveillon-shamballa-2027/3525203",
@@ -39,16 +29,6 @@
    "time": null,
    "price": null,
    "free": false
-  },
-  {
-   "source": "prefeitura",
-   "name": "Bragança Paulista se prepara para celebrar a chegada de 2027 com grande festa de Réveillon na Arena do Lago do Taboão",
-   "summary": "Evento promovido pela Prefeitura acontece no dia 31 de dezembro, a partir das 20h, com grandes nomes do pagode, DJs e atrações artísticas para celebrar a chegada do Ano-Novo.",
-   "link": "https://www.braganca.sp.gov.br/eventos/cultural/braganca-paulista-se-prepara-para-celebrar-a-chegada-de-2027-com-grande-festa-de-reveillon-na-arena-do-lago-do-taboao",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "posted": "2026-12-17",
-   "free": true
   },
   {
    "source": "sympla",
@@ -250,5 +230,5 @@
  "source_errors": [
   "prefeitura: HTTP Error 403: Forbidden"
  ],
- "updated_at": "2026-12-31T21:07-03:00"
+ "updated_at": "2027-01-01T00:07-03:00"
 }
