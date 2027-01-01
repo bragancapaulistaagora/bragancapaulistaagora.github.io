@@ -7,7 +7,7 @@
    "end": "2027-01-02 23:59:00.0",
    "description": "INMET publica aviso iniciando em: 27/12/2026 08:45. Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias.",
    "level": "severe",
-   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56934"
+   "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56946"
   },
   {
    "title": "Aviso de Tempestade. Severidade Grau: Perigo Potencial",
@@ -19,5 +19,5 @@
    "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56942"
   }
  ],
- "updated_at": "2027-01-01T07:37-03:00"
+ "updated_at": "2027-01-01T08:07-03:00"
 }
