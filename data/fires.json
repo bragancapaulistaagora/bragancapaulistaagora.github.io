@@ -1,6 +1,6 @@
 {
  "radius_km": 40,
- "total": 2,
+ "total": 1,
  "fires": [
   {
    "lat": -22.80291,
@@ -9,15 +9,7 @@
    "city": "Extrema",
    "detected_utc": "2026-12-31 17:00:00",
    "satellite": "NOAA-20"
-  },
-  {
-   "lat": -23.2466,
-   "lon": -46.75032,
-   "km": 39.0,
-   "city": "Campo Limpo Paulista",
-   "detected_utc": "2026-12-30 16:22:00",
-   "satellite": "NOAA-21"
   }
  ],
- "updated_at": "2026-12-31T18:07-03:00"
+ "updated_at": "2026-12-31T21:07-03:00"
 }
