@@ -1,6 +1,18 @@
 {
  "news": [
   {
+   "title": "GCM realiza operação contra perturbação do sossego no Lavapés em Bragança Paulista",
+   "source": "Policial Padrão",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNc1ZwcWJEQk4tVEg1c2ZjZG93NXc1a3VyMFpQVVZ1SWRTSUFNaFF4UDc3Rm5RMFJLTUdGeTIxSFcyYml2anNKbzM5NWlubXhZUS1qSXN4M3ZJWmU3aFNtNW1uUE9nUXFJQUIyNkxYSUVHY1pNSlM5aGpZTDVKMGt0U2RTLUNOejUyaVF4OUpGREp5N25RdHczTTlhREVuaEFpeGRwVA?oc=5",
+   "date": "2027-01-01T17:17:58-03:00"
+  },
+  {
+   "title": "GCM prende suspeito por furto de estepe em Bragança Paulista",
+   "source": "Policial Padrão",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNWGFNVnhwX3ZheGN0RHJWSy1iQVlhVzlVWFNnUDcxNEpMNzluX1ZYblg5LVZ3eWlYVkM1a1BMNWs3dVRrZG8za3JXeU1RaU90RUZrTG5HQ2xtVXdHYUVSOFAtTjVyTmVMMTJGV0JzYnZXVkR6cDNwT0dEYXJfekZhUHp2T1BJTTk5UEZYcktQSGNWbkltLTNJeWsyeGtETEV3ZEpodWpkbw?oc=5",
+   "date": "2027-01-01T17:16:58-03:00"
+  },
+  {
    "title": "Prefeitura inicia nova gestão do Abrigo Municipal e anuncia ampliação da estrutura",
    "source": "Jornal + Bragança",
    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSHBQNkZWUDlhSXdHb1ZlNlMxeF9ER1FCMEF0ZHBucGdtdE5mcURoSEN1LVpOb182VE1XdkcwVXJubG9yUlNrR3JxbTA3WGJSS1pTa0o5Wlpjb2plWlVKbVpvTXlIMnFQQnRBMjRmaGdVdEdDMEgydWozajAyMG5IOUVDUmYzdExyZ29mcFpKNE5COVJMU3JVNkdhZnpRMWJiTXVHODBadVU1LWxieUFITWdmeW56ekZDZVY4cGZiTHF2c3lNd29J?oc=5",
@@ -77,19 +89,7 @@
    "source": "G1",
    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNWTd5cVJZUS16ZjhBcnZIbldsUDlsbElOOG5DY0t4QWhIZ29iVFVsLW1MR1BJVmt4dUJadkJqMzBvTW85aDR5alJlRS1QMTZxRVVsYi1lenJQUDJ5dWFLTjBzb01tdWNXNTBrNjZIeXNxeVF4UU5tLWJ2WFJQSURKYzhObzNYdDlDa29ueEhkR2F2SFJVczIyMjFWTVFheHg5WFQ4MVBUQzF1SGRZRWQ3dkZjSnBFS3Rhckp5aGpZOWxUSWhaQVQydWxpb0tRelNRQmUzemNWUXFEQlhtcHpzRHVxRdIB8gFBVV95cUxNLUM2VjFIRjEtRWxmenFfd3piWGpGSmdpS19MbUZBMWt0Y2xYbHFoZ1dxbEhDYm9RdFFrTUxpTkpuNHlxLWQ3RDhQNTdSSVY1Mm0yMldaVFY5UVotT1NLR0UydjA0U0p5UWpaU3pRQ284ektqTHBWUzdkRTE4TDV5TTVFT3lOOHVhMnZJUUI3bE90dVRnR2FtWFhlQ2xHXzNHZU4zUWFfNzFUV2I5OEEzeVM2RlBrRFlvTVpqaTVfdnBsQkpPcDgycVA1clNuQ0NJcVlsSUI0djlJT3I2cHh1OGNZWUdtb1VPMlRqMTJ5X3FMdw?oc=5",
    "date": "2026-12-31T14:04:17-03:00"
-  },
-  {
-   "title": "Réveillon no Vale, Planta & Raiz e Mu540 agitam a região; veja agenda cultural",
-   "source": "G1",
-   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQc3BrWnJGOWpZelVmUGV4aWZWVERwOVAxRFhyWUt6cXdMOVdFdUVJc3dnSzVWTF9WY0d6QzVUd29xVURsRU9WRVQ2SXl0aWREdXJ0XzhUQ3ZDaE8tWDlNUjZYekdaUDNTQjBEak1maC1VNWJkTXI2VzI3WmpkWGVwOW1Kakc1UTJyd1BPWk16NE1GX3o0M1c0dmpUNUJRR0ZEVjNxUkRPdXB2ZTdrWW5id2lrZkZ1ODBKMEY5RUJQV2hHbEdKaE8zcjRJZVZGYWI1b0RFeTFfTXVtVlVEMTRvUTBnWUHSAfMBQVVfeXFMT1drWkJLNzNoQ2Z0TXhlMXZlaHJXRVJxWXc2bFRHNmFvVE1BYllNM0dpTGpEX3JBRTc3M1pJOThvS2M5Z0hOdVI0Y29EVGI3dV80ZmV3cUxmbTlGemliQWY0OWcxRy1USnlTempIeXp0Zm5fUm9IeWhxdEJLSDRWaXZsNS03X09IWXNESEhzQXFZSDlMZ2k5NzJRSzhyb0JiQXFudzdFdGhYWl9ScmFfSnRpNHJvSXdJNjJ0UEpPdURSa1pRcjlMN0dCZmxRdEg2anpzU01YWjN3REVXYWw4ZE9IYmNvSm01ZTA2ZnhILVV5SHAw?oc=5",
-   "date": "2026-12-31T10:53:06-03:00"
-  },
-  {
-   "title": "Bragança abre licitação do Hospital-Leito na atual UPA Bom Jesus",
-   "source": "Atibaia.com.br",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWFR5S1FPVklMZ0k5dmtQRXIzQjFDV21EV3RHOEJyeU14X2dXc2EyVS1SekRxSlZUNGxURGVfUXV1aG1XUkU2RUVWc29rN005cS1XajNSajN0aXNnbi1LVUJEcEpGSHRhcnlOYm5tdnM4eXZ4VnB4T0Z3bVBlVTktY3ctSkZfUXhobnl2dXpkNDRfYmlyV2tJS21xdmRGdi1H?oc=5",
-   "date": "2026-12-31T10:00:00-03:00"
   }
  ],
- "updated_at": "2027-01-01T16:07-03:00"
+ "updated_at": "2027-01-01T17:26-03:00"
 }
