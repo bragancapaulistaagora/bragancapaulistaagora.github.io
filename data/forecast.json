@@ -6,7 +6,7 @@
    "max": 32,
    "min": 22,
    "rain_mm": 0.7,
-   "rain_chance": 46,
+   "rain_chance": 67,
    "wind_kmh": 24,
    "uv": 10,
    "sunrise": "05:23",
@@ -18,9 +18,9 @@
    "max": 28,
    "min": 20,
    "rain_mm": 1.8,
-   "rain_chance": 90,
+   "rain_chance": 89,
    "wind_kmh": 24,
-   "uv": 8,
+   "uv": 9,
    "sunrise": "05:24",
    "sunset": "18:55"
   },
@@ -30,7 +30,7 @@
    "max": 30,
    "min": 19,
    "rain_mm": 12.9,
-   "rain_chance": 99,
+   "rain_chance": 100,
    "wind_kmh": 16,
    "uv": 9,
    "sunrise": "05:25",
@@ -42,7 +42,7 @@
    "max": 29,
    "min": 19,
    "rain_mm": 3.7,
-   "rain_chance": 95,
+   "rain_chance": 93,
    "wind_kmh": 14,
    "uv": 10,
    "sunrise": "05:25",
@@ -68,7 +68,7 @@
    "rain_mm": 25.0,
    "rain_chance": 100,
    "wind_kmh": 17,
-   "uv": 7,
+   "uv": 10,
    "sunrise": "05:27",
    "sunset": "18:56"
   },
@@ -78,12 +78,12 @@
    "max": 27,
    "min": 20,
    "rain_mm": 5.1,
-   "rain_chance": 100,
+   "rain_chance": 99,
    "wind_kmh": 13,
    "uv": 9,
    "sunrise": "05:27",
    "sunset": "18:56"
   }
  ],
- "updated_at": "2027-01-01T18:07-03:00"
+ "updated_at": "2027-01-01T21:07-03:00"
 }
