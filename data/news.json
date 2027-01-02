@@ -91,5 +91,6 @@
    "date": "2026-12-31T20:25:07-03:00"
   }
  ],
- "updated_at": "2027-01-02T10:07-03:00"
+ "updated_at": "2027-01-02T10:07-03:00",
+ "last_error": "2027-01-02T11:07-03:00: HTTP Error 503: Service Unavailable"
 }
